@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2d28bc443a98deb44b5ff4ae781c7f69, type: 3}
+  m_Name: Level_32
+  m_EditorClassIdentifier: 
+  <LevelId>k__BackingField: 32
+  <Name>k__BackingField:
+    m_TableReference:
+      m_TableCollectionName: EasyLevels
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: ghost
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  <LevelDifficulty>k__BackingField: 0
+  <OutlineSprite>k__BackingField: {fileID: -1322659976703355889, guid: dab37540476cf3c40b5d9102626f4936, type: 3}
+  <ColoredSprite>k__BackingField: {fileID: 4354010271666104610, guid: dab37540476cf3c40b5d9102626f4936, type: 3}
+  references:
+    version: 2
+    RefIds: []

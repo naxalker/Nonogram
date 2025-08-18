@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2d28bc443a98deb44b5ff4ae781c7f69, type: 3}
+  m_Name: Level_22
+  m_EditorClassIdentifier: 
+  <LevelId>k__BackingField: 22
+  <Name>k__BackingField:
+    m_TableReference:
+      m_TableCollectionName: EasyLevels
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: chicken_1
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  <LevelDifficulty>k__BackingField: 0
+  <OutlineSprite>k__BackingField: {fileID: 3000415410351887701, guid: 3b5297334ea01ec4b8f088db7f60b723, type: 3}
+  <ColoredSprite>k__BackingField: {fileID: 155335351885034707, guid: 3b5297334ea01ec4b8f088db7f60b723, type: 3}
+  references:
+    version: 2
+    RefIds: []

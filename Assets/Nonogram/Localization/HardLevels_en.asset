@@ -1,0 +1,263 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: HardLevels_en
+  m_EditorClassIdentifier: 
+  m_LocaleId:
+    m_Code: en
+  m_SharedData: {fileID: 11400000, guid: 9eb1e308a0828c6419647ba68dc0270d, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 2665396531200
+    m_Localized: Owl
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2706341326848
+    m_Localized: Cat's Pow
+    m_Metadata:
+      m_Items: []
+  - m_Id: 614423315353600
+    m_Localized: Lamb
+    m_Metadata:
+      m_Items: []
+  - m_Id: 614492680753152
+    m_Localized: Goose
+    m_Metadata:
+      m_Items: []
+  - m_Id: 642264534880256
+    m_Localized: Deer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 656345874567168
+    m_Localized: Duck
+    m_Metadata:
+      m_Items: []
+  - m_Id: 689467743801344
+    m_Localized: Pizza Slice
+    m_Metadata:
+      m_Items: []
+  - m_Id: 692670489169920
+    m_Localized: Sheep
+    m_Metadata:
+      m_Items: []
+  - m_Id: 923249722748928
+    m_Localized: Stormtrooper helmet
+    m_Metadata:
+      m_Items: []
+  - m_Id: 923574244438016
+    m_Localized: Watermelon slice
+    m_Metadata:
+      m_Items: []
+  - m_Id: 923810874486784
+    m_Localized: Shell
+    m_Metadata:
+      m_Items: []
+  - m_Id: 991377278332928
+    m_Localized: Smartphone
+    m_Metadata:
+      m_Items: []
+  - m_Id: 993383854338048
+    m_Localized: BMO
+    m_Metadata:
+      m_Items: []
+  - m_Id: 998940321476608
+    m_Localized: Dipper
+    m_Metadata:
+      m_Items: []
+  - m_Id: 998980393857024
+    m_Localized: Staff
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1014911182532608
+    m_Localized: Dog with hat
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1015193962508288
+    m_Localized: Chocolate Bar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1015308685111296
+    m_Localized: Sakura Branch
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1034124851941376
+    m_Localized: Carrot
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1034182276157440
+    m_Localized: Book
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1041623525101568
+    m_Localized: Teddy Bear
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1041693473509376
+    m_Localized: Ying Yang
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1041767641387008
+    m_Localized: Mona Lisa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1064400231600128
+    m_Localized: Frog
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1079218900570112
+    m_Localized: Dinosaur in a hat
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1079554155483136
+    m_Localized: Pokeball
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1300496248999936
+    m_Localized: Mallard
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1300921694031872
+    m_Localized: Kitty
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1301029663805440
+    m_Localized: Kuromi
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1301087113187328
+    m_Localized: Cicada
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1301133015650304
+    m_Localized: Pigeon
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1301183502487552
+    m_Localized: Bee
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1301220286533632
+    m_Localized: Record
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1301270123253760
+    m_Localized: Shrimp
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1301323210559488
+    m_Localized: Computer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1301380131459072
+    m_Localized: Teapot
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1301426742759424
+    m_Localized: Cupcake
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1301503393665024
+    m_Localized: Mallard
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1301557277888512
+    m_Localized: Squidward
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1301624932012032
+    m_Localized: Paper Airplane
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1354351046258688
+    m_Localized: Skate
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1354448509300736
+    m_Localized: Spaceship
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1354512501796864
+    m_Localized: Dragon
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1392646836940800
+    m_Localized: Submarine
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1392700343676928
+    m_Localized: Worm
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1392739388452864
+    m_Localized: Chest
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1392770854121472
+    m_Localized: Alien
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1392819541602304
+    m_Localized: Clover
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1392859135832064
+    m_Localized: Sword
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1392892761567232
+    m_Localized: Computer Chair
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1393050140241920
+    m_Localized: Football
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1393121078505472
+    m_Localized: Koala
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1393159150202880
+    m_Localized: Winnie-the-Pooh
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1393261193424896
+    m_Localized: Umbrella
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1393307053944832
+    m_Localized: Coffee Bean
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1393380940804096
+    m_Localized: Hat
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1393418270109696
+    m_Localized: Dobby
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1393472275968000
+    m_Localized: Cursor
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1393511257829376
+    m_Localized: Dog
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1393608796368896
+    m_Localized: Pig
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

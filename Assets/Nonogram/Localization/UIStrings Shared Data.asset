@@ -1,0 +1,160 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b11a58205ec3474ca216360e9fa74a8, type: 3}
+  m_Name: UIStrings Shared Data
+  m_EditorClassIdentifier: 
+  m_TableCollectionName: UIStrings
+  m_TableCollectionNameGuidString: f92b22125870e8f4da3aa3b2a372fb87
+  m_Entries:
+  - m_Id: 340769507643392
+    m_Key: playButton.startGame
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340989121400832
+    m_Key: playButton.continueGame
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341067689103360
+    m_Key: playButton.nextLevel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17768393779449856
+    m_Key: difficulty.easy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17769380019703808
+    m_Key: difficulty.medium
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17769460986548224
+    m_Key: difficulty.hard
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17765639656837120
+    m_Key: levelNumber
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17766115488043008
+    m_Key: progress
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17777013015449600
+    m_Key: pause
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17778107263225856
+    m_Key: loseMessage_1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17778144856772608
+    m_Key: loseMessage_2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17778173562589184
+    m_Key: loseMessage_3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17783204743483392
+    m_Key: chooseLevel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17785696243945472
+    m_Key: levelSelection
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17787084088807424
+    m_Key: levelDropdown_1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17787096814325760
+    m_Key: levelDropdown_2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17787106368950272
+    m_Key: levelDropdown_3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17790236850655232
+    m_Key: back
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18124582019141632
+    m_Key: resetProgress
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18124808817741824
+    m_Key: submit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18124878552240128
+    m_Key: cancel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18126354880139264
+    m_Key: leaderboar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18126427890388992
+    m_Key: statistics
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18126650754732032
+    m_Key: levelsCompleted
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18126941499691008
+    m_Key: noMistakes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18127001956388864
+    m_Key: mistakesMade
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18127056562032640
+    m_Key: avgCompletionTime
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18127119908605952
+    m_Key: timePlayed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18176577442680832
+    m_Key: generalProgress
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18177603692400640
+    m_Key: greeting
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18178021117923328
+    m_Key: guest
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18408460831166464
+    m_Key: watchAd
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18408544872435712
+    m_Key: decline
+    m_Metadata:
+      m_Items: []
+  m_Metadata:
+    m_Items: []
+  m_KeyGenerator:
+    rid: 1428787927735599381
+  references:
+    version: 2
+    RefIds:
+    - rid: 1428787927735599381
+      type: {class: DistributedUIDGenerator, ns: UnityEngine.Localization.Tables, asm: Unity.Localization}
+      data:
+        m_CustomEpoch: 1748863303438

@@ -1,0 +1,43 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbb281ee3bf0b054c82ac2347e9e782c, type: 3}
+  m_Name: Localization-Assets-Shared
+  m_EditorClassIdentifier: 
+  m_GroupName: Localization-Assets-Shared
+  m_GUID: a5168b5cb5c517e46911c4c7c6cb4fb3
+  m_SerializeEntries:
+  - m_GUID: 94e4b4f0266e28e48a6b38576f91b273
+    m_Address: Assets/Nonogram/Localization/MediumLevel Shared Data.asset
+    m_ReadOnly: 1
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 9eb1e308a0828c6419647ba68dc0270d
+    m_Address: Assets/Nonogram/Localization/HardLevels Shared Data.asset
+    m_ReadOnly: 1
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: c3e82820b5a4a1b46875a2855076013d
+    m_Address: Assets/Nonogram/Localization/LevelsStrings Shared Data.asset
+    m_ReadOnly: 1
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: f92b22125870e8f4da3aa3b2a372fb87
+    m_Address: Assets/Nonogram/Localization/UIStrings Shared Data.asset
+    m_ReadOnly: 1
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  m_ReadOnly: 1
+  m_Settings: {fileID: 11400000, guid: ff9f0207ab9590c4a9d937161183670f, type: 2}
+  m_SchemaSet:
+    m_Schemas:
+    - {fileID: 11400000, guid: 090bf645e4c98a74980171185e67de2e, type: 2}
+    - {fileID: 11400000, guid: e78b2abbe3be656439d04bff313917bc, type: 2}

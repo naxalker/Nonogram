@@ -1,0 +1,233 @@
+using System;
+using UnityEngine;
+using Zenject;
+using System.Linq;
+
+public class LevelManager : IInitializable, IDisposable, ITickable
+{
+    public event Action<bool> OnGameOver; // isVictory
+    public event Action OnGamePaused;
+    public event Action OnGameUnpaused;
+
+    [Inject] private readonly GridManager _gridManager;
+    [Inject] private readonly AttemptsManager _attemptsManager;
+    [Inject] private readonly SavesManager _savesManager;
+
+    private LevelConfig _levelConfig;
+    private bool _isGameActive = true;
+    private float _elapsedTime = 0f;
+
+    private readonly int _levelId;
+    private readonly LevelConfig[] _levelConfigs;
+    private readonly SignalBus _signalBus;
+    private readonly GameOverPanel _gameOverPanel;
+    private readonly GameSceneLoader _sceneLoader;
+    private readonly PausePanel _pausePanel;
+
+    public LevelManager(
+        [Inject(Optional = true)] int? levelId,
+        LevelConfig[] levelConfigs,
+        SignalBus signalBus,
+        GameOverPanel gameOverPanel,
+        GameSceneLoader sceneLoader,
+        PausePanel pausePanel)
+    {
+        _levelId = levelId ?? 1;
+        _levelConfigs = levelConfigs;
+        _signalBus = signalBus;
+        _gameOverPanel = gameOverPanel;
+        _sceneLoader = sceneLoader;
+        _pausePanel = pausePanel;
+    }
+
+    public int LevelId => _levelId;
+    public Sprite ColoredSprite => _levelConfig.ColoredSprite;
+    public string LevelName => _levelConfig.Name.GetLocalizedString();
+    public LevelDifficulty Difficulty => _levelConfig.LevelDifficulty;
+    public float ElapsedTime => _elapsedTime;
+
+    public void Initialize()
+    {
+        _levelConfig =
+            Array.Find(
+                _levelConfigs,
+                config => config.LevelId == _levelId
+            );
+
+        if (_levelConfig == null)
+        {
+            Debug.LogError("LevelConfig for level"
+                           + $"ID {_levelId} not found.");
+            return;
+        }
+
+        _gridManager.GeneratePattern(_levelConfig.OutlineSprite);
+        // _gridManager.CheckForCompletedRows();
+
+        IReadOnlyLevelData levelData = _savesManager.LevelsData[_levelConfig.LevelId];
+
+        if (levelData.Progress != 1f && levelData.Progress != 0f)
+        {
+            _gridManager.SetPlayerPattern(levelData.CellStates);
+            _elapsedTime = levelData.ElapsedTime;
+            _attemptsManager.SetAttempts(levelData.Attempts);
+        }
+
+        _gridManager.OnCompleted += GameCompletedHandler;
+
+        _attemptsManager.OnAttemptsCountChanged += AttemptsCountChangedHandler;
+
+        _gameOverPanel.OnNextLevelClicked += NextLevelClickedHandler;
+        _gameOverPanel.OnRestartClicked += RestartClickedHandler;
+        _gameOverPanel.OnHomeClicked += GameOverHomeClickedHandler;
+
+        _pausePanel.OnRestartClicked += RestartClickedHandler;
+        _pausePanel.OnHomeClicked += PauseHomeClickedHandler;
+        _pausePanel.OnAppeared += PauseRequestedHandler;
+        _pausePanel.OnDisappeared += UnpauseRequestedHandler;
+    }
+
+    public void Tick()
+    {
+        if (_isGameActive)
+            _elapsedTime += Time.deltaTime;
+    }
+
+    public void Dispose()
+    {
+        _gridManager.OnCompleted -= GameCompletedHandler;
+
+        _attemptsManager.OnAttemptsCountChanged -= AttemptsCountChangedHandler;
+
+        _gameOverPanel.OnNextLevelClicked -= NextLevelClickedHandler;
+        _gameOverPanel.OnRestartClicked -= RestartClickedHandler;
+        _gameOverPanel.OnHomeClicked -= GameOverHomeClickedHandler;
+
+        _pausePanel.OnRestartClicked -= RestartClickedHandler;
+        _pausePanel.OnHomeClicked -= PauseHomeClickedHandler;
+        _pausePanel.OnAppeared -= PauseRequestedHandler;
+        _pausePanel.OnDisappeared -= UnpauseRequestedHandler;
+    }
+
+    private void GameCompletedHandler()
+    {
+        ProcessGameOver(true);
+    }
+
+    private void AttemptsCountChangedHandler(int currentValue, int previousValue)
+    {
+        if (currentValue <= 0)
+        {
+            ProcessGameOver(false);
+        }
+        else if (currentValue > previousValue)
+        {
+            ProcessContinue();
+        }
+    }
+
+    private void ProcessGameOver(bool isVictory)
+    {
+        OnGameOver?.Invoke(isVictory);
+
+        _isGameActive = false;
+
+        if (isVictory)
+        {
+            _signalBus.Fire(new LevelVictorySignal(_elapsedTime));
+
+            _savesManager.SaveLevelProgress(
+                _levelId,
+                true,
+                1f,
+                null,
+                _attemptsManager.AttemptsCount,
+                _elapsedTime
+            );
+#if UNITY_EDITOR
+            Debug.Log("You won!");
+#endif
+        }
+        else
+        {
+            _savesManager.SaveLevelProgress(
+                _levelId,
+                false,
+                0f,
+                null,
+                3,
+                0f
+            );
+#if UNITY_EDITOR
+            Debug.Log("Game Over! No attempts left.");
+#endif
+        }
+    }
+
+    private void ProcessContinue()
+    {
+        OnGameUnpaused?.Invoke();
+        _isGameActive = true;
+    }
+
+    private void NextLevelClickedHandler()
+    {
+        LevelConfig nextLevelConfig = _levelConfigs.FirstOrDefault(config =>
+            config.LevelId > _levelId && !_savesManager.LevelsData[config.LevelId].IsCompleted);
+
+        if (nextLevelConfig != null)
+        {
+            _sceneLoader.LoadLevel(nextLevelConfig.LevelId);
+            return;
+        }
+
+        nextLevelConfig = _levelConfigs.FirstOrDefault(
+            config => !_savesManager.LevelsData[config.LevelId].IsCompleted);
+
+        if (nextLevelConfig != null)
+        {
+            _sceneLoader.LoadLevel(nextLevelConfig.LevelId);
+            return;
+        }
+
+        _sceneLoader.LoadLevel(1);
+    }
+
+    private void RestartClickedHandler()
+    {
+        _sceneLoader.LoadLevel(_levelId);
+    }
+
+    private void GameOverHomeClickedHandler()
+    {
+        _sceneLoader.LoadMainMenu();
+    }
+
+    private void PauseHomeClickedHandler()
+    {
+        _savesManager.SaveLevelProgress(
+            _levelId,
+            false,
+            _gridManager.LevelProgress,
+            _gridManager.PlayerPattern,
+            _attemptsManager.AttemptsCount,
+            _elapsedTime
+        );
+
+        _sceneLoader.LoadMainMenu();
+    }
+
+    private void PauseRequestedHandler()
+    {
+        _isGameActive = false;
+
+        OnGamePaused?.Invoke();
+    }
+
+    private void UnpauseRequestedHandler()
+    {
+        _isGameActive = true;
+
+        OnGameUnpaused?.Invoke();
+    }
+}

@@ -1,0 +1,188 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b11a58205ec3474ca216360e9fa74a8, type: 3}
+  m_Name: EasyLevels Shared Data
+  m_EditorClassIdentifier: 
+  m_TableCollectionName: EasyLevels
+  m_TableCollectionNameGuidString: c3e82820b5a4a1b46875a2855076013d
+  m_Entries:
+  - m_Id: 46637614632960
+    m_Key: heart
+    m_Metadata:
+      m_Items: []
+  - m_Id: 338332919009280
+    m_Key: snowflake
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17810735572938752
+    m_Key: apple
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17810978691575808
+    m_Key: hourglass
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17811041010544640
+    m_Key: leaf
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18426157388271616
+    m_Key: star
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18454064764555264
+    m_Key: corn
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18454121228275712
+    m_Key: iceCream
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18454194322411520
+    m_Key: moon
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18468964014493696
+    m_Key: lolipop
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18477660492795904
+    m_Key: coffee
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18482103397388288
+    m_Key: bone
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18482137920704512
+    m_Key: cactus
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18485453354438656
+    m_Key: bow
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18490922907209728
+    m_Key: chicken
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18491682978009088
+    m_Key: toast
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18500847792295936
+    m_Key: planet
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18503859583586304
+    m_Key: octopus
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18734985972510720
+    m_Key: peach
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18795058899939328
+    m_Key: gamepad
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18796278813257728
+    m_Key: sponge_bob
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18854003063656448
+    m_Key: chicken_1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18854070461927424
+    m_Key: cupcake
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18893312865079296
+    m_Key: cow
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19109231100956672
+    m_Key: pikachu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19150745307934720
+    m_Key: batman
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19150854280146944
+    m_Key: snail
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19150892850966528
+    m_Key: kitty
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19150932109651968
+    m_Key: shrek
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19150998534844416
+    m_Key: kirby
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19151044571525120
+    m_Key: turtle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19151092734717952
+    m_Key: ghost
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19151135080411136
+    m_Key: popcorn
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19151184627724288
+    m_Key: flower
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19151323635347456
+    m_Key: whale
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19151364710166528
+    m_Key: agaric
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19151409022988288
+    m_Key: lemon
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19151448705298432
+    m_Key: harley_quinn
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19151591932391424
+    m_Key: eye
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19151627802079232
+    m_Key: penguin
+    m_Metadata:
+      m_Items: []
+  m_Metadata:
+    m_Items: []
+  m_KeyGenerator:
+    rid: 1428787927735599382
+  references:
+    version: 2
+    RefIds:
+    - rid: 1428787927735599382
+      type: {class: DistributedUIDGenerator, ns: UnityEngine.Localization.Tables, asm: Unity.Localization}
+      data:
+        m_CustomEpoch: 1748863356577

@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2d28bc443a98deb44b5ff4ae781c7f69, type: 3}
+  m_Name: Level_2014
+  m_EditorClassIdentifier: 
+  <LevelId>k__BackingField: 2014
+  <Name>k__BackingField:
+    m_TableReference:
+      m_TableCollectionName: HardLevels
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: dipper
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  <LevelDifficulty>k__BackingField: 2
+  <OutlineSprite>k__BackingField: {fileID: 1235945769838504952, guid: c94390bf0599acc45a34b00ad67066f2, type: 3}
+  <ColoredSprite>k__BackingField: {fileID: 4215391031175600868, guid: c94390bf0599acc45a34b00ad67066f2, type: 3}
+  references:
+    version: 2
+    RefIds: []

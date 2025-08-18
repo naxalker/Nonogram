@@ -1,0 +1,183 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: EasyLevels_en
+  m_EditorClassIdentifier: 
+  m_LocaleId:
+    m_Code: en
+  m_SharedData: {fileID: 11400000, guid: c3e82820b5a4a1b46875a2855076013d, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 46637614632960
+    m_Localized: Heart
+    m_Metadata:
+      m_Items: []
+  - m_Id: 338332919009280
+    m_Localized: Snowflake
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17810978691575808
+    m_Localized: Hourglass
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17810735572938752
+    m_Localized: Apple
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17811041010544640
+    m_Localized: Leaf
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18426157388271616
+    m_Localized: Star
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18454064764555264
+    m_Localized: Corn
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18454121228275712
+    m_Localized: Ice Cream
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18454194322411520
+    m_Localized: Moon
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18468964014493696
+    m_Localized: Lolipop
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18477660492795904
+    m_Localized: Coffee
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18482103397388288
+    m_Localized: Bone
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18482137920704512
+    m_Localized: Cactus
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18485453354438656
+    m_Localized: Bow
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18490922907209728
+    m_Localized: Chicken
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18491682978009088
+    m_Localized: Toast
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18500847792295936
+    m_Localized: Planet
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18503859583586304
+    m_Localized: Octopus
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18734985972510720
+    m_Localized: Peach
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18795058899939328
+    m_Localized: Gamepad
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18796278813257728
+    m_Localized: Sponge Bob
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18854003063656448
+    m_Localized: Chicken
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18854070461927424
+    m_Localized: Cupcake
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18893312865079296
+    m_Localized: Cow
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19109231100956672
+    m_Localized: Pikachu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19150745307934720
+    m_Localized: Batman
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19150854280146944
+    m_Localized: Snail
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19150892850966528
+    m_Localized: Kitty
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19150932109651968
+    m_Localized: Shrek
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19150998534844416
+    m_Localized: Kirby
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19151044571525120
+    m_Localized: Turtle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19151092734717952
+    m_Localized: Ghost
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19151135080411136
+    m_Localized: Popcorn
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19151184627724288
+    m_Localized: Flower
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19151323635347456
+    m_Localized: Whale
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19151364710166528
+    m_Localized: Agaric
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19151409022988288
+    m_Localized: Lemon
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19151448705298432
+    m_Localized: Harley Quinn
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19151591932391424
+    m_Localized: Eye
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19151627802079232
+    m_Localized: Penguin
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

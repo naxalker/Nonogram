@@ -1,0 +1,428 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b11a58205ec3474ca216360e9fa74a8, type: 3}
+  m_Name: MediumLevels Shared Data
+  m_EditorClassIdentifier: 
+  m_TableCollectionName: MediumLevels
+  m_TableCollectionNameGuidString: 94e4b4f0266e28e48a6b38576f91b273
+  m_Entries:
+  - m_Id: 99761745920
+    m_Key: house
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2651031040000
+    m_Key: mushroom
+    m_Metadata:
+      m_Items: []
+  - m_Id: 614122365652992
+    m_Key: dinosaur
+    m_Metadata:
+      m_Items: []
+  - m_Id: 614259200626688
+    m_Key: dolphin
+    m_Metadata:
+      m_Items: []
+  - m_Id: 614327672639488
+    m_Key: rabbit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 642151192203264
+    m_Key: cloud
+    m_Metadata:
+      m_Items: []
+  - m_Id: 642220498882560
+    m_Key: muzzle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 642263758934016
+    m_Key: frog
+    m_Metadata:
+      m_Items: []
+  - m_Id: 651047235489792
+    m_Key: fox
+    m_Metadata:
+      m_Items: []
+  - m_Id: 652055172878336
+    m_Key: bat
+    m_Metadata:
+      m_Items: []
+  - m_Id: 668713568440320
+    m_Key: strawberry
+    m_Metadata:
+      m_Items: []
+  - m_Id: 671577334353920
+    m_Key: cherry
+    m_Metadata:
+      m_Items: []
+  - m_Id: 675195781386240
+    m_Key: butterfly
+    m_Metadata:
+      m_Items: []
+  - m_Id: 686856487571456
+    m_Key: stitch
+    m_Metadata:
+      m_Items: []
+  - m_Id: 687459460714496
+    m_Key: sushi
+    m_Metadata:
+      m_Items: []
+  - m_Id: 729447216189440
+    m_Key: astronaut
+    m_Metadata:
+      m_Items: []
+  - m_Id: 923243594870784
+    m_Key: earth
+    m_Metadata:
+      m_Items: []
+  - m_Id: 962084572762112
+    m_Key: clown_fish
+    m_Metadata:
+      m_Items: []
+  - m_Id: 968254196813824
+    m_Key: starfish
+    m_Metadata:
+      m_Items: []
+  - m_Id: 981149438668800
+    m_Key: cd
+    m_Metadata:
+      m_Items: []
+  - m_Id: 985489154994176
+    m_Key: cow
+    m_Metadata:
+      m_Items: []
+  - m_Id: 986810658549760
+    m_Key: acorn
+    m_Metadata:
+      m_Items: []
+  - m_Id: 999103966441472
+    m_Key: mouse
+    m_Metadata:
+      m_Items: []
+  - m_Id: 999157536092160
+    m_Key: cookie
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1016047426867200
+    m_Key: mable
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1024327855378432
+    m_Key: hamster
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1024389339680768
+    m_Key: bananas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1024437276381184
+    m_Key: photo_camera
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1024498660020224
+    m_Key: wendy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1024563583651840
+    m_Key: billiard_ball
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1033872774270976
+    m_Key: pig
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1033978793693184
+    m_Key: baby_yoda
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1034029439913984
+    m_Key: rainbow
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1048164756099072
+    m_Key: monkey
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1048246377254912
+    m_Key: burger
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1048286172811264
+    m_Key: pocket_watch
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1048549877092352
+    m_Key: woody
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1064133205430272
+    m_Key: snake
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1064293851467776
+    m_Key: floppy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1064352227790848
+    m_Key: snoopy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1064399535345664
+    m_Key: potion
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1072605120696320
+    m_Key: horse
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1072660623921152
+    m_Key: daisy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1072701560328192
+    m_Key: mario
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1072742236688384
+    m_Key: diamond
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1079136318918656
+    m_Key: bunny
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1079177288880128
+    m_Key: quill
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1079210629402624
+    m_Key: gameboy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1080850858119168
+    m_Key: capybara
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1081011080531968
+    m_Key: seagull
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1297679522205696
+    m_Key: mandarin
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1297728557813760
+    m_Key: santa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1297785671651328
+    m_Key: scooby_doo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1297852243644416
+    m_Key: house_cactus
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1297927585927168
+    m_Key: avocado
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1297994535407616
+    m_Key: parrot
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1298039980691456
+    m_Key: pumpkin
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1298099221041152
+    m_Key: giraffe
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1298143282204672
+    m_Key: fried_egg
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1298215243878400
+    m_Key: totoro
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1299573367902208
+    m_Key: flowerbed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1299628799823872
+    m_Key: kiwi
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1299675557924864
+    m_Key: potted_flower
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1299747196637184
+    m_Key: donatello
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1299804708933632
+    m_Key: florarium
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1299873424216064
+    m_Key: mr_Krabs
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1300075199598592
+    m_Key: tacos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1300121773150208
+    m_Key: finn
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1300160515936256
+    m_Key: slime
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1300195873918976
+    m_Key: perry
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1300277297942528
+    m_Key: gamepad
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1300327562481664
+    m_Key: salad
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1300386995769344
+    m_Key: lemonade
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1300439114190848
+    m_Key: axolotl
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1352751590371328
+    m_Key: baby_whale
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1352835765858304
+    m_Key: mustache
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1352883421540352
+    m_Key: lips
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1352920587268096
+    m_Key: spyro
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1352961704030208
+    m_Key: crown
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1352999142387712
+    m_Key: little_dinosaur
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1353219070717952
+    m_Key: dolphin_girl
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1353935382343680
+    m_Key: mushroom_1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1354054878064640
+    m_Key: broccoli
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1354109550817280
+    m_Key: tomato
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1354153100275712
+    m_Key: shuriken
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1354198419730432
+    m_Key: flamingo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1391176590782464
+    m_Key: mcqueen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1391373936979968
+    m_Key: plane
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1391445995122688
+    m_Key: coin
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1391490966450176
+    m_Key: pepper
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1391530602622976
+    m_Key: gun
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1391569852919808
+    m_Key: cake
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1391653856440320
+    m_Key: potato
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1391702137073664
+    m_Key: aquarium
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1391758508519424
+    m_Key: elephant
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1391809762914304
+    m_Key: chameleon
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1391861382213632
+    m_Key: candle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1391906236100608
+    m_Key: crystal
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1391950813163520
+    m_Key: cheese
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1391987446214656
+    m_Key: grape
+    m_Metadata:
+      m_Items: []
+  m_Metadata:
+    m_Items: []
+  m_KeyGenerator:
+    rid: 3682810288987963462
+  references:
+    version: 2
+    RefIds:
+    - rid: 3682810288987963462
+      type: {class: DistributedUIDGenerator, ns: UnityEngine.Localization.Tables, asm: Unity.Localization}
+      data:
+        m_CustomEpoch: 1753110093301
