@@ -1,6 +1,5 @@
 using Cysharp.Threading.Tasks;
 using UnityEngine.SceneManagement;
-using YG;
 using Zenject;
 
 public class GameSceneLoader
@@ -21,9 +20,9 @@ public class GameSceneLoader
 
     private async UniTask LoadLevelAsync(int levelId)
     {
-        if (YG2.isTimerAdvCompleted)
+        if (PlatformBridge.Service.IsInterstitialReady)
         {
-            YG2.InterstitialAdvShow();
+            PlatformBridge.Service.ShowInterstitial();
         }
         else
         {
@@ -45,9 +44,9 @@ public class GameSceneLoader
 
     private async UniTask LoadMainMenuAsync()
     {
-        if (YG2.isTimerAdvCompleted)
+        if (PlatformBridge.Service.IsInterstitialReady)
         {
-            YG2.InterstitialAdvShow();
+            PlatformBridge.Service.ShowInterstitial();
         }
         else
         {

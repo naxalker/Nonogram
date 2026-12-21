@@ -1,8 +1,7 @@
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Networking;
-using YG;
-using YG.Utils.LB;
 
 public class Leaderboard : MonoBehaviour
 {
@@ -12,7 +11,6 @@ public class Leaderboard : MonoBehaviour
     private const string LEADERBOARD_NAME = "levelsCompleted";
 #endif
     private const int DIAMOND_ENTRIES = 3;
-    private const int AROUND_ENTRIES = 1;
     private const float GOLD_THRESHOLD_PERCENTAGE = 0.15f;
     private const float SILVER_THRESHOLD_PERCENTAGE = 0.35f;
     private const int MIN_SCORE = 10;
@@ -24,41 +22,35 @@ public class Leaderboard : MonoBehaviour
     [SerializeField] private Sprite _silverCrownSprite;
     [SerializeField] private Sprite _bronzeCrownSprite;
 
-    private void Awake()
-    {
-        YG2.onGetLeaderboard += GetLeaderboardHandler;
-    }
-
-    private void OnDestroy()
-    {
-        YG2.onGetLeaderboard -= GetLeaderboardHandler;
-    }
-
     private void Start()
     {
-        YG2.GetLeaderboard(LEADERBOARD_NAME, DIAMOND_ENTRIES, AROUND_ENTRIES);
+        PlatformBridge.Service.GetLeaderboardEntries(LEADERBOARD_NAME, GetLeaderboardHandler);
     }
 
-    private void GetLeaderboardHandler(LBData data)
+    private void GetLeaderboardHandler(List<LeaderboardEntry> players)
     {
-        for (int i = 0; i < data.players.Length && i < MAX_ENTRIES; i++)
+        // The menu may have been unloaded before the leaderboard arrived.
+        if (this == null)
+            return;
+
+        for (int i = 0; i < players.Count && i < MAX_ENTRIES; i++)
         {
-            LBPlayerData player = data.players[i];
+            LeaderboardEntry player = players[i];
 
             PlayerEntry entry = Instantiate(_playerEntryPrefab, transform);
 
             Sprite rankSprite =
-                GetRankSprite(player.rank, player.score, data.players.Length);
+                GetRankSprite(player.Rank, player.Score, players.Count);
 
             entry.Setup(
-                player.rank,
+                player.Rank,
                 rankSprite,
-                player.name,
-                player.score,
-                data.currentPlayer != null && data.currentPlayer.rank == player.rank
+                player.Name,
+                player.Score,
+                player.IsCurrentPlayer
             );
 
-            StartCoroutine(LoadPlayerPhoto(player.photo, entry));
+            StartCoroutine(LoadPlayerPhoto(player.PhotoUrl, entry));
         }
     }
 

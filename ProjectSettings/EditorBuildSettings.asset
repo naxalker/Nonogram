@@ -6,6 +6,9 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
+    path: Assets/Nonogram/Scenes/Bootstrap.unity
+    guid: 9ae096d8258f38e449ab98bcf706c5ba
+  - enabled: 1
     path: Assets/Nonogram/Scenes/Menu.unity
     guid: 922b9433de9f6fb438a693ec4700da19
   - enabled: 1

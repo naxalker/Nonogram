@@ -1,7 +1,6 @@
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
-using YG;
 using Zenject;
 
 [RequireComponent(typeof(Button))]
@@ -36,7 +35,7 @@ public class HintButton : MonoBehaviour
 
     private void HintButtonClickedHandler()
     {
-        YG2.RewardedAdvShow("hint", () =>
+        PlatformBridge.Service.ShowRewarded("hint", () =>
         {
             _gridManager.RevealRandomCells(GetHintValue());
 

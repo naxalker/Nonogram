@@ -3,8 +3,6 @@ using System.Linq;
 using UnityEngine;
 using Zenject;
 using Newtonsoft.Json;
-using PlayerPrefs = RedefineYG.PlayerPrefs;
-using YG;
 
 [Serializable]
 public class StatisticsData
@@ -70,8 +68,8 @@ public class StatisticsManager :
 
     public void ResetProgress()
     {
-        PlayerPrefs.DeleteKey(STATISTICS_KEY);
-        PlayerPrefs.Save();
+        PlatformBridge.Service.DeleteKey(STATISTICS_KEY);
+        PlatformBridge.Service.Save();
 
         AttemptsSpent = 0;
         TotalTime = 0f;
@@ -86,7 +84,7 @@ public class StatisticsManager :
         {
             _levelsCompletedMax = CompletedLevels;
 
-            YG2.SetLeaderboard("levelsCompleted", _levelsCompletedMax);
+            PlatformBridge.Service.SetLeaderboardScore("levelsCompleted", _levelsCompletedMax);
         }
 
         SaveStatistics();
@@ -107,19 +105,19 @@ public class StatisticsManager :
             TimePlaying = _timePlaying
         };
 
-        PlayerPrefs.SetString(
+        PlatformBridge.Service.SetString(
             STATISTICS_KEY,
             JsonConvert.SerializeObject(data)
         );
 
-        PlayerPrefs.SetInt(LEVELS_COMPLETED_KEY, _levelsCompletedMax);
+        PlatformBridge.Service.SetInt(LEVELS_COMPLETED_KEY, _levelsCompletedMax);
 
-        PlayerPrefs.Save();
+        PlatformBridge.Service.Save();
     }
 
     private void LoadStatistics()
     {
-        string json = PlayerPrefs.GetString(STATISTICS_KEY, "{}");
+        string json = PlatformBridge.Service.GetString(STATISTICS_KEY, "{}");
         StatisticsData data =
             JsonConvert.DeserializeObject<StatisticsData>(json);
 
@@ -128,6 +126,6 @@ public class StatisticsManager :
         _timePlaying = data.TimePlaying;
 
         _levelsCompletedMax =
-            PlayerPrefs.GetInt(LEVELS_COMPLETED_KEY, 0);
+            PlatformBridge.Service.GetInt(LEVELS_COMPLETED_KEY, 0);
     }
 }

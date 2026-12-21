@@ -1,0 +1,193 @@
+#if PLAYGAMA
+using Newtonsoft.Json;
+using Playgama;
+using Playgama.Modules.Advertisement;
+using Playgama.Modules.Leaderboards;
+using Playgama.Modules.Platform;
+using System;
+using System.Collections.Generic;
+using System.Globalization;
+using UnityEngine;
+using UnityEngine.EventSystems;
+
+public class PlaygamaService : IPlatformService
+{
+    // All saves are kept in one storage key, so they are loaded once on start and the game reads them synchronously.
+    private const string SAVES_KEY = "saves";
+
+    private Dictionary<string, string> _saves = new();
+    private bool _isSaveInProgress;
+    private bool _isSavePending;
+
+    private float _lastInterstitialTime;
+    private Action _onRewarded;
+    private EventSystem _pausedEventSystem;
+
+    // Bridge silently ignores interstitials shown before its minimum delay has passed.
+    public bool IsInterstitialReady =>
+        Bridge.advertisement.isInterstitialSupported
+        && Time.realtimeSinceStartup - _lastInterstitialTime >= Bridge.advertisement.minimumDelayBetweenInterstitial;
+
+    public void Initialize(Action onInitialized)
+    {
+        _lastInterstitialTime = Time.realtimeSinceStartup;
+
+        Bridge.advertisement.interstitialStateChanged += InterstitialStateChangedHandler;
+        Bridge.advertisement.rewardedStateChanged += RewardedStateChangedHandler;
+        Bridge.platform.audioStateChanged += AudioStateChangedHandler;
+        Bridge.platform.pauseStateChanged += PauseStateChangedHandler;
+
+        AudioStateChangedHandler(Bridge.platform.isAudioEnabled);
+
+        Bridge.storage.Get(SAVES_KEY, (success, json) =>
+        {
+            if (success && !string.IsNullOrEmpty(json))
+                _saves = JsonConvert.DeserializeObject<Dictionary<string, string>>(json);
+
+            onInitialized?.Invoke();
+        });
+    }
+
+    public void GameReady() => Bridge.platform.SendMessage(PlatformMessage.GameReady);
+
+    public void ShowInterstitial() => Bridge.advertisement.ShowInterstitial();
+
+    // Failures are reported by Bridge itself (useBuiltInErrorPopup in playgama-bridge-config.json).
+    public void ShowRewarded(string placement, Action onRewarded)
+    {
+        _onRewarded = onRewarded;
+        Bridge.advertisement.ShowRewarded(placement);
+    }
+
+    public string GetLanguage() => Bridge.platform.language;
+
+    public string GetPlayerName() => Bridge.player.isAuthorized ? Bridge.player.name : null;
+
+    public void SetLeaderboardScore(string leaderboardId, int score)
+    {
+        if (Bridge.leaderboards.type != LeaderboardType.NotAvailable)
+            Bridge.leaderboards.SetScore(leaderboardId, score);
+    }
+
+    // Only in-game leaderboards return entries, the others are shown by the platform itself.
+    public void GetLeaderboardEntries(string leaderboardId, Action<List<LeaderboardEntry>> onComplete)
+    {
+        if (Bridge.leaderboards.type != LeaderboardType.InGame)
+        {
+            onComplete?.Invoke(new List<LeaderboardEntry>());
+            return;
+        }
+
+        Bridge.leaderboards.GetEntries(leaderboardId, (success, data) =>
+        {
+            var entries = new List<LeaderboardEntry>();
+
+            if (success)
+            {
+                string playerId = Bridge.player.id;
+
+                foreach (Dictionary<string, string> entry in data)
+                {
+                    // Bridge's JSON parser turns a missing photo into the "null" string.
+                    string photo = entry["photo"] != "null" ? entry["photo"] : null;
+
+                    entries.Add(new LeaderboardEntry(
+                        ParseInt(entry["rank"]),
+                        entry["name"],
+                        ParseInt(entry["score"]),
+                        photo,
+                        playerId != null && entry["id"] == playerId));
+                }
+            }
+
+            onComplete?.Invoke(entries);
+        });
+    }
+
+    public bool HasKey(string key) => _saves.ContainsKey(key);
+
+    public string GetString(string key, string defaultValue) => _saves.TryGetValue(key, out string value) ? value : defaultValue;
+
+    public int GetInt(string key, int defaultValue) => _saves.TryGetValue(key, out string value) ? ParseInt(value) : defaultValue;
+
+    public void SetString(string key, string value) => _saves[key] = value;
+
+    public void SetInt(string key, int value) => _saves[key] = value.ToString(CultureInfo.InvariantCulture);
+
+    public void DeleteKey(string key) => _saves.Remove(key);
+
+    // Bridge.storage ignores a new value while a save of the same key is in progress, so the latest saves are resent afterwards.
+    public void Save()
+    {
+        // Bridge is already destroyed when the application is quitting.
+        if (Bridge.instance == null)
+            return;
+
+        if (_isSaveInProgress)
+        {
+            _isSavePending = true;
+            return;
+        }
+
+        _isSaveInProgress = true;
+
+        Bridge.storage.Set(SAVES_KEY, JsonConvert.SerializeObject(_saves), _ =>
+        {
+            _isSaveInProgress = false;
+
+            if (_isSavePending)
+            {
+                _isSavePending = false;
+                Save();
+            }
+        });
+    }
+
+    private static int ParseInt(string value) => int.Parse(value, CultureInfo.InvariantCulture);
+
+    private void InterstitialStateChangedHandler(InterstitialState state)
+    {
+        if (state == InterstitialState.Closed || state == InterstitialState.Failed)
+            _lastInterstitialTime = Time.realtimeSinceStartup;
+    }
+
+    private void RewardedStateChangedHandler(RewardedState state)
+    {
+        if (state == RewardedState.Rewarded)
+        {
+            _onRewarded?.Invoke();
+            _onRewarded = null;
+        }
+    }
+
+    private void AudioStateChangedHandler(bool isEnabled)
+    {
+        AudioListener.pause = !isEnabled;
+    }
+
+    private void PauseStateChangedHandler(bool isPaused)
+    {
+        if (isPaused)
+        {
+            Time.timeScale = 0;
+
+            // EventSystem.current becomes null once the EventSystem is disabled, so keep the reference to re-enable it.
+            if (EventSystem.current != null)
+            {
+                _pausedEventSystem = EventSystem.current;
+                _pausedEventSystem.enabled = false;
+            }
+        }
+        else
+        {
+            Time.timeScale = 1;
+
+            if (_pausedEventSystem != null)
+            {
+                _pausedEventSystem.enabled = true;
+                _pausedEventSystem = null;
+            }
+        }
+    }
+}
+#endif

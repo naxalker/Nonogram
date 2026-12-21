@@ -7,7 +7,6 @@ using TMPro;
 using Random = UnityEngine.Random;
 using UnityEngine.Localization;
 using Cysharp.Threading.Tasks;
-using YG;
 
 [RequireComponent(typeof(AudioSource))]
 public class GameOverPanel : MonoBehaviour
@@ -194,7 +193,7 @@ public class GameOverPanel : MonoBehaviour
 
     private void ExtraLifeButtonClickedHandler()
     {
-        YG2.RewardedAdvShow("extraLife", () =>
+        PlatformBridge.Service.ShowRewarded("extraLife", () =>
         {
             _attemptsManager.AddExtraAttempt();
 

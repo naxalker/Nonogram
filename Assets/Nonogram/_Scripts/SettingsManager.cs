@@ -2,9 +2,7 @@ using Cysharp.Threading.Tasks;
 using UnityEngine;
 using UnityEngine.Audio;
 using UnityEngine.Localization.Settings;
-using YG;
 using Zenject;
-using PlayerPrefs = RedefineYG.PlayerPrefs;
 
 public class SettingsManager : IInitializable
 {
@@ -35,7 +33,7 @@ public class SettingsManager : IInitializable
 
     public void Initialize()
     {
-        _isVolumeOn = PlayerPrefs.GetInt(VolumeKey, 1) == 1;
+        _isVolumeOn = PlatformBridge.Service.GetInt(VolumeKey, 1) == 1;
 
         InitializeLanguage();
     }
@@ -46,8 +44,8 @@ public class SettingsManager : IInitializable
 
         _audioMixer.SetFloat("MasterVolume", _isVolumeOn ? 0f : -80f);
 
-        PlayerPrefs.SetInt(VolumeKey, _isVolumeOn ? 1 : 0);
-        PlayerPrefs.Save();
+        PlatformBridge.Service.SetInt(VolumeKey, _isVolumeOn ? 1 : 0);
+        PlatformBridge.Service.Save();
     }
 
     public void ToggleLanguage()
@@ -70,23 +68,23 @@ public class SettingsManager : IInitializable
             LocalizationSettings.AvailableLocales.GetLocale(_locale);
 
 #if !YandexGamesPlatform_yg
-        PlayerPrefs.SetString(LocaleKey, _locale);
-        PlayerPrefs.Save();
+        PlatformBridge.Service.SetString(LocaleKey, _locale);
+        PlatformBridge.Service.Save();
 #endif
     }
 
     private void InitializeLanguage()
     {
 #if YandexGamesPlatform_yg
-        _locale = YG2.envir.language == "ru" ? "ru" : "en";
+        _locale = PlatformBridge.Service.GetLanguage() == "ru" ? "ru" : "en";
 #else
-        if (PlayerPrefs.HasKey(LocaleKey))
+        if (PlatformBridge.Service.HasKey(LocaleKey))
         {
-            _locale = PlayerPrefs.GetString(LocaleKey);
+            _locale = PlatformBridge.Service.GetString(LocaleKey, null);
         }
         else
         {
-            _locale = YG2.envir.language == "ru" ? "ru" : "en";
+            _locale = PlatformBridge.Service.GetLanguage() == "ru" ? "ru" : "en";
         }
 #endif
 

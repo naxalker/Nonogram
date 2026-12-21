@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using Newtonsoft.Json;
 using UnityEngine;
 using Zenject;
-using PlayerPrefs = RedefineYG.PlayerPrefs;
 
 public interface IReadOnlyGameData
 {
@@ -149,14 +148,14 @@ public class SavesManager : IResettable, IInitializable, IDisposable
 
     public void ResetProgress()
     {
-        PlayerPrefs.DeleteKey(GAME_DATA_KEY);
+        PlatformBridge.Service.DeleteKey(GAME_DATA_KEY);
         LoadGameData();
-        PlayerPrefs.Save();
+        PlatformBridge.Service.Save();
     }
 
     private void LoadGameData()
     {
-        string json = PlayerPrefs.GetString(GAME_DATA_KEY, "{}");
+        string json = PlatformBridge.Service.GetString(GAME_DATA_KEY, "{}");
 
         try
         {
@@ -190,7 +189,7 @@ public class SavesManager : IResettable, IInitializable, IDisposable
 #if UNITY_EDITOR
         Debug.Log($"Saving game data: {json}");
 #endif
-        PlayerPrefs.SetString(GAME_DATA_KEY, json);
-        PlayerPrefs.Save();
+        PlatformBridge.Service.SetString(GAME_DATA_KEY, json);
+        PlatformBridge.Service.Save();
     }
 }

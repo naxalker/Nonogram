@@ -3,7 +3,6 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.Localization;
 using UnityEngine.Localization.Settings;
-using YG;
 
 [RequireComponent(typeof(TextMeshProUGUI))]
 public class GreetingsLabel : MonoBehaviour
@@ -29,7 +28,7 @@ public class GreetingsLabel : MonoBehaviour
 
     private void Start()
     {
-        _playerName = YG2.player.name;
+        _playerName = PlatformBridge.Service.GetPlayerName();
 
         UpdateGreetings();
     }
@@ -43,7 +42,7 @@ public class GreetingsLabel : MonoBehaviour
     {
         string playerName = _playerName;
 
-        if (_playerName == "unauthorized" || _playerName == "anonymous")
+        if (_playerName == null)
         {
             playerName = await _guestString.GetLocalizedStringAsync();
         }
