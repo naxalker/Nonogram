@@ -19,6 +19,9 @@ public class SettingsPanel : MonoBehaviour
     [SerializeField] private Button _languageButton;
     [SerializeField] private TextMeshProUGUI _languageText;
 
+    [Header("Theme Button")]
+    [SerializeField] private Button _themeButton;
+
     [Header("Reset Settings")]
     [SerializeField] private Button _resetButton;
     [SerializeField] private GameObject _resetWarningPanel;
@@ -26,11 +29,13 @@ public class SettingsPanel : MonoBehaviour
     [SerializeField] private Button _cancelResetButton;
 
     private SettingsManager _settingsManager;
+    private ThemeManager _themeManager;
 
     [Inject]
-    private void Construct(SettingsManager settingsManager)
+    private void Construct(SettingsManager settingsManager, ThemeManager themeManager)
     {
         _settingsManager = settingsManager;
+        _themeManager = themeManager;
     }
 
     private void Awake()
@@ -38,6 +43,8 @@ public class SettingsPanel : MonoBehaviour
         _volumeButton.onClick.AddListener(VolumeButtonClickHandler);
 
         _languageButton.onClick.AddListener(LanguageButtonClickedHandler);
+
+        _themeButton.onClick.AddListener(ThemeButtonClickedHandler);
 
         _resetButton.onClick.AddListener(ResetButtonClickedHandler);
         _confirmResetButton.onClick.AddListener(ConfirmResetClickedHandler);
@@ -63,6 +70,11 @@ public class SettingsPanel : MonoBehaviour
         _settingsManager.ToggleLanguage();
 
         _languageText.text = _settingsManager.Locale;
+    }
+
+    private void ThemeButtonClickedHandler()
+    {
+        _themeManager.NextTheme();
     }
 
     private void ResetButtonClickedHandler()

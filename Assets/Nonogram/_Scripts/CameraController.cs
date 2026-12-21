@@ -102,9 +102,14 @@ public class CameraController : MonoBehaviour
 
     private void GameOverHandler(bool isVictory)
     {
+        // On victory the clues fade out, so the picture itself is centered.
+        Vector3 targetPosition = isVictory
+            ? new Vector3(_gridRenderer.CellsCenter.x, _gridRenderer.CellsCenter.y, _initPosition.z)
+            : _initPosition;
+
         _camera.DOOrthoSize(_initCamSize, 0.5f)
             .SetEase(Ease.OutCubic);
-        _camera.transform.DOMove(_initPosition, 0.5f)
+        _camera.transform.DOMove(targetPosition, 0.5f)
             .SetEase(Ease.OutCubic);
     }
 }

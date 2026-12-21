@@ -50,6 +50,7 @@ public class LevelData : IReadOnlyLevelData
     public CellType[,] CellStates;
     public int Attempts;
     public float ElapsedTime;
+    public int Stars; // best result: attempts left when the level was solved
 
     public LevelData(int levelId,
                      bool isCompleted = false,
@@ -57,7 +58,8 @@ public class LevelData : IReadOnlyLevelData
                      float progress = 0f,
                      CellType[,] cellStates = null,
                      int attempts = 0,
-                     float elapsedTime = 0f)
+                     float elapsedTime = 0f,
+                     int stars = 0)
     {
         LevelId = levelId;
         IsCompleted = isCompleted;
@@ -66,6 +68,7 @@ public class LevelData : IReadOnlyLevelData
         CellStates = cellStates;
         Attempts = attempts;
         ElapsedTime = elapsedTime;
+        Stars = stars;
     }
 
     [JsonIgnore]
@@ -92,7 +95,7 @@ public class LevelData : IReadOnlyLevelData
 
 public class SavesManager : IResettable, IInitializable, IDisposable
 {
-    private const string GAME_DATA_KEY = "gameData";
+    public const string GAME_DATA_KEY = "gameData";
 
     private GameData _gameData;
 
@@ -127,18 +130,22 @@ public class SavesManager : IResettable, IInitializable, IDisposable
         float progress,
         CellType[,] cellStates,
         int attempts,
-        float time)
+        float time,
+        bool isDailyPuzzle)
     {
-        _gameData.LastPlayedLevelId = levelId;
+        // The daily puzzle can be any level, it must not move the player's place in the level order.
+        if (!isDailyPuzzle)
+            _gameData.LastPlayedLevelId = levelId;
 
         LevelData levelData = new LevelData(
             levelId,
             isCompleted || _gameData.LevelsData[levelId].IsCompleted,
-            isCompleted && attempts == 3,
+            (isCompleted && attempts == 3) || _gameData.LevelsData[levelId].NoMistakes,
             progress,
             cellStates,
             attempts,
-            time
+            time,
+            Mathf.Max(_gameData.LevelsData[levelId].Stars, isCompleted ? attempts : 0)
         );
 
         _gameData.LevelsData[levelId] = levelData;
@@ -178,6 +185,13 @@ public class SavesManager : IResettable, IInitializable, IDisposable
                 _gameData.LevelsData[_levelConfigs[i].LevelId] =
                     new LevelData(_levelConfigs[i].LevelId);
             }
+        }
+
+        // Levels solved before stars were added.
+        foreach (LevelData level in _gameData.LevelsData.Values)
+        {
+            if (level.IsCompleted && level.Stars == 0)
+                level.Stars = Mathf.Clamp(level.Attempts, 1, AttemptsManager.MAX_ATTEMPTS);
         }
     }
 

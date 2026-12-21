@@ -1,0 +1,423 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: MediumLevels_es
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.StringTable
+  m_LocaleId:
+    m_Code: es
+  m_SharedData: {fileID: 11400000, guid: 94e4b4f0266e28e48a6b38576f91b273, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 99761745920
+    m_Localized: Casa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2651031040000
+    m_Localized: Seta
+    m_Metadata:
+      m_Items: []
+  - m_Id: 614122365652992
+    m_Localized: Dinosaurio
+    m_Metadata:
+      m_Items: []
+  - m_Id: 614259200626688
+    m_Localized: "Delf\xEDn"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 614327672639488
+    m_Localized: Conejo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 642151192203264
+    m_Localized: Nube
+    m_Metadata:
+      m_Items: []
+  - m_Id: 642220498882560
+    m_Localized: Carita
+    m_Metadata:
+      m_Items: []
+  - m_Id: 642263758934016
+    m_Localized: Rana
+    m_Metadata:
+      m_Items: []
+  - m_Id: 651047235489792
+    m_Localized: Zorro
+    m_Metadata:
+      m_Items: []
+  - m_Id: 652055172878336
+    m_Localized: "Murci\xE9lago"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 668713568440320
+    m_Localized: Fresa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 671577334353920
+    m_Localized: Cereza
+    m_Metadata:
+      m_Items: []
+  - m_Id: 675195781386240
+    m_Localized: Mariposa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 686856487571456
+    m_Localized: Stitch
+    m_Metadata:
+      m_Items: []
+  - m_Id: 687459460714496
+    m_Localized: Sushi
+    m_Metadata:
+      m_Items: []
+  - m_Id: 729447216189440
+    m_Localized: Astronauta
+    m_Metadata:
+      m_Items: []
+  - m_Id: 923243594870784
+    m_Localized: Tierra
+    m_Metadata:
+      m_Items: []
+  - m_Id: 962084572762112
+    m_Localized: Pez payaso
+    m_Metadata:
+      m_Items: []
+  - m_Id: 968254196813824
+    m_Localized: Estrella de mar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 981149438668800
+    m_Localized: Disco CD
+    m_Metadata:
+      m_Items: []
+  - m_Id: 985489154994176
+    m_Localized: Vaca
+    m_Metadata:
+      m_Items: []
+  - m_Id: 986810658549760
+    m_Localized: Bellota
+    m_Metadata:
+      m_Items: []
+  - m_Id: 999103966441472
+    m_Localized: "Rat\xF3n"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 999157536092160
+    m_Localized: Galleta
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1016047426867200
+    m_Localized: Mabel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1024327855378432
+    m_Localized: "H\xE1mster"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1024389339680768
+    m_Localized: "Pl\xE1tanos"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1024437276381184
+    m_Localized: "C\xE1mara de fotos"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1024498660020224
+    m_Localized: Wendy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1024563583651840
+    m_Localized: Bola de billar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1033872774270976
+    m_Localized: Cerdito
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1033978793693184
+    m_Localized: Baby Yoda
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1034029439913984
+    m_Localized: "Arco\xEDris"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1048164756099072
+    m_Localized: Mono
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1048246377254912
+    m_Localized: Hamburguesa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1048286172811264
+    m_Localized: Reloj de bolsillo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1048549877092352
+    m_Localized: Woody
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1064133205430272
+    m_Localized: Serpiente
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1064293851467776
+    m_Localized: Disquete
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1064352227790848
+    m_Localized: Snoopy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1064399535345664
+    m_Localized: "Poci\xF3n"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1072605120696320
+    m_Localized: Caballo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1072660623921152
+    m_Localized: Margarita
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1072701560328192
+    m_Localized: Mario
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1072742236688384
+    m_Localized: Diamante
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1079136318918656
+    m_Localized: Conejito
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1079177288880128
+    m_Localized: Pluma
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1079210629402624
+    m_Localized: Gameboy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1080850858119168
+    m_Localized: Capibara
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1081011080531968
+    m_Localized: Gaviota
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1297679522205696
+    m_Localized: Mandarina
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1297728557813760
+    m_Localized: "Pap\xE1 Noel"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1297785671651328
+    m_Localized: Scooby-Doo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1297852243644416
+    m_Localized: Cactus de interior
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1297927585927168
+    m_Localized: Aguacate
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1297994535407616
+    m_Localized: Loro
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1298039980691456
+    m_Localized: Calabaza
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1298099221041152
+    m_Localized: Jirafa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1298143282204672
+    m_Localized: Huevo frito
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1298215243878400
+    m_Localized: Totoro
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1299573367902208
+    m_Localized: Macizo de flores
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1299628799823872
+    m_Localized: Kiwi
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1299675557924864
+    m_Localized: Flor en maceta
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1299747196637184
+    m_Localized: Donatello
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1299804708933632
+    m_Localized: Terrario
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1299873424216064
+    m_Localized: Don Cangrejo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1300075199598592
+    m_Localized: Tacos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1300121773150208
+    m_Localized: Finn
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1300160515936256
+    m_Localized: Slime
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1300195873918976
+    m_Localized: Perry
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1300277297942528
+    m_Localized: Mando
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1300327562481664
+    m_Localized: Ensalada
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1300386995769344
+    m_Localized: Limonada
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1300439114190848
+    m_Localized: Ajolote
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1352751590371328
+    m_Localized: Ballenita
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1352835765858304
+    m_Localized: Bigote
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1352883421540352
+    m_Localized: Labios
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1352920587268096
+    m_Localized: Spyro
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1352961704030208
+    m_Localized: Corona
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1352999142387712
+    m_Localized: "Peque\xF1o dinosaurio"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1353219070717952
+    m_Localized: Delfina
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1353935382343680
+    m_Localized: Seta
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1354054878064640
+    m_Localized: "Br\xF3coli"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1354109550817280
+    m_Localized: Tomate
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1354153100275712
+    m_Localized: Shuriken
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1354198419730432
+    m_Localized: Flamenco
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1391176590782464
+    m_Localized: Rayo McQueen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1391373936979968
+    m_Localized: "Avi\xF3n"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1391445995122688
+    m_Localized: Moneda
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1391490966450176
+    m_Localized: Pimiento
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1391530602622976
+    m_Localized: Pistola
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1391569852919808
+    m_Localized: Trozo de tarta
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1391653856440320
+    m_Localized: Patata
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1391702137073664
+    m_Localized: Acuario
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1391758508519424
+    m_Localized: Elefante
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1391809762914304
+    m_Localized: "Camale\xF3n"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1391861382213632
+    m_Localized: Vela
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1391906236100608
+    m_Localized: Cristal
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1391950813163520
+    m_Localized: Queso
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1391987446214656
+    m_Localized: Uvas
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

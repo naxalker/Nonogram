@@ -155,6 +155,74 @@ MonoBehaviour:
     m_Localized: Decline
     m_Metadata:
       m_Items: []
+  - m_Id: 205598183949242368
+    m_Localized: This is a nonogram! Fill in cells to reveal a hidden picture. The
+      numbers on the left and on top are clues.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 205598183991185408
+    m_Localized: 5 means there are 5 filled cells in a row. The row has exactly 5
+      cells, so fill them all!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 205598183991185409
+    m_Localized: Another 5. You can swipe across the whole row.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 205598183991185410
+    m_Localized: The edge columns are done, so their empty cells were crossed out
+      automatically.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 205598183991185411
+    m_Localized: This row needs 3 cells in a row, and exactly 3 are free. Fill them!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 205598183991185412
+    m_Localized: 1 1 means two single cells with an empty one between them. Switch
+      to cross mode and mark the middle cell.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 205598183991185413
+    m_Localized: Now switch back to filling and fill the cells on both sides of the
+      cross.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 205598183991185414
+    m_Localized: Each mistake costs a heart, and you only have 3. Take your time!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 205598183991185415
+    m_Localized: Final touch! The middle column needs 4 in a row and its top is crossed
+      out. Fill the bottom cell.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 205598183991185416
+    m_Localized: Tap to continue
+    m_Metadata:
+      m_Items: []
+  - m_Id: 205608302057525248
+    m_Localized: Daily
+    m_Metadata:
+      m_Items: []
+  - m_Id: 205608302099468288
+    m_Localized: 'Daily puzzle! Streak: {0} | Hints: +{1}'
+    m_Metadata:
+      m_Items:
+      - rid: 3682810282765451541
+  - m_Id: 205608302099468289
+    m_Localized: Gallery
+    m_Metadata:
+      m_Items: []
+  - m_Id: 205608302099468290
+    m_Localized: 'Pictures: {0}/{1} | Stars: {2}/{3}'
+    m_Metadata:
+      m_Items:
+      - rid: 3682810282765451541
+  - m_Id: 205608302099468291
+    m_Localized: Solve your first puzzle and the picture will appear here
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:
@@ -167,3 +235,5 @@ MonoBehaviour:
         - id: 17765639656837120
         - id: 18177603692400640
         - id: 18176577442680832
+        - id: 205608302099468288
+        - id: 205608302099468290

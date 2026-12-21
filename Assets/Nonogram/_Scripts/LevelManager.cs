@@ -12,10 +12,12 @@ public class LevelManager : IInitializable, IDisposable, ITickable
     [Inject] private readonly GridManager _gridManager;
     [Inject] private readonly AttemptsManager _attemptsManager;
     [Inject] private readonly SavesManager _savesManager;
+    [Inject] private readonly DailyPuzzleManager _dailyPuzzleManager;
 
     private LevelConfig _levelConfig;
     private bool _isGameActive = true;
     private float _elapsedTime = 0f;
+    private bool _isDailyPuzzle;
 
     private readonly int _levelId;
     private readonly LevelConfig[] _levelConfigs;
@@ -45,6 +47,8 @@ public class LevelManager : IInitializable, IDisposable, ITickable
     public string LevelName => _levelConfig.Name.GetLocalizedString();
     public LevelDifficulty Difficulty => _levelConfig.LevelDifficulty;
     public float ElapsedTime => _elapsedTime;
+    // Free hints given for the daily puzzle, 0 for ordinary levels.
+    public int DailyReward { get; private set; }
 
     public void Initialize()
     {
@@ -61,12 +65,15 @@ public class LevelManager : IInitializable, IDisposable, ITickable
             return;
         }
 
+        _isDailyPuzzle = _dailyPuzzleManager.IsActivePuzzle(_levelId);
+
         _gridManager.GeneratePattern(_levelConfig.OutlineSprite);
         // _gridManager.CheckForCompletedRows();
 
         IReadOnlyLevelData levelData = _savesManager.LevelsData[_levelConfig.LevelId];
 
-        if (levelData.Progress != 1f && levelData.Progress != 0f)
+        // Only an unfinished level has saved cells.
+        if (levelData.CellStates != null)
         {
             _gridManager.SetPlayerPattern(levelData.CellStates);
             _elapsedTime = levelData.ElapsedTime;
@@ -85,6 +92,8 @@ public class LevelManager : IInitializable, IDisposable, ITickable
         _pausePanel.OnHomeClicked += PauseHomeClickedHandler;
         _pausePanel.OnAppeared += PauseRequestedHandler;
         _pausePanel.OnDisappeared += UnpauseRequestedHandler;
+
+        PlatformBridge.Service.LevelStarted();
     }
 
     public void Tick()
@@ -111,7 +120,9 @@ public class LevelManager : IInitializable, IDisposable, ITickable
 
     private void GameCompletedHandler()
     {
-        ProcessGameOver(true);
+        // A mistake with the last heart can also reveal the last cell, the level is already lost then.
+        if (_isGameActive)
+            ProcessGameOver(true);
     }
 
     private void AttemptsCountChangedHandler(int currentValue, int previousValue)
@@ -128,12 +139,17 @@ public class LevelManager : IInitializable, IDisposable, ITickable
 
     private void ProcessGameOver(bool isVictory)
     {
+        if (isVictory && _isDailyPuzzle)
+            DailyReward = _dailyPuzzleManager.Complete();
+
         OnGameOver?.Invoke(isVictory);
 
         _isGameActive = false;
 
         if (isVictory)
         {
+            PlatformBridge.Service.LevelCompleted();
+
             _signalBus.Fire(new LevelVictorySignal(_elapsedTime));
 
             _savesManager.SaveLevelProgress(
@@ -142,7 +158,8 @@ public class LevelManager : IInitializable, IDisposable, ITickable
                 1f,
                 null,
                 _attemptsManager.AttemptsCount,
-                _elapsedTime
+                _elapsedTime,
+                _isDailyPuzzle
             );
 #if UNITY_EDITOR
             Debug.Log("You won!");
@@ -150,13 +167,16 @@ public class LevelManager : IInitializable, IDisposable, ITickable
         }
         else
         {
+            PlatformBridge.Service.LevelFailed();
+
             _savesManager.SaveLevelProgress(
                 _levelId,
                 false,
                 0f,
                 null,
                 3,
-                0f
+                0f,
+                _isDailyPuzzle
             );
 #if UNITY_EDITOR
             Debug.Log("Game Over! No attempts left.");
@@ -168,12 +188,23 @@ public class LevelManager : IInitializable, IDisposable, ITickable
     {
         OnGameUnpaused?.Invoke();
         _isGameActive = true;
+
+        PlatformBridge.Service.LevelResumed();
+
+        // The mistake that took the last heart revealed the last cell, so nothing is left to solve.
+        if (_gridManager.LevelProgress >= 1f)
+            ProcessGameOver(true);
     }
 
     private void NextLevelClickedHandler()
     {
+        // After the daily puzzle the player returns to where they left off.
+        int currentLevelId = _isDailyPuzzle
+            ? _savesManager.LastPlayedLevel?.LevelId ?? 0
+            : _levelId;
+
         LevelConfig nextLevelConfig = _levelConfigs.FirstOrDefault(config =>
-            config.LevelId > _levelId && !_savesManager.LevelsData[config.LevelId].IsCompleted);
+            config.LevelId >= currentLevelId && !_savesManager.LevelsData[config.LevelId].IsCompleted);
 
         if (nextLevelConfig != null)
         {
@@ -211,7 +242,8 @@ public class LevelManager : IInitializable, IDisposable, ITickable
             _gridManager.LevelProgress,
             _gridManager.PlayerPattern,
             _attemptsManager.AttemptsCount,
-            _elapsedTime
+            _elapsedTime,
+            _isDailyPuzzle
         );
 
         _sceneLoader.LoadMainMenu();
@@ -221,12 +253,16 @@ public class LevelManager : IInitializable, IDisposable, ITickable
     {
         _isGameActive = false;
 
+        PlatformBridge.Service.LevelPaused();
+
         OnGamePaused?.Invoke();
     }
 
     private void UnpauseRequestedHandler()
     {
         _isGameActive = true;
+
+        PlatformBridge.Service.LevelResumed();
 
         OnGameUnpaused?.Invoke();
     }

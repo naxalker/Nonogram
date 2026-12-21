@@ -15,7 +15,7 @@ MonoBehaviour:
   m_DefaultGroup: 8b5402c9f6251d54baa7aa7a11604211
   m_currentHash:
     serializedVersion: 2
-    Hash: 00000000000000000000000000000000
+    Hash: 24d4ade42c7ac4533134528055ad6e05
   m_DisableWriteTypeTree: 0
   m_OptimizeCatalogSize: 0
   m_BuildRemoteCatalog: 0
@@ -62,11 +62,16 @@ MonoBehaviour:
   m_BuildAddressablesWithPlayerBuild: 1
   m_overridePlayerVersion: '[UnityEditor.PlayerSettings.bundleVersion]'
   m_GroupAssets:
+  - {fileID: 11400000, guid: 3915212547a2d0d448c7f0de87cf8211, type: 2}
+  - {fileID: 11400000, guid: d54f2cc2d3de127459503713267d1944, type: 2}
   - {fileID: 11400000, guid: a9c80ad2d36bb7848b09ba695e1833bf, type: 2}
   - {fileID: 11400000, guid: 61a8e05c96b43cf49baf2e51b1e145fe, type: 2}
   - {fileID: 11400000, guid: 5f70a4a796ec8a9458ac28b1c674f6b7, type: 2}
   - {fileID: 11400000, guid: 0102f64186aac6b4796845cdb7c6576c, type: 2}
+  - {fileID: 11400000, guid: de8236bc28ee30a4ea5d923f297c3537, type: 2}
   - {fileID: 11400000, guid: 1ba6a9b57f471ba40b7436b409b2953d, type: 2}
+  - {fileID: 11400000, guid: b7d81e317628fe847a239bd17ef5fae5, type: 2}
+  - {fileID: 11400000, guid: 7548e7dc91108bd43a3642cb23733625, type: 2}
   m_BuildSettings:
     m_LogResourceManagerExceptions: 1
     m_BundleBuildPath: Temp/com.unity.addressables/AssetBundles
@@ -110,6 +115,11 @@ MonoBehaviour:
     - Locale-ru
     - Locale-en
     - Preload
+    - Locale-es
+    - Locale-pt
+    - Locale-de
+    - Locale-fr
+    - Locale-tr
   m_SchemaTemplates: []
   m_GroupTemplateObjects:
   - {fileID: 11400000, guid: f05e4833f93926d47acaa68b3a4d037d, type: 2}

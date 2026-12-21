@@ -8,6 +8,7 @@ public class GridManager : IInitializable, IDisposable
     public event Action<bool[,]> OnSolutionPatternCreated;
     public event Action<int, int> OnCellRevealed;
     public event Action OnWrongInteraction;
+    public event Action<bool, int> OnLineCompleted; // isRow, lineIndex
     public event Action OnCompleted;
 
     private bool[,] _solutionPattern;
@@ -275,6 +276,8 @@ public class GridManager : IInitializable, IDisposable
                         withSound: false
                     );
                 }
+
+                OnLineCompleted?.Invoke(true, lineIndex);
             }
         }
         else
@@ -301,6 +304,8 @@ public class GridManager : IInitializable, IDisposable
                         withSound: false
                     );
                 }
+
+                OnLineCompleted?.Invoke(false, lineIndex);
             }
         }
     }

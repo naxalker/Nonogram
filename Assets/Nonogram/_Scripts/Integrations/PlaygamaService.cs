@@ -50,6 +50,16 @@ public class PlaygamaService : IPlatformService
 
     public void GameReady() => Bridge.platform.SendMessage(PlatformMessage.GameReady);
 
+    public void LevelStarted() => Bridge.platform.SendMessage(PlatformMessage.LevelStarted);
+
+    public void LevelPaused() => Bridge.platform.SendMessage(PlatformMessage.LevelPaused);
+
+    public void LevelResumed() => Bridge.platform.SendMessage(PlatformMessage.LevelResumed);
+
+    public void LevelCompleted() => Bridge.platform.SendMessage(PlatformMessage.LevelCompleted);
+
+    public void LevelFailed() => Bridge.platform.SendMessage(PlatformMessage.LevelFailed);
+
     public void ShowInterstitial() => Bridge.advertisement.ShowInterstitial();
 
     // Failures are reported by Bridge itself (useBuiltInErrorPopup in playgama-bridge-config.json).

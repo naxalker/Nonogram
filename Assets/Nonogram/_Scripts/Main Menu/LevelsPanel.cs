@@ -17,9 +17,7 @@ public class LevelsPanel : MonoBehaviour
 
     [Space]
 
-    [SerializeField] private Color _notCompletedColor;
     [SerializeField] private Color _completedColor;
-    [SerializeField] private Color _inProgressColor;
 
     [Space]
 
@@ -28,13 +26,15 @@ public class LevelsPanel : MonoBehaviour
     private LevelConfig[] _levelConfigs;
     private GameSceneLoader _gameSceneLoader;
     private SavesManager _savesManager;
+    private ThemeManager _themeManager;
 
     [Inject]
-    private void Construct(LevelConfig[] levelConfigs, GameSceneLoader gameSceneLoader, SavesManager savesManager)
+    private void Construct(LevelConfig[] levelConfigs, GameSceneLoader gameSceneLoader, SavesManager savesManager, ThemeManager themeManager)
     {
         _levelConfigs = levelConfigs;
         _gameSceneLoader = gameSceneLoader;
         _savesManager = savesManager;
+        _themeManager = themeManager;
     }
 
     private void Awake()
@@ -88,8 +88,8 @@ public class LevelsPanel : MonoBehaviour
         Color bgColor = isCompleted
             ? _completedColor
             : progress > 0
-                ? _inProgressColor
-                : _notCompletedColor;
+                ? _themeManager.Theme.Accent
+                : _themeManager.Theme.Primary;
 
         Sprite sprite = isCompleted
             ? levelConfig.ColoredSprite
@@ -127,6 +127,7 @@ public class LevelsPanel : MonoBehaviour
                 sprite,
                 levelName,
                 size,
+                levelData.Stars,
                 _gameSceneLoader.LoadLevel
             );
     }

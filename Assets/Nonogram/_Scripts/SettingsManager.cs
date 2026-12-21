@@ -1,3 +1,4 @@
+using System;
 using Cysharp.Threading.Tasks;
 using UnityEngine;
 using UnityEngine.Audio;
@@ -7,6 +8,9 @@ using Zenject;
 public class SettingsManager : IInitializable
 {
     private const string VolumeKey = "Volume";
+
+    private const string DEFAULT_LOCALE = "en";
+    private static readonly string[] LOCALES = { "en", "ru", "es", "pt", "de", "fr", "tr" };
 
 #if !YandexGamesPlatform_yg
     private const string LocaleKey = "Locale";
@@ -50,7 +54,7 @@ public class SettingsManager : IInitializable
 
     public void ToggleLanguage()
     {
-        _locale = _locale == "en" ? "ru" : "en";
+        _locale = LOCALES[(Array.IndexOf(LOCALES, _locale) + 1) % LOCALES.Length];
 
         ChangeLanguage();
     }
@@ -76,7 +80,7 @@ public class SettingsManager : IInitializable
     private void InitializeLanguage()
     {
 #if YandexGamesPlatform_yg
-        _locale = PlatformBridge.Service.GetLanguage() == "ru" ? "ru" : "en";
+        _locale = GetPlatformLocale();
 #else
         if (PlatformBridge.Service.HasKey(LocaleKey))
         {
@@ -84,10 +88,18 @@ public class SettingsManager : IInitializable
         }
         else
         {
-            _locale = PlatformBridge.Service.GetLanguage() == "ru" ? "ru" : "en";
+            _locale = GetPlatformLocale();
         }
 #endif
 
         ChangeLanguage();
+    }
+
+    private static string GetPlatformLocale()
+    {
+        // Some platforms add a region, like "pt-BR".
+        string language = PlatformBridge.Service.GetLanguage()?.Split('-', '_')[0].ToLowerInvariant();
+
+        return Array.IndexOf(LOCALES, language) >= 0 ? language : DEFAULT_LOCALE;
     }
 }

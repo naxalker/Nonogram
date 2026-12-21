@@ -147,6 +147,66 @@ MonoBehaviour:
     m_Key: decline
     m_Metadata:
       m_Items: []
+  - m_Id: 205598183949242368
+    m_Key: tutorial_intro
+    m_Metadata:
+      m_Items: []
+  - m_Id: 205598183991185408
+    m_Key: tutorial_row_full
+    m_Metadata:
+      m_Items: []
+  - m_Id: 205598183991185409
+    m_Key: tutorial_row_full_2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 205598183991185410
+    m_Key: tutorial_auto_cross
+    m_Metadata:
+      m_Items: []
+  - m_Id: 205598183991185411
+    m_Key: tutorial_row_three
+    m_Metadata:
+      m_Items: []
+  - m_Id: 205598183991185412
+    m_Key: tutorial_mark
+    m_Metadata:
+      m_Items: []
+  - m_Id: 205598183991185413
+    m_Key: tutorial_row_pair
+    m_Metadata:
+      m_Items: []
+  - m_Id: 205598183991185414
+    m_Key: tutorial_hearts
+    m_Metadata:
+      m_Items: []
+  - m_Id: 205598183991185415
+    m_Key: tutorial_last
+    m_Metadata:
+      m_Items: []
+  - m_Id: 205598183991185416
+    m_Key: tutorial_tap
+    m_Metadata:
+      m_Items: []
+  - m_Id: 205608302057525248
+    m_Key: daily.button
+    m_Metadata:
+      m_Items: []
+  - m_Id: 205608302099468288
+    m_Key: daily.reward
+    m_Metadata:
+      m_Items: []
+  - m_Id: 205608302099468289
+    m_Key: gallery.button
+    m_Metadata:
+      m_Items: []
+  - m_Id: 205608302099468290
+    m_Key: gallery.count
+    m_Metadata:
+      m_Items: []
+  - m_Id: 205608302099468291
+    m_Key: gallery.empty
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

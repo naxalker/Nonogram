@@ -29,6 +29,9 @@ public class InteractionHandler : IInitializable, IDisposable, ITickable
 
     public InteractionType InteractionType => _interactionType;
 
+    // When set, only interactions it approves reach the grid (used by the tutorial).
+    public Func<Cell, InteractionType, bool> InteractionFilter { get; set; }
+
     public void Initialize()
     {
         _inputManager.OnPrimaryContactStarted += PrimaryContactStartedHandler;
@@ -102,7 +105,7 @@ public class InteractionHandler : IInitializable, IDisposable, ITickable
         {
             if (hit.collider.TryGetComponent(out Cell cell))
             {
-                if (cell.IsInteractable)
+                if (cell.IsInteractable && (InteractionFilter == null || InteractionFilter(cell, interactionType)))
                 {
 #if UNITY_EDITOR
                     Debug.Log($"Interacted with cell ({cell.name}) with type: {interactionType}");

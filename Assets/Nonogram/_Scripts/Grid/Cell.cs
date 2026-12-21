@@ -6,11 +6,12 @@ public class Cell : MonoBehaviour
 {
     private const float COLOR_FADE_DURATION = 0.2f;
     private const float SCALE_DURATION = 0.15f;
-
-    [Header("Color Settings")]
-    [SerializeField] private Color _filledColor;
-    [SerializeField] private Color _markedColor;
-    [SerializeField] private Color _errorColor;
+    private const float APPEAR_DURATION = 0.25f;
+    private const float LINE_PUNCH_STRENGTH = 0.18f;
+    private const float LINE_PUNCH_DURATION = 0.35f;
+    private const float VICTORY_DURATION = 0.6f;
+    // Slightly bigger than the cell, so the rounded corners of neighbours overlap and the picture has no gaps.
+    private const float VICTORY_COVER_FACTOR = 1.06f;
 
     [Header("Sounds")]
     [SerializeField] private AudioClip _correctSound;
@@ -24,9 +25,13 @@ public class Cell : MonoBehaviour
     private int _x, _y;
     private CellType _cellType;
     private Color _initialColor;
+    private Color _filledColor;
+    private Color _markedColor;
+    private Color _errorColor;
     private Color _revealedColor;
     private bool _isInteractable = true;
     private float _startScale;
+    private Vector3 _rootScale;
 
     private AudioSource _audioSource;
 
@@ -40,7 +45,7 @@ public class Cell : MonoBehaviour
         _audioSource = GetComponent<AudioSource>();
 
         _startScale = _fillSprite.transform.localScale.x;
-        _initialColor = _fillSprite.color;
+        _rootScale = transform.localScale;
     }
 
     public void Setup(int y, int x, CellType cellType, Color color)
@@ -51,6 +56,18 @@ public class Cell : MonoBehaviour
         _cellType = cellType;
 
         name = $"Cell_{_y}_{_x}";
+    }
+
+    public void ApplyTheme(ColorTheme theme)
+    {
+        _initialColor = theme.CellEmpty;
+        _filledColor = theme.CellFilled;
+        _markedColor = theme.CellEmpty;
+        _errorColor = theme.Cross;
+
+        GetComponent<SpriteRenderer>().color = theme.GridLines;
+        _fillSprite.color = theme.CellEmpty;
+        _markSprite.color = theme.Cross;
     }
 
     public bool Reveal(bool revealImmideately = false, bool isCorrect = true, bool withSound = true)
@@ -144,12 +161,36 @@ public class Cell : MonoBehaviour
         }
     }
 
+    public void AnimateAppear(float delay)
+    {
+        transform.DOScale(_rootScale, APPEAR_DURATION)
+            .From(Vector3.zero)
+            .SetEase(Ease.OutBack)
+            .SetDelay(delay);
+    }
+
+    public void AnimateLineCompleted(float delay)
+    {
+        transform.DOComplete();
+        transform.DOPunchScale(_rootScale * LINE_PUNCH_STRENGTH, LINE_PUNCH_DURATION, 6, 0.5f)
+            .SetDelay(delay);
+    }
+
     public void AnimateVictoryReveal()
     {
-        _fillSprite.DOColor(_revealedColor, 0.6f)
+        _fillSprite.DOColor(_revealedColor, VICTORY_DURATION)
             .SetEase(Ease.OutBack)
             .SetDelay(0.1f);
 
-        _markSprite.DOFade(0f, 0.6f);
+        // Grow the fill over the cell background, so the solved grid turns into a seamless picture.
+        float coverScale = GetComponent<SpriteRenderer>().sprite.bounds.size.x
+                           / _fillSprite.sprite.bounds.size.x
+                           * VICTORY_COVER_FACTOR;
+
+        _fillSprite.transform.DOScale(coverScale, VICTORY_DURATION)
+            .SetEase(Ease.OutBack)
+            .SetDelay(0.1f);
+
+        _markSprite.DOFade(0f, VICTORY_DURATION);
     }
 }

@@ -7,6 +7,11 @@ public interface IPlatformService
 
     void Initialize(Action onInitialized);
     void GameReady();
+    void LevelStarted();
+    void LevelPaused();
+    void LevelResumed();
+    void LevelCompleted();
+    void LevelFailed();
     void ShowInterstitial();
     void ShowRewarded(string placement, Action onRewarded);
     string GetLanguage();

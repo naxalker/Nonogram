@@ -1,0 +1,241 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: UIStrings_es
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.StringTable
+  m_LocaleId:
+    m_Code: es
+  m_SharedData: {fileID: 11400000, guid: f92b22125870e8f4da3aa3b2a372fb87, type: 2}
+  m_Metadata:
+    m_Items:
+    - rid: 1980949911877451864
+  m_TableData:
+  - m_Id: 340769507643392
+    m_Localized: Jugar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340989121400832
+    m_Localized: Continuar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341067689103360
+    m_Localized: Siguiente nivel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17768393779449856
+    m_Localized: "F\xE1cil"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17769380019703808
+    m_Localized: Medio
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17769460986548224
+    m_Localized: "Dif\xEDcil"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17765639656837120
+    m_Localized: Nivel {0}
+    m_Metadata:
+      m_Items:
+      - rid: 1980949911877451864
+  - m_Id: 17766115488043008
+    m_Localized: 'Progreso: {0}%'
+    m_Metadata:
+      m_Items:
+      - rid: 1980949911877451864
+  - m_Id: 17777013015449600
+    m_Localized: Pausa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17778107263225856
+    m_Localized: No ha salido bien...
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17778144856772608
+    m_Localized: "\xBFOtro intento?.."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17778173562589184
+    m_Localized: "\xA1Buen intento!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17783204743483392
+    m_Localized: Elegir nivel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17785696243945472
+    m_Localized: Elegir nivel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17787084088807424
+    m_Localized: "F\xE1cil"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17787096814325760
+    m_Localized: Medio
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17787106368950272
+    m_Localized: "Dif\xEDcil"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17790236850655232
+    m_Localized: Volver
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18124582019141632
+    m_Localized: "\xBFBorrar el progreso?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18124808817741824
+    m_Localized: "S\xED"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18124878552240128
+    m_Localized: No
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18126354880139264
+    m_Localized: "Clasificaci\xF3n"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18126427890388992
+    m_Localized: "Estad\xEDsticas"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18126650754732032
+    m_Localized: Niveles completados
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18126941499691008
+    m_Localized: Sin errores
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18127001956388864
+    m_Localized: Errores cometidos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18127056562032640
+    m_Localized: Tiempo medio por nivel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18127119908605952
+    m_Localized: Tiempo jugado
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18176577442680832
+    m_Localized: Completados <color=#F86179>{0} niveles</color> de {1}
+    m_Metadata:
+      m_Items:
+      - rid: 1980949911877451864
+  - m_Id: 18177603692400640
+    m_Localized: "\xA1Hola, <color=#F86179>{0}</color>!"
+    m_Metadata:
+      m_Items:
+      - rid: 1980949911877451864
+  - m_Id: 18178021117923328
+    m_Localized: Amigo misterioso
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18408460831166464
+    m_Localized: Ver anuncio
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18408544872435712
+    m_Localized: Rechazar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 205598183949242368
+    m_Localized: "\xA1Esto es un nonograma! Rellena casillas para descubrir una imagen.
+      Los n\xFAmeros de la izquierda y de arriba son pistas."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 205598183991185408
+    m_Localized: "El 5 significa 5 casillas rellenas seguidas. La fila tiene justo
+      5 casillas: \xA1rell\xE9nalas todas!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 205598183991185409
+    m_Localized: Otro 5. Puedes deslizar el dedo por toda la fila.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 205598183991185410
+    m_Localized: "Las columnas de los bordes est\xE1n listas, as\xED que sus casillas
+      vac\xEDas se han tachado solas."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 205598183991185411
+    m_Localized: "Aqu\xED hacen falta 3 casillas seguidas y quedan justo 3 libres.
+      \xA1Rell\xE9nalas!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 205598183991185412
+    m_Localized: "1 1 son dos casillas sueltas con una vac\xEDa en medio. Cambia
+      al modo cruz y marca la casilla central."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 205598183991185413
+    m_Localized: Ahora vuelve a rellenar y completa las casillas a ambos lados de
+      la cruz.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 205598183991185414
+    m_Localized: "Cada error cuesta un coraz\xF3n y solo tienes 3. \xA1T\xF3mate
+      tu tiempo!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 205598183991185415
+    m_Localized: "\xA1\xDAltimo toque! La columna central necesita 4 seguidas y arriba
+      est\xE1 tachada. Rellena la casilla de abajo."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 205598183991185416
+    m_Localized: Toca para continuar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 205608302057525248
+    m_Localized: Reto diario
+    m_Metadata:
+      m_Items: []
+  - m_Id: 205608302099468288
+    m_Localized: "\xA1Reto diario! Racha: {0} | Pistas: +{1}"
+    m_Metadata:
+      m_Items:
+      - rid: 1980949911877451864
+  - m_Id: 205608302099468289
+    m_Localized: "Galer\xEDa"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 205608302099468290
+    m_Localized: "Im\xE1genes: {0}/{1} | Estrellas: {2}/{3}"
+    m_Metadata:
+      m_Items:
+      - rid: 1980949911877451864
+  - m_Id: 205608302099468291
+    m_Localized: "Resuelve tu primer puzle y la imagen aparecer\xE1 aqu\xED"
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds:
+    - rid: 1980949911877451864
+      type: {class: SmartFormatTag, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_Entries: 
+        m_SharedEntries:
+        - id: 17765639656837120
+        - id: 17766115488043008
+        - id: 18176577442680832
+        - id: 18177603692400640
+        - id: 205608302099468288
+        - id: 205608302099468290

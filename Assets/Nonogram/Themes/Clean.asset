@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 442d598f23090444e9e634863a8b6774, type: 3}
+  m_Name: Clean
+  m_EditorClassIdentifier: Assembly-CSharp::ColorTheme
+  <Background>k__BackingField: {r: 0.9019608, g: 0.9607843, b: 0.9882353, a: 1}
+  <Surface>k__BackingField: {r: 1, g: 1, b: 1, a: 1}
+  <SurfaceAlt>k__BackingField: {r: 0.93333334, g: 0.96862745, b: 0.9843137, a: 1}
+  <SurfaceShadow>k__BackingField: {r: 0.7490196, g: 0.8509804, b: 0.9019608, a: 1}
+  <Primary>k__BackingField: {r: 0.06666667, g: 0.5411765, b: 0.69803923, a: 1}
+  <PrimaryDark>k__BackingField: {r: 0.043137256, g: 0.43137255, b: 0.56078434, a: 1}
+  <Text>k__BackingField: {r: 0.02745098, g: 0.23137255, b: 0.29803923, a: 1}
+  <TextSecondary>k__BackingField: {r: 0.18431373, g: 0.43529412, b: 0.5411765, a: 1}
+  <Accent>k__BackingField: {r: 1, g: 0.81960785, b: 0.4, a: 1}
+  <ClueBand1>k__BackingField: {r: 1, g: 1, b: 1, a: 1}
+  <ClueBand2>k__BackingField: {r: 0.91764706, g: 0.95686275, b: 0.9764706, a: 1}
+  <CellEmpty>k__BackingField: {r: 1, g: 1, b: 1, a: 1}
+  <CellFilled>k__BackingField: {r: 0.05490196, g: 0.2901961, b: 0.38431373, a: 1}
+  <GridLines>k__BackingField: {r: 0.49803922, g: 0.70980394, b: 0.8, a: 1}
+  <Cross>k__BackingField: {r: 0.9372549, g: 0.2784314, b: 0.43529412, a: 1}

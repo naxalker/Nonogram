@@ -34,6 +34,17 @@ public class PluginYourGamesService : IPlatformService
 
     public void GameReady() => YG2.GameReadyAPI();
 
+    // The plugin only distinguishes active gameplay from everything else.
+    public void LevelStarted() => YG2.GameplayStart();
+
+    public void LevelPaused() => YG2.GameplayStop();
+
+    public void LevelResumed() => YG2.GameplayStart();
+
+    public void LevelCompleted() => YG2.GameplayStop();
+
+    public void LevelFailed() => YG2.GameplayStop();
+
     public void ShowInterstitial() => YG2.InterstitialAdvShow();
 
     public void ShowRewarded(string placement, Action onRewarded)

@@ -9,6 +9,7 @@ public class LevelButton : MonoBehaviour
     [SerializeField] private Image _levelImage;
     [SerializeField] private TextMeshProUGUI _levelNameText;
     [SerializeField] private TextMeshProUGUI _levelSizeText;
+    [SerializeField] private StarsView _starsView;
 
     private Button _button;
     private Image _bgImage;
@@ -26,6 +27,7 @@ public class LevelButton : MonoBehaviour
                     Sprite levelSprite,
                     string levelName,
                     string size,
+                    int stars,
                     Action<int> onClickAction = null)
     {
         _button.onClick.AddListener(() => onClickAction?.Invoke(levelId));
@@ -40,5 +42,10 @@ public class LevelButton : MonoBehaviour
 
         _levelNameText.text = levelName;
         _levelSizeText.text = size;
+
+        // Solved levels show the result instead of the size.
+        _levelSizeText.gameObject.SetActive(stars == 0);
+        _starsView.gameObject.SetActive(stars > 0);
+        _starsView.Show(stars);
     }
 }

@@ -1,0 +1,263 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: HardLevels_pt
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.StringTable
+  m_LocaleId:
+    m_Code: pt
+  m_SharedData: {fileID: 11400000, guid: 9eb1e308a0828c6419647ba68dc0270d, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 2665396531200
+    m_Localized: Coruja
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2706341326848
+    m_Localized: Pata de gato
+    m_Metadata:
+      m_Items: []
+  - m_Id: 642264534880256
+    m_Localized: Cervo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 614423315353600
+    m_Localized: Cordeiro
+    m_Metadata:
+      m_Items: []
+  - m_Id: 614492680753152
+    m_Localized: Ganso
+    m_Metadata:
+      m_Items: []
+  - m_Id: 656345874567168
+    m_Localized: Pato
+    m_Metadata:
+      m_Items: []
+  - m_Id: 689467743801344
+    m_Localized: Fatia de pizza
+    m_Metadata:
+      m_Items: []
+  - m_Id: 692670489169920
+    m_Localized: Ovelha
+    m_Metadata:
+      m_Items: []
+  - m_Id: 923249722748928
+    m_Localized: Capacete de stormtrooper
+    m_Metadata:
+      m_Items: []
+  - m_Id: 923574244438016
+    m_Localized: Fatia de melancia
+    m_Metadata:
+      m_Items: []
+  - m_Id: 923810874486784
+    m_Localized: Concha
+    m_Metadata:
+      m_Items: []
+  - m_Id: 991377278332928
+    m_Localized: Celular
+    m_Metadata:
+      m_Items: []
+  - m_Id: 993383854338048
+    m_Localized: BMO
+    m_Metadata:
+      m_Items: []
+  - m_Id: 998940321476608
+    m_Localized: Dipper
+    m_Metadata:
+      m_Items: []
+  - m_Id: 998980393857024
+    m_Localized: Cajado
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1014911182532608
+    m_Localized: "Cachorro de chap\xE9u"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1015193962508288
+    m_Localized: Barra de chocolate
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1015308685111296
+    m_Localized: Ramo de sakura
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1034124851941376
+    m_Localized: Cenoura
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1034182276157440
+    m_Localized: Livro
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1041623525101568
+    m_Localized: "Ursinho de pel\xFAcia"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1041693473509376
+    m_Localized: Yin-yang
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1041767641387008
+    m_Localized: Mona Lisa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1064400231600128
+    m_Localized: Sapo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1079218900570112
+    m_Localized: "Dinossauro de chap\xE9u"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1079554155483136
+    m_Localized: "Pok\xE9 Bola"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1300496248999936
+    m_Localized: Pato-real
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1300921694031872
+    m_Localized: Gatinho
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1301029663805440
+    m_Localized: Kuromi
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1301087113187328
+    m_Localized: Cigarra
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1301133015650304
+    m_Localized: Pombo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1301183502487552
+    m_Localized: Abelha
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1301220286533632
+    m_Localized: Disco de vinil
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1301270123253760
+    m_Localized: "Camar\xE3o"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1301323210559488
+    m_Localized: Computador
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1301380131459072
+    m_Localized: Bule
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1301426742759424
+    m_Localized: Cupcake
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1301503393665024
+    m_Localized: Pato-real
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1301557277888512
+    m_Localized: Lula Molusco
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1301624932012032
+    m_Localized: "Avi\xE3o de papel"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1354351046258688
+    m_Localized: Skate
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1354448509300736
+    m_Localized: Nave espacial
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1354512501796864
+    m_Localized: "Drag\xE3o"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1392646836940800
+    m_Localized: Submarino
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1392700343676928
+    m_Localized: Minhoca
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1392739388452864
+    m_Localized: "Ba\xFA"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1392770854121472
+    m_Localized: "Alien\xEDgena"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1392819541602304
+    m_Localized: Trevo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1392859135832064
+    m_Localized: Espada
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1392892761567232
+    m_Localized: "Cadeira de escrit\xF3rio"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1393050140241920
+    m_Localized: Bola de futebol
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1393121078505472
+    m_Localized: Coala
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1393159150202880
+    m_Localized: Ursinho Pooh
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1393261193424896
+    m_Localized: Guarda-chuva
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1393307053944832
+    m_Localized: "Gr\xE3o de caf\xE9"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1393380940804096
+    m_Localized: "Chap\xE9u"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1393418270109696
+    m_Localized: Dobby
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1393472275968000
+    m_Localized: Cursor
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1393511257829376
+    m_Localized: Cachorrinho
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1393608796368896
+    m_Localized: Porquinho
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

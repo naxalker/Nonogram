@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Networking;
+using Zenject;
 
 public class Leaderboard : MonoBehaviour
 {
@@ -22,6 +23,14 @@ public class Leaderboard : MonoBehaviour
     [SerializeField] private Sprite _silverCrownSprite;
     [SerializeField] private Sprite _bronzeCrownSprite;
 
+    private DiContainer _container;
+
+    [Inject]
+    private void Construct(DiContainer container)
+    {
+        _container = container;
+    }
+
     private void Start()
     {
         PlatformBridge.Service.GetLeaderboardEntries(LEADERBOARD_NAME, GetLeaderboardHandler);
@@ -37,7 +46,8 @@ public class Leaderboard : MonoBehaviour
         {
             LeaderboardEntry player = players[i];
 
-            PlayerEntry entry = Instantiate(_playerEntryPrefab, transform);
+            // Through the container, so the entry's themed colors get injected.
+            PlayerEntry entry = _container.InstantiatePrefabForComponent<PlayerEntry>(_playerEntryPrefab, transform);
 
             Sprite rankSprite =
                 GetRankSprite(player.Rank, player.Score, players.Count);

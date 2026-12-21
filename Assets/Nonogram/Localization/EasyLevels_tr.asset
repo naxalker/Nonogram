@@ -1,0 +1,183 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: EasyLevels_tr
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.StringTable
+  m_LocaleId:
+    m_Code: tr
+  m_SharedData: {fileID: 11400000, guid: c3e82820b5a4a1b46875a2855076013d, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 46637614632960
+    m_Localized: Kalp
+    m_Metadata:
+      m_Items: []
+  - m_Id: 338332919009280
+    m_Localized: Kar tanesi
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17810735572938752
+    m_Localized: Elma
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17810978691575808
+    m_Localized: Kum saati
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17811041010544640
+    m_Localized: Yaprak
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18426157388271616
+    m_Localized: "Y\u0131ld\u0131z"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18454064764555264
+    m_Localized: "M\u0131s\u0131r"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18454121228275712
+    m_Localized: Dondurma
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18454194322411520
+    m_Localized: Ay
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18468964014493696
+    m_Localized: Lolipop
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18477660492795904
+    m_Localized: Kahve
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18482103397388288
+    m_Localized: Kemik
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18482137920704512
+    m_Localized: "Kakt\xFCs"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18485453354438656
+    m_Localized: Fiyonk
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18490922907209728
+    m_Localized: Civciv
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18491682978009088
+    m_Localized: Tost
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18500847792295936
+    m_Localized: Gezegen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18503859583586304
+    m_Localized: Ahtapot
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18734985972510720
+    m_Localized: "\u015Eeftali"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18795058899939328
+    m_Localized: Oyun kolu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18796278813257728
+    m_Localized: "S\xFCngerBob"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18854003063656448
+    m_Localized: Tavuk
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18854070461927424
+    m_Localized: Kek
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18893312865079296
+    m_Localized: "\u0130nek"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19109231100956672
+    m_Localized: Pikachu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19150745307934720
+    m_Localized: Batman
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19150854280146944
+    m_Localized: Salyangoz
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19150892850966528
+    m_Localized: Kedicik
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19150932109651968
+    m_Localized: Shrek
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19150998534844416
+    m_Localized: Kirby
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19151044571525120
+    m_Localized: "Kaplumba\u011Fa"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19151092734717952
+    m_Localized: Hayalet
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19151135080411136
+    m_Localized: "Patlam\u0131\u015F m\u0131s\u0131r"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19151184627724288
+    m_Localized: "\xC7i\xE7ek"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19151323635347456
+    m_Localized: Balina
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19151364710166528
+    m_Localized: "Sinek mantar\u0131"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19151409022988288
+    m_Localized: Limon
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19151448705298432
+    m_Localized: Harley Quinn
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19151591932391424
+    m_Localized: "G\xF6z"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19151627802079232
+    m_Localized: Penguen
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

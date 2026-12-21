@@ -1,0 +1,241 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: UIStrings_fr
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.StringTable
+  m_LocaleId:
+    m_Code: fr
+  m_SharedData: {fileID: 11400000, guid: f92b22125870e8f4da3aa3b2a372fb87, type: 2}
+  m_Metadata:
+    m_Items:
+    - rid: 1980949911877451863
+  m_TableData:
+  - m_Id: 340769507643392
+    m_Localized: Jouer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340989121400832
+    m_Localized: Continuer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341067689103360
+    m_Localized: Niveau suivant
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17768393779449856
+    m_Localized: Facile
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17769380019703808
+    m_Localized: Moyen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17769460986548224
+    m_Localized: Difficile
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17765639656837120
+    m_Localized: Niveau {0}
+    m_Metadata:
+      m_Items:
+      - rid: 1980949911877451863
+  - m_Id: 17766115488043008
+    m_Localized: 'Progression : {0}%'
+    m_Metadata:
+      m_Items:
+      - rid: 1980949911877451863
+  - m_Id: 17777013015449600
+    m_Localized: Pause
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17778107263225856
+    m_Localized: "Rat\xE9..."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17778144856772608
+    m_Localized: Encore un essai ?..
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17778173562589184
+    m_Localized: "Bien essay\xE9 !"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17783204743483392
+    m_Localized: Choisir un niveau
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17785696243945472
+    m_Localized: Choix du niveau
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17787084088807424
+    m_Localized: Facile
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17787096814325760
+    m_Localized: Moyen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17787106368950272
+    m_Localized: Difficile
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17790236850655232
+    m_Localized: Retour
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18124582019141632
+    m_Localized: Effacer la progression ?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18124808817741824
+    m_Localized: Oui
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18124878552240128
+    m_Localized: Non
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18126354880139264
+    m_Localized: Classement
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18126427890388992
+    m_Localized: Statistiques
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18126650754732032
+    m_Localized: "Niveaux termin\xE9s"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18126941499691008
+    m_Localized: Sans erreur
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18127001956388864
+    m_Localized: Erreurs commises
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18127056562032640
+    m_Localized: Temps moyen par niveau
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18127119908605952
+    m_Localized: Temps de jeu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18176577442680832
+    m_Localized: "<color=#F86179>{0} niveaux</color> termin\xE9s sur {1}"
+    m_Metadata:
+      m_Items:
+      - rid: 1980949911877451863
+  - m_Id: 18177603692400640
+    m_Localized: Salut, <color=#F86179>{0}</color> !
+    m_Metadata:
+      m_Items:
+      - rid: 1980949911877451863
+  - m_Id: 18178021117923328
+    m_Localized: "Ami myst\xE9rieux"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18408460831166464
+    m_Localized: Voir une pub
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18408544872435712
+    m_Localized: Refuser
+    m_Metadata:
+      m_Items: []
+  - m_Id: 205598183949242368
+    m_Localized: "Voici un nonogramme ! Remplis des cases pour r\xE9v\xE9ler une
+      image. Les nombres \xE0 gauche et en haut sont des indices."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 205598183991185408
+    m_Localized: "5 signifie 5 cases remplies d'affil\xE9e. La ligne a exactement
+      5 cases : remplis-les toutes !"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 205598183991185409
+    m_Localized: Encore un 5. Tu peux glisser le doigt sur toute la ligne.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 205598183991185410
+    m_Localized: "Les colonnes des bords sont termin\xE9es : leurs cases vides ont
+      \xE9t\xE9 coch\xE9es automatiquement."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 205598183991185411
+    m_Localized: "Il faut ici 3 cases d'affil\xE9e, et il en reste exactement 3 de
+      libres. Remplis-les !"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 205598183991185412
+    m_Localized: "1 1 signifie deux cases isol\xE9es s\xE9par\xE9es par une case
+      vide. Passe en mode croix et marque la case du milieu."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 205598183991185413
+    m_Localized: "Repasse maintenant en mode remplissage et remplis les cases de
+      chaque c\xF4t\xE9 de la croix."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 205598183991185414
+    m_Localized: "Chaque erreur co\xFBte un c\u0153ur, et tu n'en as que 3. Prends
+      ton temps !"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 205598183991185415
+    m_Localized: "Derni\xE8re touche ! La colonne du milieu demande 4 cases d'affil\xE9e
+      et le haut est coch\xE9. Remplis la case du bas."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 205598183991185416
+    m_Localized: Touche pour continuer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 205608302057525248
+    m_Localized: "D\xE9fi du jour"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 205608302099468288
+    m_Localized: "D\xE9fi du jour ! S\xE9rie : {0} | Indices : +{1}"
+    m_Metadata:
+      m_Items:
+      - rid: 1980949911877451863
+  - m_Id: 205608302099468289
+    m_Localized: Galerie
+    m_Metadata:
+      m_Items: []
+  - m_Id: 205608302099468290
+    m_Localized: "Images : {0}/{1} | \xC9toiles : {2}/{3}"
+    m_Metadata:
+      m_Items:
+      - rid: 1980949911877451863
+  - m_Id: 205608302099468291
+    m_Localized: "R\xE9sous ton premier puzzle et l'image appara\xEEtra ici"
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds:
+    - rid: 1980949911877451863
+      type: {class: SmartFormatTag, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_Entries: 
+        m_SharedEntries:
+        - id: 17765639656837120
+        - id: 17766115488043008
+        - id: 18176577442680832
+        - id: 18177603692400640
+        - id: 205608302099468288
+        - id: 205608302099468290

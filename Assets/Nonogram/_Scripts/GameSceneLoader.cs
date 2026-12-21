@@ -6,6 +6,8 @@ public class GameSceneLoader
 {
     private readonly ZenjectSceneLoader _zenjectSceneLoader;
 
+    private bool _skipNextInterstitial;
+
     public GameSceneLoader(
         ZenjectSceneLoader zenjectSceneLoader)
     {
@@ -18,9 +20,21 @@ public class GameSceneLoader
     public void LoadMainMenu()
         => LoadMainMenuAsync().Forget();
 
+    // Used after the tutorial, so a new player's first transition is not an ad.
+    public void SkipNextInterstitial()
+        => _skipNextInterstitial = true;
+
+    private bool ShouldShowInterstitial()
+    {
+        bool skip = _skipNextInterstitial;
+        _skipNextInterstitial = false;
+
+        return !skip && PlatformBridge.Service.IsInterstitialReady;
+    }
+
     private async UniTask LoadLevelAsync(int levelId)
     {
-        if (PlatformBridge.Service.IsInterstitialReady)
+        if (ShouldShowInterstitial())
         {
             PlatformBridge.Service.ShowInterstitial();
         }
@@ -44,7 +58,7 @@ public class GameSceneLoader
 
     private async UniTask LoadMainMenuAsync()
     {
-        if (PlatformBridge.Service.IsInterstitialReady)
+        if (ShouldShowInterstitial())
         {
             PlatformBridge.Service.ShowInterstitial();
         }

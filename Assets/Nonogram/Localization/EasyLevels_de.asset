@@ -1,0 +1,183 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: EasyLevels_de
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.StringTable
+  m_LocaleId:
+    m_Code: de
+  m_SharedData: {fileID: 11400000, guid: c3e82820b5a4a1b46875a2855076013d, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 46637614632960
+    m_Localized: Herz
+    m_Metadata:
+      m_Items: []
+  - m_Id: 338332919009280
+    m_Localized: Schneeflocke
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17810735572938752
+    m_Localized: Apfel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17810978691575808
+    m_Localized: Sanduhr
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17811041010544640
+    m_Localized: Blatt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18426157388271616
+    m_Localized: Stern
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18454064764555264
+    m_Localized: Mais
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18454121228275712
+    m_Localized: Eis
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18454194322411520
+    m_Localized: Mond
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18468964014493696
+    m_Localized: Lutscher
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18477660492795904
+    m_Localized: Kaffee
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18482103397388288
+    m_Localized: Knochen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18482137920704512
+    m_Localized: Kaktus
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18485453354438656
+    m_Localized: Schleife
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18490922907209728
+    m_Localized: "K\xFCken"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18491682978009088
+    m_Localized: Toast
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18500847792295936
+    m_Localized: Planet
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18503859583586304
+    m_Localized: Krake
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18734985972510720
+    m_Localized: Pfirsich
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18795058899939328
+    m_Localized: Gamepad
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18796278813257728
+    m_Localized: SpongeBob
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18854003063656448
+    m_Localized: Huhn
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18854070461927424
+    m_Localized: Cupcake
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18893312865079296
+    m_Localized: Kuh
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19109231100956672
+    m_Localized: Pikachu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19150745307934720
+    m_Localized: Batman
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19150854280146944
+    m_Localized: Schnecke
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19150892850966528
+    m_Localized: "K\xE4tzchen"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19150932109651968
+    m_Localized: Shrek
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19150998534844416
+    m_Localized: Kirby
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19151044571525120
+    m_Localized: "Schildkr\xF6te"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19151092734717952
+    m_Localized: Gespenst
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19151135080411136
+    m_Localized: Popcorn
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19151184627724288
+    m_Localized: Blume
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19151323635347456
+    m_Localized: Wal
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19151364710166528
+    m_Localized: Fliegenpilz
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19151409022988288
+    m_Localized: Zitrone
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19151448705298432
+    m_Localized: Harley Quinn
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19151591932391424
+    m_Localized: Auge
+    m_Metadata:
+      m_Items: []
+  - m_Id: 19151627802079232
+    m_Localized: Pinguin
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

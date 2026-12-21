@@ -75,3 +75,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _audioMixer: {fileID: 24100000, guid: 570be74363f4b534892daf7c85c36797, type: 2}
+  _colorThemes:
+  - {fileID: 11400000, guid: 3d34bc8aea5328147b01f85dc3190a1f, type: 2}
+  - {fileID: 11400000, guid: b27e4318fc86a764da148d5ec29acd0c, type: 2}
+  - {fileID: 11400000, guid: 62d68e80ff3b7e44d992d243495c1927, type: 2}
+  - {fileID: 11400000, guid: 85e60028e9104cd49a1666805a0d957d, type: 2}

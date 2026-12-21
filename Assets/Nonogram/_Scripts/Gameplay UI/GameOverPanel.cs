@@ -26,7 +26,7 @@ public class GameOverPanel : MonoBehaviour
     [SerializeField] private TextMeshProUGUI _gameOverText;
     [SerializeField] private LocalizedString[] _gameOverMessages;
     [SerializeField] private Color _victoryColor;
-    [SerializeField] private Color _loseColor;
+    [SerializeField] private LocalizedString _dailyRewardString;
 
     [Header("Option Panel")]
     [SerializeField] private Transform _optionPanel;
@@ -44,12 +44,16 @@ public class GameOverPanel : MonoBehaviour
 
     private LevelManager _levelManager;
     private AttemptsManager _attemptsManager;
+    private DailyPuzzleManager _dailyPuzzleManager;
+    private Color _loseColor;
 
     [Inject]
-    private void Construct(LevelManager levelManager, AttemptsManager attemptsManager)
+    private void Construct(LevelManager levelManager, AttemptsManager attemptsManager, ThemeManager themeManager, DailyPuzzleManager dailyPuzzleManager)
     {
         _levelManager = levelManager;
         _attemptsManager = attemptsManager;
+        _loseColor = themeManager.Theme.PrimaryDark;
+        _dailyPuzzleManager = dailyPuzzleManager;
     }
 
     private void Awake()
@@ -114,6 +118,9 @@ public class GameOverPanel : MonoBehaviour
         _gameOverText.color =
             new Color(_victoryColor.r, _victoryColor.g, _victoryColor.b, 0f);
 
+        if (_levelManager.DailyReward > 0)
+            AddDailyRewardText();
+
         _confettiParticleSystem.Play();
 
         _optionPanel.DOScale(Vector3.one, 0.6f)
@@ -137,6 +144,16 @@ public class GameOverPanel : MonoBehaviour
 
         _audioSource.clip = _victorySound;
         _audioSource.Play();
+    }
+
+    private async void AddDailyRewardText()
+    {
+        _dailyRewardString.Arguments =
+            new object[] { _dailyPuzzleManager.Streak, _levelManager.DailyReward };
+
+        string rewardText = await _dailyRewardString.GetLocalizedStringAsync();
+
+        _gameOverText.text = $"{_levelManager.LevelName}\n<size=60%>{rewardText}</size>";
     }
 
     private async void ShowLose()
@@ -195,10 +212,11 @@ public class GameOverPanel : MonoBehaviour
     {
         PlatformBridge.Service.ShowRewarded("extraLife", () =>
         {
-            _attemptsManager.AddExtraAttempt();
-
             gameObject.SetActive(false);
             _extraLifePanel.gameObject.SetActive(false);
+
+            // Last, because it can finish the level and show this panel again.
+            _attemptsManager.AddExtraAttempt();
         });
     }
 

@@ -1,0 +1,241 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: UIStrings_tr
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.StringTable
+  m_LocaleId:
+    m_Code: tr
+  m_SharedData: {fileID: 11400000, guid: f92b22125870e8f4da3aa3b2a372fb87, type: 2}
+  m_Metadata:
+    m_Items:
+    - rid: 1980949911877451867
+  m_TableData:
+  - m_Id: 340769507643392
+    m_Localized: "Oyuna ba\u015Fla"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 340989121400832
+    m_Localized: Devam et
+    m_Metadata:
+      m_Items: []
+  - m_Id: 341067689103360
+    m_Localized: Sonraki seviye
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17768393779449856
+    m_Localized: Kolay
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17769380019703808
+    m_Localized: Orta
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17769460986548224
+    m_Localized: Zor
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17765639656837120
+    m_Localized: Seviye {0}
+    m_Metadata:
+      m_Items:
+      - rid: 1980949911877451867
+  - m_Id: 17766115488043008
+    m_Localized: "\u0130lerleme: %{0}"
+    m_Metadata:
+      m_Items:
+      - rid: 1980949911877451867
+  - m_Id: 17777013015449600
+    m_Localized: Mola
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17778107263225856
+    m_Localized: "Olmad\u0131..."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17778144856772608
+    m_Localized: Bir kez daha?..
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17778173562589184
+    m_Localized: "\u0130yi denemeydi!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17783204743483392
+    m_Localized: "Seviye se\xE7"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17785696243945472
+    m_Localized: "Seviye se\xE7imi"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17787084088807424
+    m_Localized: Kolay
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17787096814325760
+    m_Localized: Orta
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17787106368950272
+    m_Localized: Zor
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17790236850655232
+    m_Localized: Geri
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18124582019141632
+    m_Localized: "\u0130lerleme s\u0131f\u0131rlans\u0131n m\u0131?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18124808817741824
+    m_Localized: Evet
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18124878552240128
+    m_Localized: "Hay\u0131r"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18126354880139264
+    m_Localized: Liderlik tablosu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18126427890388992
+    m_Localized: "\u0130statistikler"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18126650754732032
+    m_Localized: Biten seviyeler
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18126941499691008
+    m_Localized: "Hatas\u0131z"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18127001956388864
+    m_Localized: "Yap\u0131lan hatalar"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18127056562032640
+    m_Localized: "Ortalama tamamlama s\xFCresi"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18127119908605952
+    m_Localized: "Oynama s\xFCresi"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18176577442680832
+    m_Localized: "{1} seviyeden <color=#F86179>{0} tanesi</color> tamamland\u0131"
+    m_Metadata:
+      m_Items:
+      - rid: 1980949911877451867
+  - m_Id: 18177603692400640
+    m_Localized: Merhaba, <color=#F86179>{0}</color>!
+    m_Metadata:
+      m_Items:
+      - rid: 1980949911877451867
+  - m_Id: 18178021117923328
+    m_Localized: Gizemli Dost
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18408460831166464
+    m_Localized: Reklam izle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 18408544872435712
+    m_Localized: Reddet
+    m_Metadata:
+      m_Items: []
+  - m_Id: 205598183949242368
+    m_Localized: "Bu bir nonogram! Gizli resmi ortaya \xE7\u0131karmak i\xE7in h\xFCcreleri
+      doldur. Soldaki ve \xFCstteki say\u0131lar ipucudur."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 205598183991185408
+    m_Localized: "5, art arda 5 dolu h\xFCcre demektir. Sat\u0131rda tam 5 h\xFCcre
+      var, hepsini doldur!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 205598183991185409
+    m_Localized: "Bir 5 daha. Parma\u011F\u0131n\u0131 t\xFCm sat\u0131r boyunca
+      kayd\u0131rabilirsin."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 205598183991185410
+    m_Localized: "Kenar s\xFCtunlar tamamland\u0131, bo\u015F h\xFCcreleri otomatik
+      olarak \xE7arp\u0131yla i\u015Faretlendi."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 205598183991185411
+    m_Localized: "Bu sat\u0131rda art arda 3 h\xFCcre gerekiyor ve tam 3 tanesi bo\u015F.
+      Doldur onlar\u0131!"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 205598183991185412
+    m_Localized: "1 1, aralar\u0131nda bo\u015F h\xFCcre olan iki ayr\u0131 h\xFCcre
+      demektir. \xC7arp\u0131 moduna ge\xE7 ve ortadaki h\xFCcreyi i\u015Faretle."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 205598183991185413
+    m_Localized: "\u015Eimdi doldurma moduna d\xF6n ve \xE7arp\u0131n\u0131n iki
+      yan\u0131ndaki h\xFCcreleri doldur."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 205598183991185414
+    m_Localized: Her hata bir kalbe mal olur ve sadece 3 kalbin var. Acele etme!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 205598183991185415
+    m_Localized: "Son dokunu\u015F! Orta s\xFCtunda art arda 4 h\xFCcre gerekiyor
+      ve \xFCst\xFC \xE7arp\u0131l\u0131. En alttaki h\xFCcreyi doldur."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 205598183991185416
+    m_Localized: "Devam etmek i\xE7in dokun"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 205608302057525248
+    m_Localized: "G\xFCnl\xFCk"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 205608302099468288
+    m_Localized: "G\xFCnl\xFCk bulmaca! Seri: {0} | \u0130pucu: +{1}"
+    m_Metadata:
+      m_Items:
+      - rid: 1980949911877451867
+  - m_Id: 205608302099468289
+    m_Localized: Galeri
+    m_Metadata:
+      m_Items: []
+  - m_Id: 205608302099468290
+    m_Localized: "Resimler: {0}/{1} | Y\u0131ld\u0131zlar: {2}/{3}"
+    m_Metadata:
+      m_Items:
+      - rid: 1980949911877451867
+  - m_Id: 205608302099468291
+    m_Localized: "\u0130lk bulmacan\u0131 \xE7\xF6z, resmi burada g\xF6r\xFCnecek"
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds:
+    - rid: 1980949911877451867
+      type: {class: SmartFormatTag, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_Entries: 
+        m_SharedEntries:
+        - id: 17765639656837120
+        - id: 17766115488043008
+        - id: 18176577442680832
+        - id: 18177603692400640
+        - id: 205608302099468288
+        - id: 205608302099468290

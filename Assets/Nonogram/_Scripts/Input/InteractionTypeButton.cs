@@ -13,17 +13,18 @@ public class InteractionTypeButton : MonoBehaviour
     private const float ANIMATION_DURATION = 0.1f;
 
     [SerializeField] private Image _markImage;
-    [SerializeField] private Color _fillColor;
 
     private Button _button;
     private Image _image;
 
     private InteractionHandler _interactionHandler;
+    private ColorTheme _theme;
 
     [Inject]
-    private void Construct(InteractionHandler interactionHandler)
+    private void Construct(InteractionHandler interactionHandler, ThemeManager themeManager)
     {
         _interactionHandler = interactionHandler;
+        _theme = themeManager.Theme;
     }
 
     private void Awake()
@@ -68,8 +69,8 @@ public class InteractionTypeButton : MonoBehaviour
                     _markImage.gameObject.SetActive(false);
                 });
 
-            _image.DOColor(_fillColor, ANIMATION_DURATION)
-                .From(Color.white)
+            _image.DOColor(_theme.CellFilled, ANIMATION_DURATION)
+                .From(_theme.CellEmpty)
                 .SetEase(Ease.OutSine);
         }
         else
@@ -79,8 +80,8 @@ public class InteractionTypeButton : MonoBehaviour
                 .From(0f)
                 .SetEase(Ease.OutSine);
 
-            _image.DOColor(Color.white, ANIMATION_DURATION)
-               .From(_fillColor)
+            _image.DOColor(_theme.CellEmpty, ANIMATION_DURATION)
+               .From(_theme.CellFilled)
                .SetEase(Ease.OutSine);
         }
     }
