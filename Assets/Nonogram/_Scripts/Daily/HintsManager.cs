@@ -1,10 +1,11 @@
 using System;
 using Zenject;
 
-// Hints the player can use without watching an ad.
+// The player's hint balance, kept between levels.
 public class HintsManager : IInitializable, IDisposable, IResettable
 {
     private const string FREE_HINTS_KEY = "FreeHints";
+    private const int START_HINTS = 3;
 
     private readonly SignalBus _signalBus;
 
@@ -12,7 +13,7 @@ public class HintsManager : IInitializable, IDisposable, IResettable
     {
         _signalBus = signalBus;
 
-        FreeHints = PlatformBridge.Service.GetInt(FREE_HINTS_KEY, 0);
+        FreeHints = PlatformBridge.Service.GetInt(FREE_HINTS_KEY, START_HINTS);
     }
 
     public int FreeHints { get; private set; }
@@ -39,7 +40,7 @@ public class HintsManager : IInitializable, IDisposable, IResettable
 
     public void ResetProgress()
     {
-        SetFreeHints(0);
+        SetFreeHints(START_HINTS);
     }
 
     private void SetFreeHints(int count)

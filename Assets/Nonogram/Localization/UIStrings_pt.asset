@@ -134,12 +134,12 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 18176577442680832
-    m_Localized: "Conclu\xEDdos <color=#F86179>{0} n\xEDveis</color> de {1}"
+    m_Localized: "Conclu\xEDdos {0} n\xEDveis de {1}"
     m_Metadata:
       m_Items:
       - rid: 1980949911877451865
   - m_Id: 18177603692400640
-    m_Localized: "Ol\xE1, <color=#F86179>{0}</color>!"
+    m_Localized: "Ol\xE1, {0}!"
     m_Metadata:
       m_Items:
       - rid: 1980949911877451865
@@ -204,11 +204,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 205608302057525248
-    m_Localized: "Di\xE1rio"
+    m_Localized: "Desafio di\xE1rio"
     m_Metadata:
       m_Items: []
   - m_Id: 205608302099468288
-    m_Localized: "Desafio di\xE1rio! Sequ\xEAncia: {0} | Dicas: +{1}"
+    m_Localized: 'Dias seguidos: {0} | Dicas: +{1}'
     m_Metadata:
       m_Items:
       - rid: 1980949911877451865
@@ -225,6 +225,56 @@ MonoBehaviour:
     m_Localized: "Resolva seu primeiro quebra-cabe\xE7a e a imagem aparecer\xE1 aqui"
     m_Metadata:
       m_Items: []
+  - m_Id: 205629182443687936
+    m_Localized: "Configura\xE7\xF5es"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 205629182481436672
+    m_Localized: Som
+    m_Metadata:
+      m_Items: []
+  - m_Id: 205629182481436673
+    m_Localized: Idioma
+    m_Metadata:
+      m_Items: []
+  - m_Id: 205629182481436674
+    m_Localized: Tema
+    m_Metadata:
+      m_Items: []
+  - m_Id: 205629182481436675
+    m_Localized: Apagar o progresso
+    m_Metadata:
+      m_Items: []
+  - m_Id: 205629182481436676
+    m_Localized: Continuar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 205629182481436677
+    m_Localized: Reiniciar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 205629182481436678
+    m_Localized: Menu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 205629182481436679
+    m_Localized: Resolva um por dia e ganhe dicas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 205629182481436680
+    m_Localized: 'Dias seguidos: {0}'
+    m_Metadata:
+      m_Items:
+      - rid: 1980949911877451865
+  - m_Id: 205629182481436681
+    m_Localized: "Dias seguidos: {0}. Volte amanh\xE3!"
+    m_Metadata:
+      m_Items:
+      - rid: 1980949911877451865
+  - m_Id: 205630090594390016
+    m_Localized: "N\xEDveis"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:
@@ -239,3 +289,5 @@ MonoBehaviour:
         - id: 18177603692400640
         - id: 205608302099468288
         - id: 205608302099468290
+        - id: 205629182481436680
+        - id: 205629182481436681

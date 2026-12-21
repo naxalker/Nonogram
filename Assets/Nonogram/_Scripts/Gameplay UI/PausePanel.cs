@@ -15,6 +15,7 @@ public class PausePanel : MonoBehaviour, IPointerClickHandler
     private const float ANIMATION_DURATION = 0.3f;
 
     [SerializeField] private RectTransform _panelTransform;
+    [SerializeField] private Button _resumeButton;
     [SerializeField] private Button _restartButton;
     [SerializeField] private Button _homeButton;
 
@@ -24,6 +25,7 @@ public class PausePanel : MonoBehaviour, IPointerClickHandler
     {
         _canvasGroup = GetComponent<CanvasGroup>();
 
+        _resumeButton.onClick.AddListener(Hide);
         _restartButton.onClick.AddListener(() => OnRestartClicked?.Invoke());
         _homeButton.onClick.AddListener(() => OnHomeClicked?.Invoke());
 

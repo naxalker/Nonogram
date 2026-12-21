@@ -134,12 +134,12 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 18176577442680832
-    m_Localized: "<color=#F86179>{0} Level</color> von {1} gel\xF6st"
+    m_Localized: "{0} Level von {1} gel\xF6st"
     m_Metadata:
       m_Items:
       - rid: 1980949911877451866
   - m_Id: 18177603692400640
-    m_Localized: Hallo, <color=#F86179>{0}</color>!
+    m_Localized: Hallo, {0}!
     m_Metadata:
       m_Items:
       - rid: 1980949911877451866
@@ -203,11 +203,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 205608302057525248
-    m_Localized: "T\xE4glich"
+    m_Localized: "Tagesr\xE4tsel"
     m_Metadata:
       m_Items: []
   - m_Id: 205608302099468288
-    m_Localized: "Tagesr\xE4tsel! Serie: {0} | Tipps: +{1}"
+    m_Localized: 'Tage in Folge: {0} | Tipps: +{1}'
     m_Metadata:
       m_Items:
       - rid: 1980949911877451866
@@ -224,6 +224,56 @@ MonoBehaviour:
     m_Localized: "L\xF6se dein erstes R\xE4tsel, dann erscheint das Bild hier"
     m_Metadata:
       m_Items: []
+  - m_Id: 205629182443687936
+    m_Localized: Einstellungen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 205629182481436672
+    m_Localized: Ton
+    m_Metadata:
+      m_Items: []
+  - m_Id: 205629182481436673
+    m_Localized: Sprache
+    m_Metadata:
+      m_Items: []
+  - m_Id: 205629182481436674
+    m_Localized: Design
+    m_Metadata:
+      m_Items: []
+  - m_Id: 205629182481436675
+    m_Localized: "Fortschritt l\xF6schen"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 205629182481436676
+    m_Localized: Fortsetzen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 205629182481436677
+    m_Localized: Neu starten
+    m_Metadata:
+      m_Items: []
+  - m_Id: 205629182481436678
+    m_Localized: "Hauptmen\xFC"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 205629182481436679
+    m_Localized: "L\xF6se t\xE4glich eins f\xFCr Tipps"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 205629182481436680
+    m_Localized: 'Tage in Folge: {0}'
+    m_Metadata:
+      m_Items:
+      - rid: 1980949911877451866
+  - m_Id: 205629182481436681
+    m_Localized: 'Tage in Folge: {0}. Bis morgen!'
+    m_Metadata:
+      m_Items:
+      - rid: 1980949911877451866
+  - m_Id: 205630090594390016
+    m_Localized: Level
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:
@@ -238,3 +288,5 @@ MonoBehaviour:
         - id: 18177603692400640
         - id: 205608302099468288
         - id: 205608302099468290
+        - id: 205629182481436680
+        - id: 205629182481436681

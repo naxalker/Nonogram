@@ -13,11 +13,12 @@ public class GridRenderer : MonoBehaviour
     private const float APPEAR_TOTAL_DELAY = 0.4f;
     private const float LINE_WAVE_DELAY = 0.15f;
     private const float LINE_WAVE_STEP = 0.03f;
-    private const float LINE_COMBO_PITCH_STEP = 0.1f;
-    private const int LINE_COMBO_MAX = 6;
+    // Semitones of a major pentatonic scale, any sequence of them sounds pleasant.
+    private static readonly int[] LINE_COMBO_SEMITONES = { 0, 2, 4, 7, 9, 12 };
     private const float LINE_COMBO_RESET_TIME = 1.5f;
     private const float VICTORY_FADE_DURATION = 0.5f;
-
+    private const float VICTORY_FRAME_PADDING = 0.45f;
+    private const float VICTORY_FRAME_SCALE = 0.8f;
 
     [Header("References")]
     [SerializeField] private Cell _cellPrefab;
@@ -29,6 +30,10 @@ public class GridRenderer : MonoBehaviour
 
     [Header("Line Completed")]
     [SerializeField] private AudioSource _lineCompletedAudioSource;
+
+    [Header("Victory")]
+    [SerializeField] private SpriteRenderer _victoryFrame;
+    [SerializeField] private SpriteRenderer _victoryPicture;
 
     private float _cellSize;
     private int _maxLeftClueLength;
@@ -313,11 +318,11 @@ public class GridRenderer : MonoBehaviour
 
         // Lines solved in quick succession sound higher and higher.
         _lineCombo = Time.time - _lastLineCompletedTime < LINE_COMBO_RESET_TIME
-            ? Mathf.Min(_lineCombo + 1, LINE_COMBO_MAX)
+            ? Mathf.Min(_lineCombo + 1, LINE_COMBO_SEMITONES.Length - 1)
             : 0;
         _lastLineCompletedTime = Time.time;
 
-        _lineCompletedAudioSource.pitch = 1f + _lineCombo * LINE_COMBO_PITCH_STEP;
+        _lineCompletedAudioSource.pitch = Mathf.Pow(2f, LINE_COMBO_SEMITONES[_lineCombo] / 12f);
         _lineCompletedAudioSource.Play();
     }
 
@@ -326,6 +331,7 @@ public class GridRenderer : MonoBehaviour
         if (isVictory)
         {
             FadeOutCluesAndSeparators();
+            ShowVictoryFrame();
             StartCoroutine(AnimateVictoryReveal());
         }
     }
@@ -342,6 +348,50 @@ public class GridRenderer : MonoBehaviour
         {
             separator.DOFade(0f, VICTORY_FADE_DURATION);
         }
+    }
+
+    private void ShowVictoryFrame()
+    {
+        _victoryFrame.gameObject.SetActive(true);
+        _victoryFrame.transform.position = CellsCenter;
+        _victoryFrame.size = new Vector2(
+            _cells.GetLength(1) * _cellSize + VICTORY_FRAME_PADDING * 2f,
+            _cells.GetLength(0) * _cellSize + VICTORY_FRAME_PADDING * 2f);
+
+        _victoryFrame.color = _theme.Primary;
+        _victoryFrame.DOFade(1f, VICTORY_FADE_DURATION).From(0f);
+        _victoryFrame.transform.DOScale(1f, VICTORY_FADE_DURATION)
+            .From(VICTORY_FRAME_SCALE)
+            .SetEase(Ease.OutBack);
+    }
+
+    // One texture over the cells, so no gaps between them are visible at any scale.
+    private void ShowVictoryPicture()
+    {
+        int rows = _cells.GetLength(0);
+        int cols = _cells.GetLength(1);
+
+        var texture = new Texture2D(cols, rows, TextureFormat.RGBA32, false)
+        {
+            filterMode = FilterMode.Point,
+            wrapMode = TextureWrapMode.Clamp
+        };
+
+        for (int y = 0; y < rows; y++)
+        {
+            for (int x = 0; x < cols; x++)
+            {
+                texture.SetPixel(x, rows - 1 - y, GetColorFromSprite(_levelManager.ColoredSprite, x, y));
+            }
+        }
+
+        texture.Apply();
+
+        _victoryPicture.gameObject.SetActive(true);
+        _victoryPicture.transform.position = CellsCenter;
+        _victoryPicture.sprite = Sprite.Create(
+            texture, new Rect(0, 0, cols, rows), Vector2.one * 0.5f, 1f / _cellSize);
+        _victoryPicture.DOFade(1f, VICTORY_FADE_DURATION).From(0f);
     }
 
     private Color GetColorFromSprite(Sprite sprite, int x, int y)
@@ -388,5 +438,9 @@ public class GridRenderer : MonoBehaviour
 
             yield return new WaitForSeconds(cellDelay);
         }
+
+        yield return new WaitForSeconds(Cell.VICTORY_DURATION);
+
+        ShowVictoryPicture();
     }
 }

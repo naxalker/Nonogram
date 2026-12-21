@@ -25,6 +25,7 @@ public class SettingsPanel : MonoBehaviour
     [Header("Reset Settings")]
     [SerializeField] private Button _resetButton;
     [SerializeField] private GameObject _resetWarningPanel;
+    [SerializeField] private Transform _resetWarningWindow;
     [SerializeField] private Button _confirmResetButton;
     [SerializeField] private Button _cancelResetButton;
 
@@ -69,7 +70,7 @@ public class SettingsPanel : MonoBehaviour
     {
         _settingsManager.ToggleLanguage();
 
-        _languageText.text = _settingsManager.Locale;
+        UpdateLanguageText();
     }
 
     private void ThemeButtonClickedHandler()
@@ -80,7 +81,7 @@ public class SettingsPanel : MonoBehaviour
     private void ResetButtonClickedHandler()
     {
         _resetWarningPanel.SetActive(true);
-        _resetWarningPanel.transform.DOScale(Vector3.one, ANIMATION_DURATION)
+        _resetWarningWindow.DOScale(Vector3.one, ANIMATION_DURATION)
             .From(Vector3.zero)
             .SetEase(Ease.OutBack);
     }
@@ -101,12 +102,17 @@ public class SettingsPanel : MonoBehaviour
             ? _volumeOnSprite
             : _volumeOffSprite;
 
-        _languageText.text = _settingsManager.Locale;
+        UpdateLanguageText();
+    }
+
+    private void UpdateLanguageText()
+    {
+        _languageText.text = _settingsManager.LanguageName;
     }
 
     private void HideWarningPanel()
     {
-        _resetWarningPanel.transform.DOScale(Vector3.zero, ANIMATION_DURATION)
+        _resetWarningWindow.DOScale(Vector3.zero, ANIMATION_DURATION)
             .SetEase(Ease.InBack)
             .From(Vector3.one)
             .OnComplete(() => _resetWarningPanel.SetActive(false));

@@ -16,7 +16,7 @@ MonoBehaviour:
   <Surface>k__BackingField: {r: 0.17254902, g: 0.19215687, b: 0.3137255, a: 1}
   <SurfaceAlt>k__BackingField: {r: 0.14901961, g: 0.16862746, b: 0.27058825, a: 1}
   <SurfaceShadow>k__BackingField: {r: 0.07058824, g: 0.078431375, b: 0.12156863, a: 1}
-  <Primary>k__BackingField: {r: 0.4, g: 0.4392157, b: 0.72156864, a: 1}
+  <Primary>k__BackingField: {r: 0.45490196, g: 0.5019608, b: 0.87058824, a: 1}
   <PrimaryDark>k__BackingField: {r: 0.54509807, g: 0.5764706, b: 0.7882353, a: 1}
   <Text>k__BackingField: {r: 0.9019608, g: 0.9137255, b: 1, a: 1}
   <TextSecondary>k__BackingField: {r: 0.7058824, g: 0.7294118, b: 0.9019608, a: 1}

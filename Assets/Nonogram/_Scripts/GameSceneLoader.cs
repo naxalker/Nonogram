@@ -20,7 +20,7 @@ public class GameSceneLoader
     public void LoadMainMenu()
         => LoadMainMenuAsync().Forget();
 
-    // Used after the tutorial, so a new player's first transition is not an ad.
+    // Used after the tutorial, so a new player's next level opens without an ad.
     public void SkipNextInterstitial()
         => _skipNextInterstitial = true;
 
@@ -58,16 +58,9 @@ public class GameSceneLoader
 
     private async UniTask LoadMainMenuAsync()
     {
-        if (ShouldShowInterstitial())
-        {
-            PlatformBridge.Service.ShowInterstitial();
-        }
-        else
-        {
-            FadeImage fadeImage
-                = UnityEngine.Object.FindFirstObjectByType<FadeImage>();
-            await fadeImage.Show();
-        }
+        FadeImage fadeImage
+            = UnityEngine.Object.FindFirstObjectByType<FadeImage>();
+        await fadeImage.Show();
 
         await _zenjectSceneLoader
             .LoadSceneAsync("Menu", LoadSceneMode.Single).ToUniTask();

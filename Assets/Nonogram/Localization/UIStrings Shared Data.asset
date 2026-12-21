@@ -207,6 +207,54 @@ MonoBehaviour:
     m_Key: gallery.empty
     m_Metadata:
       m_Items: []
+  - m_Id: 205629182443687936
+    m_Key: settings.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 205629182481436672
+    m_Key: settings.sound
+    m_Metadata:
+      m_Items: []
+  - m_Id: 205629182481436673
+    m_Key: settings.language
+    m_Metadata:
+      m_Items: []
+  - m_Id: 205629182481436674
+    m_Key: settings.theme
+    m_Metadata:
+      m_Items: []
+  - m_Id: 205629182481436675
+    m_Key: settings.reset
+    m_Metadata:
+      m_Items: []
+  - m_Id: 205629182481436676
+    m_Key: pause.resume
+    m_Metadata:
+      m_Items: []
+  - m_Id: 205629182481436677
+    m_Key: pause.restart
+    m_Metadata:
+      m_Items: []
+  - m_Id: 205629182481436678
+    m_Key: pause.menu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 205629182481436679
+    m_Key: daily.start
+    m_Metadata:
+      m_Items: []
+  - m_Id: 205629182481436680
+    m_Key: daily.streak
+    m_Metadata:
+      m_Items: []
+  - m_Id: 205629182481436681
+    m_Key: daily.completed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 205630090594390016
+    m_Key: levels.button
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

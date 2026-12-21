@@ -86,7 +86,7 @@ GameObject:
   - component: {fileID: 4828148115221823044}
   - component: {fileID: 6620945076609976696}
   - component: {fileID: 272088724924735458}
-  - component: {fileID: 3256525961821331951}
+  - component: {fileID: 6159576478637347645}
   m_Layer: 5
   m_Name: Name Text
   m_TagString: Untagged
@@ -135,7 +135,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 1
+  m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
@@ -151,7 +151,7 @@ MonoBehaviour:
   m_fontColor32:
     serializedVersion: 2
     rgba: 4292984187
-  m_fontColor: {r: 0.48235297, g: 0.7411765, b: 0.882353, a: 1}
+  m_fontColor: {r: 0.07058824, g: 0.22352941, b: 0.30980393, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -168,13 +168,13 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 42
+  m_fontSize: 38
   m_fontSizeBase: 42
   m_fontWeight: 400
-  m_enableAutoSizing: 0
-  m_fontSizeMin: 18
-  m_fontSizeMax: 72
-  m_fontStyle: 1
+  m_enableAutoSizing: 1
+  m_fontSizeMin: 19
+  m_fontSizeMax: 38
+  m_fontStyle: 0
   m_HorizontalAlignment: 2
   m_VerticalAlignment: 512
   m_textAlignment: 65535
@@ -213,7 +213,7 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
---- !u!114 &3256525961821331951
+--- !u!114 &6159576478637347645
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -226,7 +226,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ThemedColor
   _target: {fileID: 272088724924735458}
-  _color: 5
+  _color: 6
 --- !u!1 &3946598541305882735
 GameObject:
   m_ObjectHideFlags: 0
@@ -313,7 +313,7 @@ GameObject:
   - component: {fileID: 8029771533936951466}
   - component: {fileID: 7129935828128892569}
   - component: {fileID: 457841346908985974}
-  - component: {fileID: 4313003962256810056}
+  - component: {fileID: 4170701366736002679}
   m_Layer: 5
   m_Name: Score Text
   m_TagString: Untagged
@@ -362,7 +362,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 1
+  m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
@@ -370,15 +370,15 @@ MonoBehaviour:
       m_Calls: []
   m_text: 3000
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 3614d99f015a8334fa5e77065a21fca8, type: 2}
-  m_sharedMaterial: {fileID: 4184943765611995984, guid: 3614d99f015a8334fa5e77065a21fca8, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: afdb3f29e252efb45a11dfc439ccec8f, type: 2}
+  m_sharedMaterial: {fileID: -1978718301819451310, guid: afdb3f29e252efb45a11dfc439ccec8f, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
     rgba: 4292984187
-  m_fontColor: {r: 0.48235297, g: 0.7411765, b: 0.882353, a: 1}
+  m_fontColor: {r: 0.07058824, g: 0.22352941, b: 0.30980393, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -395,13 +395,13 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 42
+  m_fontSize: 38
   m_fontSizeBase: 42
   m_fontWeight: 400
-  m_enableAutoSizing: 0
-  m_fontSizeMin: 18
-  m_fontSizeMax: 72
-  m_fontStyle: 1
+  m_enableAutoSizing: 1
+  m_fontSizeMin: 19
+  m_fontSizeMax: 38
+  m_fontStyle: 0
   m_HorizontalAlignment: 2
   m_VerticalAlignment: 512
   m_textAlignment: 65535
@@ -440,7 +440,7 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
---- !u!114 &4313003962256810056
+--- !u!114 &4170701366736002679
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -453,7 +453,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ThemedColor
   _target: {fileID: 457841346908985974}
-  _color: 5
+  _color: 6
 --- !u!1 &5383808553196383248
 GameObject:
   m_ObjectHideFlags: 0
@@ -466,7 +466,8 @@ GameObject:
   - component: {fileID: 4356566351575425938}
   - component: {fileID: 6157059544798257469}
   - component: {fileID: 3788707780252562772}
-  - component: {fileID: 6884184255960065949}
+  - component: {fileID: 2961389493272724881}
+  - component: {fileID: 2209296370218790480}
   m_Layer: 5
   m_Name: Player Entry
   m_TagString: Untagged
@@ -519,14 +520,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 0.8632076, g: 0.96091646, b: 1, a: 1}
+  m_Color: {r: 0.9098039, g: 0.9647059, b: 0.99607843, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 2674a2b1a8ce12542a722953d9876d1b, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 6c39fab274c6d3b4abd49692cc40af2a, type: 3}
   m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -535,7 +536,7 @@ MonoBehaviour:
   m_FillClockwise: 1
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
-  m_PixelsPerUnitMultiplier: 1
+  m_PixelsPerUnitMultiplier: 1.5
 --- !u!114 &3788707780252562772
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -553,7 +554,27 @@ MonoBehaviour:
   _photoImage: {fileID: 5333503736578794848}
   _nameText: {fileID: 272088724924735458}
   _scoreText: {fileID: 457841346908985974}
---- !u!114 &6884184255960065949
+--- !u!114 &2961389493272724881
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5383808553196383248}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 306cc8c2b49d7114eaa3623786fc2126, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.LayoutElement
+  m_IgnoreLayout: 0
+  m_MinWidth: -1
+  m_MinHeight: 0
+  m_PreferredWidth: -1
+  m_PreferredHeight: 100
+  m_FlexibleWidth: -1
+  m_FlexibleHeight: -1
+  m_LayoutPriority: 2
+--- !u!114 &2209296370218790480
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -578,7 +599,7 @@ GameObject:
   - component: {fileID: 6797821965472875987}
   - component: {fileID: 6864001440070499173}
   - component: {fileID: 4516776175970811739}
-  - component: {fileID: 5968879576735221405}
+  - component: {fileID: 7516269293796864674}
   m_Layer: 5
   m_Name: Rank Text
   m_TagString: Untagged
@@ -627,7 +648,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 1
+  m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
@@ -635,15 +656,15 @@ MonoBehaviour:
       m_Calls: []
   m_text: 100
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 3614d99f015a8334fa5e77065a21fca8, type: 2}
-  m_sharedMaterial: {fileID: 4184943765611995984, guid: 3614d99f015a8334fa5e77065a21fca8, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: afdb3f29e252efb45a11dfc439ccec8f, type: 2}
+  m_sharedMaterial: {fileID: -1978718301819451310, guid: afdb3f29e252efb45a11dfc439ccec8f, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
     rgba: 4292984187
-  m_fontColor: {r: 0.48235297, g: 0.7411765, b: 0.882353, a: 1}
+  m_fontColor: {r: 0.07058824, g: 0.22352941, b: 0.30980393, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -660,13 +681,13 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 42
+  m_fontSize: 38
   m_fontSizeBase: 42
   m_fontWeight: 400
-  m_enableAutoSizing: 0
-  m_fontSizeMin: 18
-  m_fontSizeMax: 72
-  m_fontStyle: 1
+  m_enableAutoSizing: 1
+  m_fontSizeMin: 19
+  m_fontSizeMax: 38
+  m_fontStyle: 0
   m_HorizontalAlignment: 2
   m_VerticalAlignment: 512
   m_textAlignment: 65535
@@ -705,7 +726,7 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
---- !u!114 &5968879576735221405
+--- !u!114 &7516269293796864674
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -718,4 +739,4 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ThemedColor
   _target: {fileID: 4516776175970811739}
-  _color: 5
+  _color: 6

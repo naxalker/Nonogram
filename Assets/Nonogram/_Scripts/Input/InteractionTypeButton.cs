@@ -5,32 +5,30 @@ using UnityEngine.UI;
 using Zenject;
 
 [RequireComponent(typeof(Button))]
-[RequireComponent(typeof(Image))]
 public class InteractionTypeButton : MonoBehaviour
 {
     public event Action OnClicked;
 
-    private const float ANIMATION_DURATION = 0.1f;
+    private const float ANIMATION_DURATION = 0.15f;
 
-    [SerializeField] private Image _markImage;
+    // Moves under the icon of the current mode.
+    [SerializeField] private RectTransform _highlight;
+    [SerializeField] private RectTransform _fillIcon;
+    [SerializeField] private RectTransform _markIcon;
 
     private Button _button;
-    private Image _image;
 
     private InteractionHandler _interactionHandler;
-    private ColorTheme _theme;
 
     [Inject]
-    private void Construct(InteractionHandler interactionHandler, ThemeManager themeManager)
+    private void Construct(InteractionHandler interactionHandler)
     {
         _interactionHandler = interactionHandler;
-        _theme = themeManager.Theme;
     }
 
     private void Awake()
     {
         _button = GetComponent<Button>();
-        _image = GetComponent<Image>();
 
         _interactionHandler.OnInteractionTypeChanged += OnInteractionTypeChanged;
     }
@@ -56,33 +54,9 @@ public class InteractionTypeButton : MonoBehaviour
 
     private void ToggleButton(InteractionType interactionType)
     {
-        _markImage.DOKill();
-        _image.DOKill();
+        RectTransform icon = interactionType == InteractionType.Fill ? _fillIcon : _markIcon;
 
-        if (interactionType == InteractionType.Fill)
-        {
-            _markImage.DOFade(0f, ANIMATION_DURATION)
-                .From(1f)
-                .SetEase(Ease.OutSine)
-                .OnComplete(() =>
-                {
-                    _markImage.gameObject.SetActive(false);
-                });
-
-            _image.DOColor(_theme.CellFilled, ANIMATION_DURATION)
-                .From(_theme.CellEmpty)
-                .SetEase(Ease.OutSine);
-        }
-        else
-        {
-            _markImage.gameObject.SetActive(true);
-            _markImage.DOFade(1f, ANIMATION_DURATION)
-                .From(0f)
-                .SetEase(Ease.OutSine);
-
-            _image.DOColor(_theme.CellEmpty, ANIMATION_DURATION)
-               .From(_theme.CellFilled)
-               .SetEase(Ease.OutSine);
-        }
+        _highlight.DOKill();
+        _highlight.DOAnchorPos(icon.anchoredPosition, ANIMATION_DURATION).SetEase(Ease.OutSine);
     }
 }

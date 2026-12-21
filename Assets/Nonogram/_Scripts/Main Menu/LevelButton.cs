@@ -13,17 +13,17 @@ public class LevelButton : MonoBehaviour
 
     private Button _button;
     private Image _bgImage;
-    private Outline _outline;
 
     private void Awake()
     {
         _button = GetComponent<Button>();
         _bgImage = GetComponent<Image>();
-        _outline = GetComponent<Outline>();
     }
 
     public void Setup(int levelId,
-                    Color _bgColor,
+                    Color bgColor,
+                    Color imageColor,
+                    Color textColor,
                     Sprite levelSprite,
                     string levelName,
                     string size,
@@ -32,14 +32,13 @@ public class LevelButton : MonoBehaviour
     {
         _button.onClick.AddListener(() => onClickAction?.Invoke(levelId));
 
-        _bgImage.color = _bgColor;
-
-        Color outlineColor = _bgColor * 0.9f;
-        outlineColor.a = 1f;
-        _outline.effectColor = outlineColor;
+        _bgImage.color = bgColor;
 
         _levelImage.sprite = levelSprite;
+        _levelImage.color = imageColor;
 
+        _levelNameText.color = textColor;
+        _levelSizeText.color = textColor;
         _levelNameText.text = levelName;
         _levelSizeText.text = size;
 

@@ -3,16 +3,18 @@ using UnityEngine;
 using UnityEngine.UI;
 using Zenject;
 
+// Spends hints from the balance. When it is empty, one hint per level is available for an ad.
 [RequireComponent(typeof(Button))]
 [RequireComponent(typeof(CanvasGroup))]
 public class HintButton : MonoBehaviour
 {
+    [SerializeField] private GameObject _countBadge;
     [SerializeField] private TextMeshProUGUI _hintCountText;
-    [SerializeField] private GameObject _videoIcon;
+    [SerializeField] private GameObject _videoBadge;
 
     private Button _button;
     private CanvasGroup _canvasGroup;
-    private int _hintCount = 3;
+    private bool _isAdHintUsed;
 
     private GridManager _gridManager;
     private LevelManager _levelManager;
@@ -44,33 +46,34 @@ public class HintButton : MonoBehaviour
         if (_hintsManager.FreeHints > 0)
         {
             _hintsManager.SpendFreeHint();
-            _gridManager.RevealRandomCells(GetHintValue());
-            UpdateView();
+            UseHint();
             return;
         }
 
         PlatformBridge.Service.ShowRewarded("hint", () =>
         {
-            _gridManager.RevealRandomCells(GetHintValue());
-
-            _hintCount--;
-            UpdateView();
+            _isAdHintUsed = true;
+            UseHint();
         });
     }
 
-    // Free hints are used first, then the ones for ads.
+    private void UseHint()
+    {
+        _gridManager.RevealRandomCells(GetHintValue());
+        UpdateView();
+    }
+
     private void UpdateView()
     {
         bool hasFreeHints = _hintsManager.FreeHints > 0;
+        bool isAvailable = hasFreeHints || !_isAdHintUsed;
 
-        _videoIcon.SetActive(!hasFreeHints);
-        _hintCountText.text = (hasFreeHints ? _hintsManager.FreeHints : _hintCount).ToString();
+        _countBadge.SetActive(hasFreeHints);
+        _hintCountText.text = _hintsManager.FreeHints.ToString();
+        _videoBadge.SetActive(!hasFreeHints && !_isAdHintUsed);
 
-        if (!hasFreeHints && _hintCount <= 0)
-        {
-            _canvasGroup.interactable = false;
-            _canvasGroup.alpha = 0.5f;
-        }
+        _canvasGroup.interactable = isAvailable;
+        _canvasGroup.alpha = isAvailable ? 1f : 0.5f;
     }
 
     private int GetHintValue()

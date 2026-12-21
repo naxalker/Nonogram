@@ -134,12 +134,12 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 18176577442680832
-    m_Localized: Completed <color=#F86179>{0} levels</color> out of {1}
+    m_Localized: Completed {0} levels out of {1}
     m_Metadata:
       m_Items:
       - rid: 3682810282765451541
   - m_Id: 18177603692400640
-    m_Localized: Hello, <color=#F86179>{0}</color>!
+    m_Localized: Hello, {0}!
     m_Metadata:
       m_Items:
       - rid: 3682810282765451541
@@ -202,11 +202,11 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 205608302057525248
-    m_Localized: Daily
+    m_Localized: Daily Puzzle
     m_Metadata:
       m_Items: []
   - m_Id: 205608302099468288
-    m_Localized: 'Daily puzzle! Streak: {0} | Hints: +{1}'
+    m_Localized: 'Days in a row: {0} | Hints: +{1}'
     m_Metadata:
       m_Items:
       - rid: 3682810282765451541
@@ -223,6 +223,56 @@ MonoBehaviour:
     m_Localized: Solve your first puzzle and the picture will appear here
     m_Metadata:
       m_Items: []
+  - m_Id: 205629182443687936
+    m_Localized: Settings
+    m_Metadata:
+      m_Items: []
+  - m_Id: 205629182481436672
+    m_Localized: Sound
+    m_Metadata:
+      m_Items: []
+  - m_Id: 205629182481436673
+    m_Localized: Language
+    m_Metadata:
+      m_Items: []
+  - m_Id: 205629182481436674
+    m_Localized: Theme
+    m_Metadata:
+      m_Items: []
+  - m_Id: 205629182481436675
+    m_Localized: Reset progress
+    m_Metadata:
+      m_Items: []
+  - m_Id: 205629182481436676
+    m_Localized: Resume
+    m_Metadata:
+      m_Items: []
+  - m_Id: 205629182481436677
+    m_Localized: Restart
+    m_Metadata:
+      m_Items: []
+  - m_Id: 205629182481436678
+    m_Localized: Main Menu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 205629182481436679
+    m_Localized: Solve one every day to earn hints
+    m_Metadata:
+      m_Items: []
+  - m_Id: 205629182481436680
+    m_Localized: 'Days in a row: {0}'
+    m_Metadata:
+      m_Items:
+      - rid: 3682810282765451541
+  - m_Id: 205629182481436681
+    m_Localized: 'Days in a row: {0}. Next one tomorrow!'
+    m_Metadata:
+      m_Items:
+      - rid: 3682810282765451541
+  - m_Id: 205630090594390016
+    m_Localized: Levels
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:
@@ -237,3 +287,5 @@ MonoBehaviour:
         - id: 18176577442680832
         - id: 205608302099468288
         - id: 205608302099468290
+        - id: 205629182481436680
+        - id: 205629182481436681

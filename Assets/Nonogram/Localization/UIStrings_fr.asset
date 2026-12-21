@@ -134,12 +134,12 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 18176577442680832
-    m_Localized: "<color=#F86179>{0} niveaux</color> termin\xE9s sur {1}"
+    m_Localized: "{0} niveaux termin\xE9s sur {1}"
     m_Metadata:
       m_Items:
       - rid: 1980949911877451863
   - m_Id: 18177603692400640
-    m_Localized: Salut, <color=#F86179>{0}</color> !
+    m_Localized: Salut, {0} !
     m_Metadata:
       m_Items:
       - rid: 1980949911877451863
@@ -208,7 +208,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 205608302099468288
-    m_Localized: "D\xE9fi du jour ! S\xE9rie : {0} | Indices : +{1}"
+    m_Localized: "Jours d'affil\xE9e : {0} | Indices : +{1}"
     m_Metadata:
       m_Items:
       - rid: 1980949911877451863
@@ -225,6 +225,56 @@ MonoBehaviour:
     m_Localized: "R\xE9sous ton premier puzzle et l'image appara\xEEtra ici"
     m_Metadata:
       m_Items: []
+  - m_Id: 205629182443687936
+    m_Localized: "Param\xE8tres"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 205629182481436672
+    m_Localized: Son
+    m_Metadata:
+      m_Items: []
+  - m_Id: 205629182481436673
+    m_Localized: Langue
+    m_Metadata:
+      m_Items: []
+  - m_Id: 205629182481436674
+    m_Localized: "Th\xE8me"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 205629182481436675
+    m_Localized: Effacer la progression
+    m_Metadata:
+      m_Items: []
+  - m_Id: 205629182481436676
+    m_Localized: Reprendre
+    m_Metadata:
+      m_Items: []
+  - m_Id: 205629182481436677
+    m_Localized: Recommencer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 205629182481436678
+    m_Localized: Menu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 205629182481436679
+    m_Localized: Un par jour pour gagner des indices
+    m_Metadata:
+      m_Items: []
+  - m_Id: 205629182481436680
+    m_Localized: "Jours d'affil\xE9e : {0}"
+    m_Metadata:
+      m_Items:
+      - rid: 1980949911877451863
+  - m_Id: 205629182481436681
+    m_Localized: "Jours d'affil\xE9e : {0}. \xC0 demain !"
+    m_Metadata:
+      m_Items:
+      - rid: 1980949911877451863
+  - m_Id: 205630090594390016
+    m_Localized: Niveaux
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:
@@ -239,3 +289,5 @@ MonoBehaviour:
         - id: 18177603692400640
         - id: 205608302099468288
         - id: 205608302099468290
+        - id: 205629182481436680
+        - id: 205629182481436681

@@ -62,7 +62,7 @@ public class GalleryPanel : MonoBehaviour
         item.Setup(
             config.ColoredSprite,
             stars,
-            _themeManager.Theme.PrimaryDark,
+            _themeManager.Theme.Text,
             () => _viewer.Show(config.ColoredSprite, config.Name, stars)
         );
 

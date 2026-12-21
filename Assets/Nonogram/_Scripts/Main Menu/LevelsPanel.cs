@@ -3,21 +3,22 @@ using Cysharp.Threading.Tasks;
 using TMPro;
 using UnityEngine;
 using UnityEngine.Localization;
+using UnityEngine.UI;
 using Zenject;
 
 public class LevelsPanel : MonoBehaviour
 {
-    [Header("Dropdown Settings")]
-    [SerializeField] private TMP_Dropdown _dropdown;
+    // For light cards, which do not depend on the theme.
+    private static readonly Color DARK_TEXT_COLOR = new Color32(0x12, 0x39, 0x4F, 0xFF);
+
+    [Header("Tabs, in the order of LevelDifficulty")]
+    [SerializeField] private DifficultyTab[] _tabs;
+    [SerializeField] private ScrollRect _scrollRect;
 
     [Header("Buttons Settings")]
     [SerializeField] private LevelButton _levelButtonPrefab;
     [SerializeField] private Transform _buttonsContainer;
     [SerializeField] private Sprite _notCompletedSprite;
-
-    [Space]
-
-    [SerializeField] private Color _completedColor;
 
     [Space]
 
@@ -27,6 +28,7 @@ public class LevelsPanel : MonoBehaviour
     private GameSceneLoader _gameSceneLoader;
     private SavesManager _savesManager;
     private ThemeManager _themeManager;
+    private LevelDifficulty _difficulty = LevelDifficulty.Easy;
 
     [Inject]
     private void Construct(LevelConfig[] levelConfigs, GameSceneLoader gameSceneLoader, SavesManager savesManager, ThemeManager themeManager)
@@ -39,18 +41,29 @@ public class LevelsPanel : MonoBehaviour
 
     private void Awake()
     {
-        _dropdown.onValueChanged
-            .AddListener(DropdownValueChangedHandler);
+        for (int i = 0; i < _tabs.Length; i++)
+        {
+            var difficulty = (LevelDifficulty)i;
+            _tabs[i].Setup(() => SelectDifficulty(difficulty));
+        }
     }
 
     private void OnEnable()
     {
-        CreateSortedLevelButtons(LevelDifficulty.Easy);
+        SelectDifficulty(_difficulty);
     }
 
-    private void DropdownValueChangedHandler(int index)
+    private void SelectDifficulty(LevelDifficulty difficulty)
     {
-        CreateSortedLevelButtons((LevelDifficulty)_dropdown.value);
+        _difficulty = difficulty;
+
+        for (int i = 0; i < _tabs.Length; i++)
+        {
+            _tabs[i].SetSelected(i == (int)difficulty, _themeManager.Theme);
+        }
+
+        CreateSortedLevelButtons(difficulty);
+        _scrollRect.verticalNormalizedPosition = 1f;
     }
 
     private void CreateSortedLevelButtons(LevelDifficulty difficulty)
@@ -85,11 +98,11 @@ public class LevelsPanel : MonoBehaviour
         bool isCompleted = levelData.IsCompleted;
         float progress = levelData.Progress;
 
-        Color bgColor = isCompleted
-            ? _completedColor
-            : progress > 0
-                ? _themeManager.Theme.Accent
-                : _themeManager.Theme.Primary;
+        ColorTheme theme = _themeManager.Theme;
+        // The pictures are drawn for a white background, so solved levels keep it in every theme.
+        Color bgColor = isCompleted ? Color.white : progress > 0 ? theme.Accent : theme.Surface;
+        Color imageColor = isCompleted ? Color.white : progress > 0 ? DARK_TEXT_COLOR : theme.Primary;
+        Color textColor = isCompleted || progress > 0 ? DARK_TEXT_COLOR : theme.TextSecondary;
 
         Sprite sprite = isCompleted
             ? levelConfig.ColoredSprite
@@ -124,6 +137,8 @@ public class LevelsPanel : MonoBehaviour
             .Setup(
                 levelConfig.LevelId,
                 bgColor,
+                imageColor,
+                textColor,
                 sprite,
                 levelName,
                 size,

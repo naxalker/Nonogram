@@ -9,9 +9,7 @@ public class Cell : MonoBehaviour
     private const float APPEAR_DURATION = 0.25f;
     private const float LINE_PUNCH_STRENGTH = 0.18f;
     private const float LINE_PUNCH_DURATION = 0.35f;
-    private const float VICTORY_DURATION = 0.6f;
-    // Slightly bigger than the cell, so the rounded corners of neighbours overlap and the picture has no gaps.
-    private const float VICTORY_COVER_FACTOR = 1.06f;
+    public const float VICTORY_DURATION = 0.4f;
 
     [Header("Sounds")]
     [SerializeField] private AudioClip _correctSound;
@@ -178,18 +176,22 @@ public class Cell : MonoBehaviour
 
     public void AnimateVictoryReveal()
     {
-        _fillSprite.DOColor(_revealedColor, VICTORY_DURATION)
-            .SetEase(Ease.OutBack)
-            .SetDelay(0.1f);
+        transform.DOComplete();
 
-        // Grow the fill over the cell background, so the solved grid turns into a seamless picture.
-        float coverScale = GetComponent<SpriteRenderer>().sprite.bounds.size.x
-                           / _fillSprite.sprite.bounds.size.x
-                           * VICTORY_COVER_FACTOR;
+        _fillSprite.DOColor(_revealedColor, VICTORY_DURATION)
+            .SetEase(Ease.OutSine);
+
+        // The background shows at the rounded corners of the fill.
+        SpriteRenderer background = GetComponent<SpriteRenderer>();
+        background.DOColor(_revealedColor, VICTORY_DURATION)
+            .SetEase(Ease.OutSine);
+
+        // Grows exactly to the cell size, neighbours must not overlap.
+        float coverScale = background.sprite.bounds.size.x
+                           / _fillSprite.sprite.bounds.size.x;
 
         _fillSprite.transform.DOScale(coverScale, VICTORY_DURATION)
-            .SetEase(Ease.OutBack)
-            .SetDelay(0.1f);
+            .SetEase(Ease.OutSine);
 
         _markSprite.DOFade(0f, VICTORY_DURATION);
     }

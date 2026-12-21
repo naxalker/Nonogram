@@ -41,6 +41,8 @@ public class DailyPuzzleManager : IInitializable, IDisposable, IResettable
     public int Streak =>
         IsCompletedToday || _data.LastCompletedDate == ToKey(DateTime.Now.AddDays(-1)) ? _data.Streak : 0;
 
+    public int NextReward => Mathf.Min(Streak + 1, MAX_REWARD_HINTS);
+
     public void Initialize()
     {
         _signalBus.Subscribe<ProgressResetSignal>(ResetProgress);

@@ -11,6 +11,8 @@ public class SettingsManager : IInitializable
 
     private const string DEFAULT_LOCALE = "en";
     private static readonly string[] LOCALES = { "en", "ru", "es", "pt", "de", "fr", "tr" };
+    private static readonly string[] LANGUAGE_NAMES =
+        { "English", "Русский", "Español", "Português", "Deutsch", "Français", "Türkçe" };
 
 #if !YandexGamesPlatform_yg
     private const string LocaleKey = "Locale";
@@ -34,6 +36,7 @@ public class SettingsManager : IInitializable
 
     public bool IsVolumeOn => _isVolumeOn;
     public string Locale => _locale;
+    public string LanguageName => LANGUAGE_NAMES[Array.IndexOf(LOCALES, _locale)];
 
     public void Initialize()
     {

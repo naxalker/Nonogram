@@ -472,6 +472,30 @@ def logo(S, hero='1009_fox'):
     return [board_svg]
 
 
+def menu_logo(lang, hero='1009_fox'):
+    """Transparent title for the main menu: letter tiles in two rows, a pixel fox looks out from behind them."""
+    title = TITLES[lang][0]
+    T, g = 200, 22
+    x0, y0 = (1024 - 4 * T - 3 * g) / 2, 262
+    w, _ = art_size(hero)
+    cell = 24
+    out = [pixel_art(hero, 512 - w * cell / 2, 8, cell, 'Fox')]
+    for i, ch in enumerate(title):
+        x, y = x0 + (i % 4) * (T + g), y0 + (i // 4) * (T + g)
+        rot = (-4, 3, -2, 4, 3, -3, 4, -2)[i]
+        size = T * 0.74
+        cw = TEXT_WIDTH[ch] * size / 100
+        color = TILE_COLORS[i]
+        out += [f'<g id="Letter_{i + 1}" transform="rotate({rot} {f(x + T / 2)} {f(y + T / 2)})">',
+                rect(x, y + 16, T, T, color, 46),
+                rect(x, y + 16, T, T, '#0b2f4a', 46, ' opacity="0.28"'),
+                rect(x, y, T, T, color, 46),
+                text(ch, x + (T - cw) / 2, y + T / 2 + 7, size, '#0b2f4a', ' opacity="0.2"'),
+                text(ch, x + (T - cw) / 2, y + T / 2, size, '#ffffff'),
+                '</g>']
+    return out
+
+
 def svg(W, H, parts):
     return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">'
             f'<defs><clipPath id="frame"><rect width="{W}" height="{H}"/></clipPath></defs>'
@@ -490,6 +514,9 @@ def main():
             fh.write(svg(512, 512, make_icon(512)))
     with open(os.path.join(SOURCE, 'logo_1024x1024.svg'), 'w', encoding='utf-8') as fh:
         fh.write(svg(1024, 1024, logo(1024)))
+    for lang in ('en', 'ru'):
+        with open(os.path.join(SOURCE, f'menu_logo_{lang}.svg'), 'w', encoding='utf-8') as fh:
+            fh.write(svg(1024, 768, menu_logo(lang)))
     print('ok')
 
 
