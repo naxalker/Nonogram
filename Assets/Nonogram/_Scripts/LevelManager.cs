@@ -99,6 +99,8 @@ public class LevelManager : IInitializable, IDisposable, ITickable
         _pausePanel.OnAppeared += PauseRequestedHandler;
         _pausePanel.OnDisappeared += UnpauseRequestedHandler;
 
+        Application.focusChanged += FocusChangedHandler;
+
         PlatformBridge.Service.LevelStarted();
     }
 
@@ -128,6 +130,8 @@ public class LevelManager : IInitializable, IDisposable, ITickable
         _pausePanel.OnHomeClicked -= PauseHomeClickedHandler;
         _pausePanel.OnAppeared -= PauseRequestedHandler;
         _pausePanel.OnDisappeared -= UnpauseRequestedHandler;
+
+        Application.focusChanged -= FocusChangedHandler;
     }
 
     private void GameCompletedHandler()
@@ -282,8 +286,18 @@ public class LevelManager : IInitializable, IDisposable, ITickable
         );
     }
 
+    // A minimized app can be closed by the system without any notice.
+    private void FocusChangedHandler(bool hasFocus)
+    {
+        if (!hasFocus && _isGameActive && _hasUnsavedChanges)
+            SaveUnfinishedLevel();
+    }
+
     private void PauseRequestedHandler()
     {
+        if (_hasUnsavedChanges)
+            SaveUnfinishedLevel();
+
         _isGameActive = false;
 
         PlatformBridge.Service.LevelPaused();

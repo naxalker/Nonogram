@@ -12,7 +12,7 @@ PlayerSettings:
   targetDevice: 2
   useOnDemandResources: 0
   accelerometerFrequency: 60
-  companyName: naxalker
+  companyName: Melting Brie
   productName: Nonogram
   defaultCursor: {fileID: 0}
   cursorHotspot: {x: 0, y: 0}
@@ -61,8 +61,8 @@ PlayerSettings:
   iosUseCustomAppBackgroundBehavior: 0
   allowedAutorotateToPortrait: 1
   allowedAutorotateToPortraitUpsideDown: 1
-  allowedAutorotateToLandscapeRight: 1
-  allowedAutorotateToLandscapeLeft: 1
+  allowedAutorotateToLandscapeRight: 0
+  allowedAutorotateToLandscapeLeft: 0
   useOSAutorotation: 1
   use32BitDisplayBuffer: 1
   preserveFramebufferAlpha: 0
@@ -86,7 +86,7 @@ PlayerSettings:
   androidApplicationEntry: 2
   defaultIsNativeResolution: 1
   macRetinaSupport: 1
-  runInBackground: 1
+  runInBackground: 0
   muteOtherAudioSources: 0
   Prepare IOS For Recording: 0
   Force IOS Speakers When Recording: 0
@@ -172,6 +172,7 @@ PlayerSettings:
   androidMaxAspectRatio: 2.4
   androidMinAspectRatio: 1
   applicationIdentifier:
+    Android: com.meltingbrie.nonogram
     Standalone: com.DefaultCompany.2D-Project
   buildNumber:
     Standalone: 0
@@ -265,11 +266,11 @@ PlayerSettings:
   templateDefaultScene: Assets/Scenes/SampleScene.unity
   useCustomMainManifest: 0
   useCustomLauncherManifest: 0
-  useCustomMainGradleTemplate: 0
+  useCustomMainGradleTemplate: 1
   useCustomLauncherGradleManifest: 0
   useCustomBaseGradleTemplate: 0
   useCustomGradlePropertiesTemplate: 0
-  useCustomGradleSettingsTemplate: 0
+  useCustomGradleSettingsTemplate: 1
   useCustomProguardFile: 0
   AndroidTargetArchitectures: 2
   AndroidAllowedArchitectures: -1
@@ -304,92 +305,116 @@ PlayerSettings:
   m_BuildTargetPlatformIcons:
   - m_BuildTarget: Android
     m_Icons:
-    - m_Textures: []
+    - m_Textures:
+      - {fileID: 2800000, guid: 0de127b41fac8d04cae3087edbe426ec, type: 3}
+      - {fileID: 2800000, guid: beeec7c6e7600d343a67d14b19eadf6c, type: 3}
       m_Width: 432
       m_Height: 432
       m_Kind: 2
       m_SubKind: 
-    - m_Textures: []
+    - m_Textures:
+      - {fileID: 2800000, guid: 0de127b41fac8d04cae3087edbe426ec, type: 3}
+      - {fileID: 2800000, guid: beeec7c6e7600d343a67d14b19eadf6c, type: 3}
       m_Width: 324
       m_Height: 324
       m_Kind: 2
       m_SubKind: 
-    - m_Textures: []
+    - m_Textures:
+      - {fileID: 2800000, guid: 0de127b41fac8d04cae3087edbe426ec, type: 3}
+      - {fileID: 2800000, guid: beeec7c6e7600d343a67d14b19eadf6c, type: 3}
       m_Width: 216
       m_Height: 216
       m_Kind: 2
       m_SubKind: 
-    - m_Textures: []
+    - m_Textures:
+      - {fileID: 2800000, guid: 0de127b41fac8d04cae3087edbe426ec, type: 3}
+      - {fileID: 2800000, guid: beeec7c6e7600d343a67d14b19eadf6c, type: 3}
       m_Width: 162
       m_Height: 162
       m_Kind: 2
       m_SubKind: 
-    - m_Textures: []
+    - m_Textures:
+      - {fileID: 2800000, guid: 0de127b41fac8d04cae3087edbe426ec, type: 3}
+      - {fileID: 2800000, guid: beeec7c6e7600d343a67d14b19eadf6c, type: 3}
       m_Width: 108
       m_Height: 108
       m_Kind: 2
       m_SubKind: 
-    - m_Textures: []
+    - m_Textures:
+      - {fileID: 2800000, guid: 0de127b41fac8d04cae3087edbe426ec, type: 3}
+      - {fileID: 2800000, guid: beeec7c6e7600d343a67d14b19eadf6c, type: 3}
       m_Width: 81
       m_Height: 81
       m_Kind: 2
       m_SubKind: 
-    - m_Textures: []
+    - m_Textures:
+      - {fileID: 2800000, guid: 4b145afb3bd3c5c4ca10319f7cd4b335, type: 3}
       m_Width: 192
       m_Height: 192
       m_Kind: 1
       m_SubKind: 
-    - m_Textures: []
+    - m_Textures:
+      - {fileID: 2800000, guid: 4b145afb3bd3c5c4ca10319f7cd4b335, type: 3}
       m_Width: 144
       m_Height: 144
       m_Kind: 1
       m_SubKind: 
-    - m_Textures: []
+    - m_Textures:
+      - {fileID: 2800000, guid: 4b145afb3bd3c5c4ca10319f7cd4b335, type: 3}
       m_Width: 96
       m_Height: 96
       m_Kind: 1
       m_SubKind: 
-    - m_Textures: []
+    - m_Textures:
+      - {fileID: 2800000, guid: 4b145afb3bd3c5c4ca10319f7cd4b335, type: 3}
       m_Width: 72
       m_Height: 72
       m_Kind: 1
       m_SubKind: 
-    - m_Textures: []
+    - m_Textures:
+      - {fileID: 2800000, guid: 4b145afb3bd3c5c4ca10319f7cd4b335, type: 3}
       m_Width: 48
       m_Height: 48
       m_Kind: 1
       m_SubKind: 
-    - m_Textures: []
+    - m_Textures:
+      - {fileID: 2800000, guid: 4b145afb3bd3c5c4ca10319f7cd4b335, type: 3}
       m_Width: 36
       m_Height: 36
       m_Kind: 1
       m_SubKind: 
-    - m_Textures: []
+    - m_Textures:
+      - {fileID: 2800000, guid: 4b145afb3bd3c5c4ca10319f7cd4b335, type: 3}
       m_Width: 192
       m_Height: 192
       m_Kind: 0
       m_SubKind: 
-    - m_Textures: []
+    - m_Textures:
+      - {fileID: 2800000, guid: 4b145afb3bd3c5c4ca10319f7cd4b335, type: 3}
       m_Width: 144
       m_Height: 144
       m_Kind: 0
       m_SubKind: 
-    - m_Textures: []
+    - m_Textures:
+      - {fileID: 2800000, guid: 4b145afb3bd3c5c4ca10319f7cd4b335, type: 3}
       m_Width: 96
       m_Height: 96
       m_Kind: 0
       m_SubKind: 
-    - m_Textures: []
+    - m_Textures:
+      - {fileID: 2800000, guid: 4b145afb3bd3c5c4ca10319f7cd4b335, type: 3}
       m_Width: 72
       m_Height: 72
       m_Kind: 0
       m_SubKind: 
-    - m_Textures: []
+    - m_Textures:
+      - {fileID: 2800000, guid: 4b145afb3bd3c5c4ca10319f7cd4b335, type: 3}
       m_Width: 48
       m_Height: 48
       m_Kind: 0
       m_SubKind: 
-    - m_Textures: []
+    - m_Textures:
+      - {fileID: 2800000, guid: 4b145afb3bd3c5c4ca10319f7cd4b335, type: 3}
       m_Width: 36
       m_Height: 36
       m_Kind: 0
@@ -699,14 +724,14 @@ PlayerSettings:
   webGLDebugSymbols: 0
   webGLEmscriptenArgs: 
   webGLModulesDirectory: 
-  webGLTemplate: PROJECT:GamePix
+  webGLTemplate: PROJECT:YandexGames
   webGLAnalyzeBuildSize: 0
   webGLUseEmbeddedResources: 0
   webGLCompressionFormat: 0
   webGLWasmArithmeticExceptions: 0
   webGLLinkerTarget: 1
   webGLThreadsSupport: 0
-  webGLDecompressionFallback: 1
+  webGLDecompressionFallback: 0
   webGLInitialMemorySize: 32
   webGLMaximumMemorySize: 2048
   webGLMemoryGrowthMode: 2
@@ -720,24 +745,24 @@ PlayerSettings:
   webWasm2023: 0
   webEnableSubmoduleStrippingCompatibility: 0
   scriptingDefineSymbols:
-    Android: DOTWEEN;PLUGIN_YG_2;TMP_YG2;NJSON_YG2;RedefinePlayerPrefs_yg;Authorization_yg;EnvirData_yg;InterstitialAdv_yg;Leaderboards_yg;RewardedAdv_yg;Storage_yg;GamePixPlatform_yg
+    Android: DOTWEEN;PLUGIN_YG_2;Authorization_yg;EnvirData_yg;InterstitialAdv_yg;Leaderboards_yg;RedefinePlayerPrefs_yg;RewardedAdv_yg;Storage_yg;TMP_YG2;NJSON_YG2;YandexMobileAdsPlatform_yg
     EmbeddedLinux: DOTWEEN
     GameCoreScarlett: DOTWEEN
     GameCoreXboxOne: DOTWEEN
     Kepler: DOTWEEN
-    LinuxHeadlessSimulation: DOTWEEN;PLUGIN_YG_2;TMP_YG2;NJSON_YG2;RedefinePlayerPrefs_yg;Authorization_yg;EnvirData_yg;InterstitialAdv_yg;Leaderboards_yg;RewardedAdv_yg;Storage_yg;GamePixPlatform_yg
-    Nintendo Switch: DOTWEEN;PLUGIN_YG_2;TMP_YG2;NJSON_YG2;RedefinePlayerPrefs_yg;Authorization_yg;EnvirData_yg;InterstitialAdv_yg;Leaderboards_yg;RewardedAdv_yg;Storage_yg;GamePixPlatform_yg
-    PS4: DOTWEEN;PLUGIN_YG_2;TMP_YG2;NJSON_YG2;RedefinePlayerPrefs_yg;Authorization_yg;EnvirData_yg;InterstitialAdv_yg;Leaderboards_yg;RewardedAdv_yg;Storage_yg;GamePixPlatform_yg
-    PS5: DOTWEEN;PLUGIN_YG_2;TMP_YG2;NJSON_YG2;RedefinePlayerPrefs_yg;Authorization_yg;EnvirData_yg;InterstitialAdv_yg;Leaderboards_yg;RewardedAdv_yg;Storage_yg;GamePixPlatform_yg
+    LinuxHeadlessSimulation: DOTWEEN;PLUGIN_YG_2;TMP_YG2;NJSON_YG2;RedefinePlayerPrefs_yg;Authorization_yg;EnvirData_yg;InterstitialAdv_yg;Leaderboards_yg;RewardedAdv_yg;Storage_yg;YandexMobileAdsPlatform_yg
+    Nintendo Switch: DOTWEEN;PLUGIN_YG_2;TMP_YG2;NJSON_YG2;RedefinePlayerPrefs_yg;Authorization_yg;EnvirData_yg;InterstitialAdv_yg;Leaderboards_yg;RewardedAdv_yg;Storage_yg;YandexMobileAdsPlatform_yg
+    PS4: DOTWEEN;PLUGIN_YG_2;TMP_YG2;NJSON_YG2;RedefinePlayerPrefs_yg;Authorization_yg;EnvirData_yg;InterstitialAdv_yg;Leaderboards_yg;RewardedAdv_yg;Storage_yg;YandexMobileAdsPlatform_yg
+    PS5: DOTWEEN;PLUGIN_YG_2;TMP_YG2;NJSON_YG2;RedefinePlayerPrefs_yg;Authorization_yg;EnvirData_yg;InterstitialAdv_yg;Leaderboards_yg;RewardedAdv_yg;Storage_yg;YandexMobileAdsPlatform_yg
     QNX: DOTWEEN
     ReservedCFE: DOTWEEN
-    Standalone: DOTWEEN;PLUGIN_YG_2;TMP_YG2;NJSON_YG2;RedefinePlayerPrefs_yg;Authorization_yg;EnvirData_yg;InterstitialAdv_yg;Leaderboards_yg;RewardedAdv_yg;Storage_yg;GamePixPlatform_yg
+    Standalone: DOTWEEN;PLUGIN_YG_2;TMP_YG2;NJSON_YG2;RedefinePlayerPrefs_yg;Authorization_yg;EnvirData_yg;InterstitialAdv_yg;Leaderboards_yg;RewardedAdv_yg;Storage_yg;YandexMobileAdsPlatform_yg
     VisionOS: DOTWEEN;PLUGIN_YG_2;YandexGamesPlatform_yg;TMP_YG2;NJSON_YG2;InterstitialAdv_yg;RewardedAdv_yg;EnvirData_yg;Storage_yg;Authorization_yg;Leaderboards_yg;RedefinePlayerPrefs_yg
-    WebGL: DOTWEEN;ADDRESSABLE_AVAILABLE;PLUGIN_YG_2;Authorization_yg;EnvirData_yg;InterstitialAdv_yg;Leaderboards_yg;RedefinePlayerPrefs_yg;RewardedAdv_yg;Storage_yg;TMP_YG2;NJSON_YG2;GamePixPlatform_yg
-    Windows Store Apps: DOTWEEN;PLUGIN_YG_2;TMP_YG2;NJSON_YG2;RedefinePlayerPrefs_yg;Authorization_yg;EnvirData_yg;InterstitialAdv_yg;Leaderboards_yg;RewardedAdv_yg;Storage_yg;GamePixPlatform_yg
-    XboxOne: DOTWEEN;PLUGIN_YG_2;TMP_YG2;NJSON_YG2;RedefinePlayerPrefs_yg;Authorization_yg;EnvirData_yg;InterstitialAdv_yg;Leaderboards_yg;RewardedAdv_yg;Storage_yg;GamePixPlatform_yg
-    iPhone: DOTWEEN;PLUGIN_YG_2;TMP_YG2;NJSON_YG2;RedefinePlayerPrefs_yg;Authorization_yg;EnvirData_yg;InterstitialAdv_yg;Leaderboards_yg;RewardedAdv_yg;Storage_yg;GamePixPlatform_yg
-    tvOS: DOTWEEN;PLUGIN_YG_2;TMP_YG2;NJSON_YG2;RedefinePlayerPrefs_yg;Authorization_yg;EnvirData_yg;InterstitialAdv_yg;Leaderboards_yg;RewardedAdv_yg;Storage_yg;GamePixPlatform_yg
+    WebGL: DOTWEEN;ADDRESSABLE_AVAILABLE;PLUGIN_YG_2;Authorization_yg;EnvirData_yg;InterstitialAdv_yg;Leaderboards_yg;RedefinePlayerPrefs_yg;RewardedAdv_yg;Storage_yg;TMP_YG2;NJSON_YG2;YandexMobileAdsPlatform_yg
+    Windows Store Apps: DOTWEEN;PLUGIN_YG_2;TMP_YG2;NJSON_YG2;RedefinePlayerPrefs_yg;Authorization_yg;EnvirData_yg;InterstitialAdv_yg;Leaderboards_yg;RewardedAdv_yg;Storage_yg;YandexMobileAdsPlatform_yg
+    XboxOne: DOTWEEN;PLUGIN_YG_2;TMP_YG2;NJSON_YG2;RedefinePlayerPrefs_yg;Authorization_yg;EnvirData_yg;InterstitialAdv_yg;Leaderboards_yg;RewardedAdv_yg;Storage_yg;YandexMobileAdsPlatform_yg
+    iPhone: DOTWEEN;PLUGIN_YG_2;TMP_YG2;NJSON_YG2;RedefinePlayerPrefs_yg;Authorization_yg;EnvirData_yg;InterstitialAdv_yg;Leaderboards_yg;RewardedAdv_yg;Storage_yg;YandexMobileAdsPlatform_yg
+    tvOS: DOTWEEN;PLUGIN_YG_2;TMP_YG2;NJSON_YG2;RedefinePlayerPrefs_yg;Authorization_yg;EnvirData_yg;InterstitialAdv_yg;Leaderboards_yg;RewardedAdv_yg;Storage_yg;YandexMobileAdsPlatform_yg
   additionalCompilerArguments: {}
   platformArchitecture: {}
   scriptingBackend:
@@ -747,6 +772,7 @@ PlayerSettings:
     WebGL: 1
   il2cppStacktraceInformation: {}
   managedStrippingLevel:
+    Android: 4
     WebGL: 4
   incrementalIl2cppBuild: {}
   suppressCommonWarnings: 1

@@ -20,7 +20,12 @@ public static class PlatformSwitcher
 
     public static bool IsActive(PlatformBuildProfile profile)
     {
-        string[] defines = GetDefines();
+        bool isAndroid = EditorUserBuildSettings.activeBuildTarget == BuildTarget.Android;
+
+        if (isAndroid || profile.Sdk == PlatformSdk.Android)
+            return isAndroid && profile.Sdk == PlatformSdk.Android;
+
+        string[] defines = GetDefines(NamedBuildTarget.WebGL);
 
         return profile.Sdk switch
         {
@@ -35,7 +40,7 @@ public static class PlatformSwitcher
     // and can bring back the asmdef that excludes the selected SDK from compilation.
     public static bool IsSdkExcluded(PlatformBuildProfile profile)
     {
-        if (profile.Sdk != PlatformSdk.PluginYourGames)
+        if (profile.Sdk == PlatformSdk.Playgama)
             return false;
 
         PlatformSettings platform = profile.PluginYourGamesPlatform;
@@ -47,7 +52,10 @@ public static class PlatformSwitcher
 
     public static void Switch(PlatformBuildProfile profile)
     {
-        SwitchToWebGL();
+        if (profile.Sdk == PlatformSdk.Android)
+            SwitchBuildTarget(BuildTargetGroup.Android, BuildTarget.Android);
+        else
+            SwitchBuildTarget(BuildTargetGroup.WebGL, BuildTarget.WebGL);
 
         if (profile.Sdk == PlatformSdk.Playgama)
             SwitchToPlaygama();
@@ -60,6 +68,18 @@ public static class PlatformSwitcher
 
     private static void SwitchToPlaygama()
     {
+        DisablePluginYourGames();
+
+        SetDefines(NamedBuildTarget.WebGL,
+            GetDefines(NamedBuildTarget.WebGL).Where(d => !IsPluginYourGamesDefine(d)).Append(PLAYGAMA_DEFINE).Distinct());
+        PlayerSettings.WebGL.template = PLAYGAMA_TEMPLATE;
+        PlayerSettings.WebGL.compressionFormat = WebGLCompressionFormat.Brotli;
+        // Playgama requirement 5.1.1.
+        PlayerSettings.WebGL.decompressionFallback = true;
+    }
+
+    private static void DisablePluginYourGames()
+    {
         InfoYG info = InfoYG.Inst();
         info.Basic.platform = null;
         // PluginYourGames always compiles and re-adds its defines on every project change while autoDefineSymbols is on.
@@ -69,17 +89,11 @@ public static class PlatformSwitcher
 
         DefineSymbols.RefreshAutoDefineSubscription();
         InfoYG.SetPlatform(NO_PLUGIN_YOUR_GAMES_PLATFORM);
-
-        SetDefines(GetDefines().Where(d => !IsPluginYourGamesDefine(d)).Append(PLAYGAMA_DEFINE).Distinct());
-        PlayerSettings.WebGL.template = PLAYGAMA_TEMPLATE;
-        PlayerSettings.WebGL.compressionFormat = WebGLCompressionFormat.Brotli;
-        // Playgama requirement 5.1.1.
-        PlayerSettings.WebGL.decompressionFallback = true;
     }
 
     private static void SwitchToPluginYourGames(PlatformSettings platform)
     {
-        SetDefines(GetDefines().Where(d => d != PLAYGAMA_DEFINE));
+        SetDefines(NamedBuildTarget.WebGL, GetDefines(NamedBuildTarget.WebGL).Where(d => d != PLAYGAMA_DEFINE));
 
         InfoYG info = InfoYG.Inst();
         info.Basic.platform = platform;
@@ -107,18 +121,18 @@ public static class PlatformSwitcher
            || define.EndsWith("_yg", StringComparison.Ordinal)
            || define.EndsWith("_YG2", StringComparison.Ordinal);
 
-    private static string[] GetDefines()
+    private static string[] GetDefines(NamedBuildTarget target)
     {
-        PlayerSettings.GetScriptingDefineSymbols(NamedBuildTarget.WebGL, out string[] defines);
+        PlayerSettings.GetScriptingDefineSymbols(target, out string[] defines);
         return defines;
     }
 
-    private static void SetDefines(IEnumerable<string> defines)
-        => PlayerSettings.SetScriptingDefineSymbols(NamedBuildTarget.WebGL, defines.ToArray());
+    private static void SetDefines(NamedBuildTarget target, IEnumerable<string> defines)
+        => PlayerSettings.SetScriptingDefineSymbols(target, defines.ToArray());
 
-    private static void SwitchToWebGL()
+    private static void SwitchBuildTarget(BuildTargetGroup group, BuildTarget target)
     {
-        if (EditorUserBuildSettings.activeBuildTarget != BuildTarget.WebGL)
-            EditorUserBuildSettings.SwitchActiveBuildTarget(BuildTargetGroup.WebGL, BuildTarget.WebGL);
+        if (EditorUserBuildSettings.activeBuildTarget != target)
+            EditorUserBuildSettings.SwitchActiveBuildTarget(group, target);
     }
 }

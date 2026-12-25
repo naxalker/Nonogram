@@ -63,7 +63,8 @@ public class InteractionHandler : IInitializable, IDisposable, ITickable
             ProcessInteraction(_inputManager.PointerPosition, InteractionType.Mark);
         }
 
-        ProcessHover(_inputManager.PointerPosition);
+        if (!_inputManager.IsPinching)
+            ProcessHover(_inputManager.PointerPosition);
     }
 
     public void ResetInteraction()

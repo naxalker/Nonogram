@@ -10,6 +10,8 @@ public class InputManager : IInitializable, IDisposable, ITickable
     private const float TOUCH_DELAY = 0.08f;
     // A finger that has already moved this far (in screen widths) is drawing.
     private const float TOUCH_MOVE_THRESHOLD = 0.03f;
+    // How far (in screen widths) two fingers move before it is clear whether they zoom or pan.
+    private const float PINCH_THRESHOLD = 0.02f;
 
     public event Action OnPrimaryContactStarted;
     public event Action OnPrimaryContactPerformed;
@@ -20,18 +22,22 @@ public class InputManager : IInitializable, IDisposable, ITickable
 
     public event Action<float> OnZoom;
     public event Action<Vector2> OnPan;
-    // Center, movement of the center and scale since the last frame.
-    public event Action<Vector2, Vector2, float> OnPinch;
+    // Point that stays in place and scale since the last frame.
+    public event Action<Vector2, float> OnPinch;
 
     public Vector2 PointerPosition { get; private set; }
     public bool IsPrimaryContactPressed { get; private set; }
     public bool IsSecondaryContactPressed { get; private set; }
+    // Stays true until all fingers are lifted, so the remaining one does not draw.
+    public bool IsPinching { get; private set; }
 
     private PlayerControls _playerControls;
     private bool _isTouchPending;
     private float _touchStartTime;
     private Vector2 _touchStartPosition;
-    private bool _isPinching;
+    private PinchMode _pinchMode;
+    private Vector2 _pinchStartCenter;
+    private float _pinchStartDistance;
     private Vector2 _pinchCenter;
     private float _pinchDistance;
 
@@ -95,15 +101,18 @@ public class InputManager : IInitializable, IDisposable, ITickable
             }
         }
 
-        // The remaining finger does not draw after a pinch.
         if (first == null)
-            _isPinching = false;
+            IsPinching = false;
 
         if (second != null)
         {
             ProcessPinch(first, second);
+            return;
         }
-        else if (_isTouchPending)
+
+        _pinchMode = PinchMode.None;
+
+        if (_isTouchPending)
         {
             float distance = Vector2.Distance(PointerPosition, _touchStartPosition);
 
@@ -124,10 +133,31 @@ public class InputManager : IInitializable, IDisposable, ITickable
         Vector2 center = (firstPosition + secondPosition) / 2f;
         float distance = Vector2.Distance(firstPosition, secondPosition);
 
-        if (_isPinching && _pinchDistance > 0f && distance > 0f && _playerControls.Camera.enabled)
-            OnPinch?.Invoke(center, center - _pinchCenter, distance / _pinchDistance);
+        IsPinching = true;
 
-        _isPinching = true;
+        if (_pinchMode == PinchMode.None)
+        {
+            _pinchMode = PinchMode.Undecided;
+            _pinchStartCenter = center;
+            _pinchStartDistance = distance;
+        }
+        else if (_pinchMode == PinchMode.Undecided)
+        {
+            float threshold = PINCH_THRESHOLD * Screen.width;
+
+            if (Mathf.Abs(distance - _pinchStartDistance) >= threshold)
+                _pinchMode = PinchMode.Zoom;
+            else if (Vector2.Distance(center, _pinchStartCenter) >= threshold)
+                _pinchMode = PinchMode.Pan;
+        }
+        else if (_playerControls.Camera.enabled)
+        {
+            if (_pinchMode == PinchMode.Pan)
+                OnPan?.Invoke(center - _pinchCenter);
+            else if (distance > 0f && _pinchDistance > 0f)
+                OnPinch?.Invoke(_pinchStartCenter, distance / _pinchDistance);
+        }
+
         _pinchCenter = center;
         _pinchDistance = distance;
     }
@@ -140,7 +170,7 @@ public class InputManager : IInitializable, IDisposable, ITickable
             return;
         }
 
-        if (_isPinching) return;
+        if (IsPinching) return;
 
         _isTouchPending = true;
         _touchStartTime = Time.unscaledTime;

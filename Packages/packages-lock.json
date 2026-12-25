@@ -213,6 +213,22 @@
         "com.unity.modules.imgui": "1.0.0"
       }
     },
+    "com.yandex.mobileads": {
+      "version": "8.8.0",
+      "depth": 0,
+      "source": "registry",
+      "dependencies": {
+        "com.yandex.mobileads.appmetrica.adrevenue.adapter": "1.0.0"
+      },
+      "url": "https://package.openupm.com"
+    },
+    "com.yandex.mobileads.appmetrica.adrevenue.adapter": {
+      "version": "1.0.0",
+      "depth": 1,
+      "source": "registry",
+      "dependencies": {},
+      "url": "https://package.openupm.com"
+    },
     "com.unity.modules.accessibility": {
       "version": "1.0.0",
       "depth": 0,

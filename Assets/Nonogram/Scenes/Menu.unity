@@ -2749,6 +2749,57 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ThemedColor
   _target: {fileID: 416809200}
   _color: 0
+--- !u!1 &429077579
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 429077581}
+  - component: {fileID: 429077580}
+  m_Layer: 0
+  m_Name: Back Button
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &429077580
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 429077579}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c28e5273e8f5e964caa5642bd3777c38, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BackButton
+  _buttons:
+  - {fileID: 1465573606}
+  - {fileID: 1708377925}
+  - {fileID: 1191961477}
+  - {fileID: 483499424}
+  _fadeImage: {fileID: 892538113}
+  _menuNavigation: {fileID: 793527430}
+--- !u!4 &429077581
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 429077579}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &467889299
 GameObject:
   m_ObjectHideFlags: 0
@@ -11458,6 +11509,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 81ba6ee68b4397e40b252adb3d7b9ba4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PortraitCamera
+  _canvasScaler: {fileID: 793527427}
 --- !u!1 &1571453086
 GameObject:
   m_ObjectHideFlags: 0
@@ -16359,5 +16411,6 @@ SceneRoots:
   - {fileID: 1565616027}
   - {fileID: 1362036556}
   - {fileID: 793527429}
+  - {fileID: 429077581}
   - {fileID: 1779304526}
   - {fileID: 1186651856}

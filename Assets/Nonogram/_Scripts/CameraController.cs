@@ -38,7 +38,7 @@ public class CameraController : MonoBehaviour
 
         _inputManager.OnZoom += HandleZoom;
         _inputManager.OnPan += HandlePan;
-        _inputManager.OnPinch += HandlePinch;
+        _inputManager.OnPinch += ZoomAt;
 
         _levelManager.OnGameOver += GameOverHandler;
     }
@@ -49,7 +49,7 @@ public class CameraController : MonoBehaviour
 
         _inputManager.OnZoom -= HandleZoom;
         _inputManager.OnPan -= HandlePan;
-        _inputManager.OnPinch -= HandlePinch;
+        _inputManager.OnPinch -= ZoomAt;
 
         _levelManager.OnGameOver -= GameOverHandler;
     }
@@ -99,13 +99,6 @@ public class CameraController : MonoBehaviour
     private void HandlePan(Vector2 panDelta)
     {
         _targetPosition = ClampPosition(_camera.transform.position - ScreenToWorldDelta(panDelta));
-        SnapToTarget();
-    }
-
-    private void HandlePinch(Vector2 center, Vector2 centerDelta, float scale)
-    {
-        HandlePan(centerDelta);
-        ZoomAt(center, scale);
         SnapToTarget();
     }
 

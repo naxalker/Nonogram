@@ -1,4 +1,13 @@
 {
+  "scopedRegistries": [
+    {
+      "name": "OpenUPM",
+      "url": "https://package.openupm.com",
+      "scopes": [
+        "com.yandex"
+      ]
+    }
+  ],
   "dependencies": {
     "com.playgama.bridge": "https://github.com/playgama/bridge-unity.git#v2.5.0",
     "com.cysharp.unitask": "https://github.com/Cysharp/UniTask.git?path=src/UniTask/Assets/Plugins/UniTask",
@@ -11,6 +20,7 @@
     "com.unity.recorder": "5.1.7",
     "com.unity.test-framework": "1.6.0",
     "com.unity.ugui": "2.0.0",
+    "com.yandex.mobileads": "8.8.0",
     "com.unity.modules.accessibility": "1.0.0",
     "com.unity.modules.adaptiveperformance": "1.0.0",
     "com.unity.modules.ai": "1.0.0",

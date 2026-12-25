@@ -65,17 +65,22 @@ public class PlatformBuilder : EditorWindow
             return;
         }
 
+        bool isAndroid = profile.Sdk == PlatformSdk.Android;
+
         // Stored in Library, so it is not shared through version control.
         UnityEditor.WebGL.UserBuildSettings.codeOptimization = UnityEditor.WebGL.WasmCodeOptimization.DiskSizeLTO;
 
-        string outputFolder = Path.Combine(BUILDS_FOLDER, profile.name, $"{PlayerSettings.productName}_{PlayerSettings.bundleVersion}");
+        string outputPath = Path.Combine(BUILDS_FOLDER, profile.name, $"{PlayerSettings.productName}_{PlayerSettings.bundleVersion}");
+
+        if (isAndroid)
+            outputPath += ".apk";
 
         var options = new BuildPlayerOptions
         {
             scenes = EditorBuildSettings.scenes.Where(s => s.enabled).Select(s => s.path).ToArray(),
-            locationPathName = outputFolder,
-            target = BuildTarget.WebGL,
-            targetGroup = BuildTargetGroup.WebGL,
+            locationPathName = outputPath,
+            target = isAndroid ? BuildTarget.Android : BuildTarget.WebGL,
+            targetGroup = isAndroid ? BuildTargetGroup.Android : BuildTargetGroup.WebGL,
         };
 
         BuildReport report = BuildPipeline.BuildPlayer(options);
@@ -84,15 +89,15 @@ public class PlatformBuilder : EditorWindow
 
         if (!profile.ZipBuild)
         {
-            EditorUtility.RevealInFinder(outputFolder);
+            EditorUtility.RevealInFinder(outputPath);
             return;
         }
 
-        string zipPath = outputFolder + ".zip";
+        string zipPath = outputPath + ".zip";
         if (File.Exists(zipPath))
             File.Delete(zipPath);
 
-        ZipFile.CreateFromDirectory(outputFolder, zipPath);
+        ZipFile.CreateFromDirectory(outputPath, zipPath);
         EditorUtility.RevealInFinder(zipPath);
     }
 }

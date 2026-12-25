@@ -1,11 +1,16 @@
 using UnityEngine;
+using UnityEngine.UI;
 
-// Keeps the game vertical on wide screens (desktop portals). The sides are filled by the background camera.
+// Phones and tablets are filled completely. On wide screens (desktop portals) the game stays vertical,
+// the sides are filled by the background camera.
 [DefaultExecutionOrder(-100)]
 [RequireComponent(typeof(Camera))]
 public class PortraitCamera : MonoBehaviour
 {
-    private const float MAX_ASPECT_RATIO = 1080f / 1920f;
+    private const float PHONE_ASPECT_RATIO = 1080f / 1920f;
+    private const float TABLET_ASPECT_RATIO = 3f / 4f;
+
+    [SerializeField] private CanvasScaler _canvasScaler;
 
     private Camera _camera;
     private int _screenWidth, _screenHeight;
@@ -28,7 +33,13 @@ public class PortraitCamera : MonoBehaviour
         _screenWidth = Screen.width;
         _screenHeight = Screen.height;
 
-        float width = Mathf.Min(1f, MAX_ASPECT_RATIO * _screenHeight / _screenWidth);
+        float screenAspect = (float)_screenWidth / _screenHeight;
+        float maxAspect = screenAspect < 1f ? TABLET_ASPECT_RATIO : PHONE_ASPECT_RATIO;
+
+        float width = Mathf.Min(1f, maxAspect / screenAspect);
         _camera.rect = new Rect((1f - width) / 2f, 0f, width, 1f);
+
+        // A tablet gets extra width, the height of the layout stays the same as on a phone.
+        _canvasScaler.matchWidthOrHeight = screenAspect > PHONE_ASPECT_RATIO ? 1f : 0.5f;
     }
 }
