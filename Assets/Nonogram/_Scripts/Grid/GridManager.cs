@@ -7,6 +7,7 @@ public class GridManager : IInitializable, IDisposable
 {
     public event Action<bool[,]> OnSolutionPatternCreated;
     public event Action<int, int> OnCellRevealed;
+    public event Action OnPlayerPatternChanged;
     public event Action OnWrongInteraction;
     public event Action<bool, int> OnLineCompleted; // isRow, lineIndex
     public event Action OnCompleted;
@@ -225,6 +226,7 @@ public class GridManager : IInitializable, IDisposable
         if (cell.Reveal(revealImmediately, isCorrect, withSound))
         {
             _playerPattern[cell.Y, cell.X] = cell.CellType;
+            OnPlayerPatternChanged?.Invoke();
 
             if (cell.CellType == CellType.Filled)
             {

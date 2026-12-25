@@ -2,7 +2,6 @@ using System;
 using System.Linq;
 using UnityEngine;
 using Zenject;
-using Newtonsoft.Json;
 
 [Serializable]
 public class StatisticsData
@@ -107,7 +106,7 @@ public class StatisticsManager :
 
         PlatformBridge.Service.SetString(
             STATISTICS_KEY,
-            JsonConvert.SerializeObject(data)
+            JsonUtility.ToJson(data)
         );
 
         PlatformBridge.Service.SetInt(LEVELS_COMPLETED_KEY, _levelsCompletedMax);
@@ -119,7 +118,7 @@ public class StatisticsManager :
     {
         string json = PlatformBridge.Service.GetString(STATISTICS_KEY, "{}");
         StatisticsData data =
-            JsonConvert.DeserializeObject<StatisticsData>(json);
+            JsonUtility.FromJson<StatisticsData>(json);
 
         AttemptsSpent = data.AttemptsSpent;
         TotalTime = data.TotalTime;

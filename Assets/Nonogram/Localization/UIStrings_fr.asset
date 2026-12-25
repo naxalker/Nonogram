@@ -134,7 +134,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 18176577442680832
-    m_Localized: "{0} niveaux termin\xE9s sur {1}"
+    m_Localized: "Niveaux termin\xE9s : {0} sur {1}"
     m_Metadata:
       m_Items:
       - rid: 1980949911877451863

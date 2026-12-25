@@ -1,3 +1,4 @@
+using Cysharp.Threading.Tasks;
 using UnityEngine;
 using UnityEngine.Localization;
 using UnityEngine.Localization.Settings;
@@ -22,9 +23,10 @@ public class MenuLogo : MonoBehaviour
         LocalizationSettings.SelectedLocaleChanged -= UpdateSprite;
     }
 
-    private void Start()
+    // WebGL can't load the localization synchronously, so SelectedLocale throws until it is ready.
+    private async void Start()
     {
-        UpdateSprite(LocalizationSettings.SelectedLocale);
+        UpdateSprite(await LocalizationSettings.SelectedLocaleAsync);
     }
 
     private void UpdateSprite(Locale locale)

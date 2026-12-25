@@ -134,7 +134,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 18176577442680832
-    m_Localized: Completed {0} levels out of {1}
+    m_Localized: 'Levels completed: {0} of {1}'
     m_Metadata:
       m_Items:
       - rid: 3682810282765451541

@@ -1,5 +1,4 @@
 #if PLAYGAMA
-using Newtonsoft.Json;
 using Playgama;
 using Playgama.Modules.Advertisement;
 using Playgama.Modules.Leaderboards;
@@ -28,6 +27,11 @@ public class PlaygamaService : IPlatformService
         Bridge.advertisement.isInterstitialSupported
         && Time.realtimeSinceStartup - _lastInterstitialTime >= Bridge.advertisement.minimumDelayBetweenInterstitial;
 
+    public bool IsRewardedSupported => Bridge.advertisement.isRewardedSupported;
+
+    // Only in-game leaderboards return entries, the others are shown by the platform itself.
+    public bool IsLeaderboardSupported => Bridge.leaderboards.type == LeaderboardType.InGame;
+
     public void Initialize(Action onInitialized)
     {
         _lastInterstitialTime = Time.realtimeSinceStartup;
@@ -42,7 +46,7 @@ public class PlaygamaService : IPlatformService
         Bridge.storage.Get(SAVES_KEY, (success, json) =>
         {
             if (success && !string.IsNullOrEmpty(json))
-                _saves = JsonConvert.DeserializeObject<Dictionary<string, string>>(json);
+                _saves = JsonUtility.FromJson<PlaygamaSaves>(json).ToDictionary();
 
             onInitialized?.Invoke();
         });
@@ -79,7 +83,6 @@ public class PlaygamaService : IPlatformService
             Bridge.leaderboards.SetScore(leaderboardId, score);
     }
 
-    // Only in-game leaderboards return entries, the others are shown by the platform itself.
     public void GetLeaderboardEntries(string leaderboardId, Action<List<LeaderboardEntry>> onComplete)
     {
         if (Bridge.leaderboards.type != LeaderboardType.InGame)
@@ -141,7 +144,7 @@ public class PlaygamaService : IPlatformService
 
         _isSaveInProgress = true;
 
-        Bridge.storage.Set(SAVES_KEY, JsonConvert.SerializeObject(_saves), _ =>
+        Bridge.storage.Set(SAVES_KEY, JsonUtility.ToJson(PlaygamaSaves.FromDictionary(_saves)), _ =>
         {
             _isSaveInProgress = false;
 

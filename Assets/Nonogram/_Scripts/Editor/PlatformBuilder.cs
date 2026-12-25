@@ -58,6 +58,13 @@ public class PlatformBuilder : EditorWindow
 
     private static void Build(PlatformBuildProfile profile)
     {
+        if (PlatformSwitcher.IsSdkExcluded(profile))
+        {
+            Debug.LogError($"The {profile.name} SDK was excluded from compilation. The profile is applied again, start the build after the scripts have compiled.");
+            PlatformSwitcher.Switch(profile);
+            return;
+        }
+
         // Stored in Library, so it is not shared through version control.
         UnityEditor.WebGL.UserBuildSettings.codeOptimization = UnityEditor.WebGL.WasmCodeOptimization.DiskSizeLTO;
 

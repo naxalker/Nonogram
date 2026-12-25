@@ -1,8 +1,10 @@
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using UnityEditor;
 using UnityEditor.Build;
+using UnityEditorInternal;
 using YG;
 using YG.EditorScr;
 using YG.Insides;
@@ -27,6 +29,20 @@ public static class PlatformSwitcher
                                            && InfoYG.Inst().Basic.platform == profile.PluginYourGamesPlatform,
             _ => false,
         };
+    }
+
+    // Right after a switch Unity's asset import worker still runs PluginYourGames with the previous platform
+    // and can bring back the asmdef that excludes the selected SDK from compilation.
+    public static bool IsSdkExcluded(PlatformBuildProfile profile)
+    {
+        if (profile.Sdk != PlatformSdk.PluginYourGames)
+            return false;
+
+        PlatformSettings platform = profile.PluginYourGamesPlatform;
+        string platformFolder = Path.GetDirectoryName(AssetDatabase.GetAssetPath(platform));
+        string asmdefPath = $"{platformFolder}/SDK/{platform.nameFull}.asmdef".Replace('\\', '/');
+
+        return File.Exists(asmdefPath) || AssetDatabase.LoadAssetAtPath<AssemblyDefinitionAsset>(asmdefPath) != null;
     }
 
     public static void Switch(PlatformBuildProfile profile)
@@ -68,6 +84,9 @@ public static class PlatformSwitcher
         InfoYG info = InfoYG.Inst();
         info.Basic.platform = platform;
         info.Basic.autoDefineSymbols = true;
+        // Take these from the platform's preset: some SDKs have to be awaited, some platforms forbid an ad at launch.
+        info.platformToggles.syncInitSDK = true;
+        info.platformToggles.showFirstAdv = true;
         SaveInfo(info);
 
         DefineSymbols.RefreshAutoDefineSubscription();

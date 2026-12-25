@@ -66,11 +66,12 @@ public class HintButton : MonoBehaviour
     private void UpdateView()
     {
         bool hasFreeHints = _hintsManager.FreeHints > 0;
-        bool isAvailable = hasFreeHints || !_isAdHintUsed;
+        bool hasAdHint = !hasFreeHints && !_isAdHintUsed && PlatformBridge.Service.IsRewardedSupported;
+        bool isAvailable = hasFreeHints || hasAdHint;
 
         _countBadge.SetActive(hasFreeHints);
         _hintCountText.text = _hintsManager.FreeHints.ToString();
-        _videoBadge.SetActive(!hasFreeHints && !_isAdHintUsed);
+        _videoBadge.SetActive(hasAdHint);
 
         _canvasGroup.interactable = isAvailable;
         _canvasGroup.alpha = isAvailable ? 1f : 0.5f;

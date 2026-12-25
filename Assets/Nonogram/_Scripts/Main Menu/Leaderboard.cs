@@ -16,7 +16,10 @@ public class Leaderboard : MonoBehaviour
     private const float SILVER_THRESHOLD_PERCENTAGE = 0.35f;
     private const int MIN_SCORE = 10;
     private const int MAX_ENTRIES = 6;
+    private const float STATISTICS_OFFSET = 500f;
 
+    [SerializeField] private GameObject _label;
+    [SerializeField] private RectTransform _statistics;
     [SerializeField] private PlayerEntry _playerEntryPrefab;
     [SerializeField] private Sprite _diamodCrownSprite;
     [SerializeField] private Sprite _goldCrownSprite;
@@ -33,7 +36,21 @@ public class Leaderboard : MonoBehaviour
 
     private void Start()
     {
+        if (!PlatformBridge.Service.IsLeaderboardSupported)
+        {
+            Hide();
+            return;
+        }
+
         PlatformBridge.Service.GetLeaderboardEntries(LEADERBOARD_NAME, GetLeaderboardHandler);
+    }
+
+    // The statistics take the middle of the screen instead.
+    private void Hide()
+    {
+        _label.SetActive(false);
+        gameObject.SetActive(false);
+        _statistics.anchoredPosition += Vector2.up * STATISTICS_OFFSET;
     }
 
     private void GetLeaderboardHandler(List<LeaderboardEntry> players)

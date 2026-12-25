@@ -1,0 +1,7 @@
+<linker>
+    <!-- Zenject creates and injects classes through reflection, Newtonsoft.Json fills the save classes the same way. -->
+    <assembly fullname="Assembly-CSharp" preserve="all"/>
+    <assembly fullname="Zenject" preserve="all"/>
+    <!-- JavaScript calls the methods of the bridge by name. -->
+    <assembly fullname="Playgama.Bridge" preserve="all" ignoreIfMissing="1"/>
+</linker>

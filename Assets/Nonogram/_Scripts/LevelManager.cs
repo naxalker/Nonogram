@@ -9,6 +9,9 @@ public class LevelManager : IInitializable, IDisposable, ITickable
     public event Action OnGamePaused;
     public event Action OnGameUnpaused;
 
+    // Every save sends the whole progress to the platform, so it is not done after each cell.
+    private const float AUTOSAVE_INTERVAL = 10f;
+
     [Inject] private readonly GridManager _gridManager;
     [Inject] private readonly AttemptsManager _attemptsManager;
     [Inject] private readonly SavesManager _savesManager;
@@ -18,6 +21,8 @@ public class LevelManager : IInitializable, IDisposable, ITickable
     private bool _isGameActive = true;
     private float _elapsedTime = 0f;
     private bool _isDailyPuzzle;
+    private bool _hasUnsavedChanges;
+    private float _timeSinceSave;
 
     private readonly int _levelId;
     private readonly LevelConfig[] _levelConfigs;
@@ -81,6 +86,7 @@ public class LevelManager : IInitializable, IDisposable, ITickable
         }
 
         _gridManager.OnCompleted += GameCompletedHandler;
+        _gridManager.OnPlayerPatternChanged += PlayerPatternChangedHandler;
 
         _attemptsManager.OnAttemptsCountChanged += AttemptsCountChangedHandler;
 
@@ -98,13 +104,19 @@ public class LevelManager : IInitializable, IDisposable, ITickable
 
     public void Tick()
     {
-        if (_isGameActive)
-            _elapsedTime += Time.deltaTime;
+        if (!_isGameActive) return;
+
+        _elapsedTime += Time.deltaTime;
+        _timeSinceSave += Time.deltaTime;
+
+        if (_hasUnsavedChanges && _timeSinceSave >= AUTOSAVE_INTERVAL)
+            SaveUnfinishedLevel();
     }
 
     public void Dispose()
     {
         _gridManager.OnCompleted -= GameCompletedHandler;
+        _gridManager.OnPlayerPatternChanged -= PlayerPatternChangedHandler;
 
         _attemptsManager.OnAttemptsCountChanged -= AttemptsCountChangedHandler;
 
@@ -123,6 +135,11 @@ public class LevelManager : IInitializable, IDisposable, ITickable
         // A mistake with the last heart can also reveal the last cell, the level is already lost then.
         if (_isGameActive)
             ProcessGameOver(true);
+    }
+
+    private void PlayerPatternChangedHandler()
+    {
+        _hasUnsavedChanges = true;
     }
 
     private void AttemptsCountChangedHandler(int currentValue, int previousValue)
@@ -150,8 +167,6 @@ public class LevelManager : IInitializable, IDisposable, ITickable
         {
             PlatformBridge.Service.LevelCompleted();
 
-            _signalBus.Fire(new LevelVictorySignal(_elapsedTime));
-
             _savesManager.SaveLevelProgress(
                 _levelId,
                 true,
@@ -161,6 +176,9 @@ public class LevelManager : IInitializable, IDisposable, ITickable
                 _elapsedTime,
                 _isDailyPuzzle
             );
+
+            // Statistics count the completed levels, so this one has to be saved already.
+            _signalBus.Fire(new LevelVictorySignal(_elapsedTime));
 #if UNITY_EDITOR
             Debug.Log("You won!");
 #endif
@@ -169,15 +187,7 @@ public class LevelManager : IInitializable, IDisposable, ITickable
         {
             PlatformBridge.Service.LevelFailed();
 
-            _savesManager.SaveLevelProgress(
-                _levelId,
-                false,
-                0f,
-                null,
-                3,
-                0f,
-                _isDailyPuzzle
-            );
+            ClearUnfinishedLevel();
 #if UNITY_EDITOR
             Debug.Log("Game Over! No attempts left.");
 #endif
@@ -226,6 +236,8 @@ public class LevelManager : IInitializable, IDisposable, ITickable
 
     private void RestartClickedHandler()
     {
+        ClearUnfinishedLevel();
+
         _sceneLoader.LoadLevel(_levelId);
     }
 
@@ -235,6 +247,13 @@ public class LevelManager : IInitializable, IDisposable, ITickable
     }
 
     private void PauseHomeClickedHandler()
+    {
+        SaveUnfinishedLevel();
+
+        _sceneLoader.LoadMainMenu();
+    }
+
+    private void SaveUnfinishedLevel()
     {
         _savesManager.SaveLevelProgress(
             _levelId,
@@ -246,7 +265,21 @@ public class LevelManager : IInitializable, IDisposable, ITickable
             _isDailyPuzzle
         );
 
-        _sceneLoader.LoadMainMenu();
+        _hasUnsavedChanges = false;
+        _timeSinceSave = 0f;
+    }
+
+    private void ClearUnfinishedLevel()
+    {
+        _savesManager.SaveLevelProgress(
+            _levelId,
+            false,
+            0f,
+            null,
+            AttemptsManager.MAX_ATTEMPTS,
+            0f,
+            _isDailyPuzzle
+        );
     }
 
     private void PauseRequestedHandler()

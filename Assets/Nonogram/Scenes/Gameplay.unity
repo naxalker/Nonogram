@@ -6320,6 +6320,7 @@ GameObject:
   - component: {fileID: 1630321879}
   - component: {fileID: 1630321881}
   - component: {fileID: 1630321880}
+  - component: {fileID: 1630321882}
   m_Layer: 5
   m_Name: Extra Life Dim
   m_TagString: Untagged
@@ -6384,6 +6385,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1630321878}
   m_CullTransparentMesh: 1
+--- !u!114 &1630321882
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1630321878}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 17d0a5b62c61d3a4f8e26513cd7da188, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SideDim
+  _backgroundCamera: {fileID: 1188055342}
 --- !u!1 &1688521118
 GameObject:
   m_ObjectHideFlags: 0
@@ -6843,6 +6857,7 @@ GameObject:
   - component: {fileID: 1873585090}
   - component: {fileID: 1873585093}
   - component: {fileID: 1873585092}
+  - component: {fileID: 1873585094}
   m_Layer: 5
   m_Name: Pause Panel
   m_TagString: Untagged
@@ -6936,6 +6951,19 @@ CanvasGroup:
   m_Interactable: 1
   m_BlocksRaycasts: 1
   m_IgnoreParentGroups: 0
+--- !u!114 &1873585094
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1873585088}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 17d0a5b62c61d3a4f8e26513cd7da188, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SideDim
+  _backgroundCamera: {fileID: 1188055342}
 --- !u!1 &1889873089
 GameObject:
   m_ObjectHideFlags: 0

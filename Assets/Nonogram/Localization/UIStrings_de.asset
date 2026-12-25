@@ -134,7 +134,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 18176577442680832
-    m_Localized: "{0} Level von {1} gel\xF6st"
+    m_Localized: "Gel\xF6ste Level: {0} von {1}"
     m_Metadata:
       m_Items:
       - rid: 1980949911877451866

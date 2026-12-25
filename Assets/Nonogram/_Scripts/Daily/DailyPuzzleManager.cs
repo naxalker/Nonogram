@@ -1,7 +1,6 @@
 using System;
 using System.Globalization;
 using System.Linq;
-using Newtonsoft.Json;
 using UnityEngine;
 using Zenject;
 using Random = UnityEngine.Random;
@@ -31,7 +30,7 @@ public class DailyPuzzleManager : IInitializable, IDisposable, IResettable
         _levelConfigs = levelConfigs;
         _signalBus = signalBus;
 
-        _data = JsonConvert.DeserializeObject<DailyPuzzleData>(
+        _data = JsonUtility.FromJson<DailyPuzzleData>(
             PlatformBridge.Service.GetString(DAILY_PUZZLE_KEY, "{}")) ?? new DailyPuzzleData();
     }
 
@@ -115,7 +114,7 @@ public class DailyPuzzleManager : IInitializable, IDisposable, IResettable
 
     private void Save()
     {
-        PlatformBridge.Service.SetString(DAILY_PUZZLE_KEY, JsonConvert.SerializeObject(_data));
+        PlatformBridge.Service.SetString(DAILY_PUZZLE_KEY, JsonUtility.ToJson(_data));
         PlatformBridge.Service.Save();
     }
 

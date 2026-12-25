@@ -13,6 +13,8 @@ public class CameraController : MonoBehaviour
     [SerializeField] private GridRenderer _gridRenderer;
 
     private Camera _camera;
+    private float _portraitCamSize;
+    private float _aspect;
     private float _initCamSize;
     private Vector3 _initPosition;
     private float _maxX, _maxY;
@@ -49,19 +51,31 @@ public class CameraController : MonoBehaviour
         _levelManager.OnGameOver -= GameOverHandler;
     }
 
+    // The screen can be rotated or resized in the middle of a level.
+    private void Update()
+    {
+        if (_portraitCamSize > 0f && !Mathf.Approximately(_aspect, _camera.aspect))
+            FitToScreen();
+    }
+
     private void GridRendererdHandler(int rows, int cols)
     {
-        int maxDimension = Mathf.Max(rows, cols);
-        float aspectMultiplier = TARGET_ASPECT_RATIO / _camera.aspect;
-
-        _camera.orthographicSize *=
-            (float)maxDimension / 5 * Mathf.Max(1f, aspectMultiplier);
-
+        _portraitCamSize = _camera.orthographicSize * Mathf.Max(rows, cols) / 5f;
         _initCamSize = _camera.orthographicSize;
         _initPosition = _camera.transform.position;
 
-        float halfWidth = _initCamSize * _camera.aspect;
-        _maxX = halfWidth;
+        FitToScreen();
+    }
+
+    private void FitToScreen()
+    {
+        _aspect = _camera.aspect;
+
+        float zoom = _camera.orthographicSize / _initCamSize;
+        _initCamSize = _portraitCamSize * Mathf.Max(1f, TARGET_ASPECT_RATIO / _aspect);
+        _camera.orthographicSize = _initCamSize * zoom;
+
+        _maxX = _initCamSize * _aspect;
         _maxY = _initCamSize;
     }
 

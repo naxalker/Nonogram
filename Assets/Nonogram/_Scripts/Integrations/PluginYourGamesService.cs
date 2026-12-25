@@ -4,6 +4,9 @@ using System.Collections.Generic;
 using YG;
 using YG.Utils.LB;
 using PlayerPrefs = RedefineYG.PlayerPrefs;
+#if CrazyGamesPlatform_yg
+using CrazyGames;
+#endif
 
 public class PluginYourGamesService : IPlatformService
 {
@@ -13,6 +16,20 @@ public class PluginYourGamesService : IPlatformService
     private const string ANONYMOUS_PLAYER_NAME = "anonymous";
 
     public bool IsInterstitialReady => YG2.isTimerAdvCompleted;
+
+#if CrazyGamesPlatform_yg
+    // CrazyGames keeps ads off during Basic Launch, so the buttons would do nothing. Set to true for Full Launch.
+    public bool IsRewardedSupported => false;
+#else
+    public bool IsRewardedSupported => true;
+#endif
+
+    // The plugin has leaderboards only for Yandex Games.
+#if YandexGamesPlatform_yg
+    public bool IsLeaderboardSupported => true;
+#else
+    public bool IsLeaderboardSupported => false;
+#endif
 
     // Saves and environment data are available only after the platform SDK has initialized.
     public void Initialize(Action onInitialized)
@@ -58,7 +75,12 @@ public class PluginYourGamesService : IPlatformService
 #endif
     }
 
+#if CrazyGamesPlatform_yg
+    // The plugin reports the country code instead of the language.
+    public string GetLanguage() => CrazySDK.IsAvailable ? CrazySDK.User.SystemInfo.locale : null;
+#else
     public string GetLanguage() => YG2.envir.language;
+#endif
 
     public string GetPlayerName()
     {

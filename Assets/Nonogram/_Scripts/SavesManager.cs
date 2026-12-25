@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using Newtonsoft.Json;
 using UnityEngine;
 using Zenject;
 
@@ -33,10 +32,8 @@ public class GameData : IReadOnlyGameData
         LastPlayedLevelId = 0;
     }
 
-    [JsonIgnore]
     IReadOnlyDictionary<int, LevelData> IReadOnlyGameData.LevelsData => LevelsData;
 
-    [JsonIgnore]
     int IReadOnlyGameData.LastPlayedLevelId => LastPlayedLevelId;
 }
 
@@ -71,25 +68,18 @@ public class LevelData : IReadOnlyLevelData
         Stars = stars;
     }
 
-    [JsonIgnore]
     int IReadOnlyLevelData.LevelId => LevelId;
 
-    [JsonIgnore]
     bool IReadOnlyLevelData.IsCompleted => IsCompleted;
 
-    [JsonIgnore]
     bool IReadOnlyLevelData.NoMistakes => NoMistakes;
 
-    [JsonIgnore]
     float IReadOnlyLevelData.Progress => Progress;
 
-    [JsonIgnore]
     CellType[,] IReadOnlyLevelData.CellStates => CellStates;
 
-    [JsonIgnore]
     int IReadOnlyLevelData.Attempts => Attempts;
 
-    [JsonIgnore]
     float IReadOnlyLevelData.ElapsedTime => ElapsedTime;
 }
 
@@ -166,7 +156,7 @@ public class SavesManager : IResettable, IInitializable, IDisposable
 
         try
         {
-            _gameData = JsonConvert.DeserializeObject<GameData>(json);
+            _gameData = GameDataJson.Deserialize(json);
         }
         catch
         {
@@ -198,7 +188,7 @@ public class SavesManager : IResettable, IInitializable, IDisposable
     private void SaveGameDataInternal()
     {
         string json =
-            JsonConvert.SerializeObject(_gameData);
+            GameDataJson.Serialize(_gameData);
 
 #if UNITY_EDITOR
         Debug.Log($"Saving game data: {json}");

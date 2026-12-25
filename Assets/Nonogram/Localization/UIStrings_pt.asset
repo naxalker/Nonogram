@@ -134,7 +134,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 18176577442680832
-    m_Localized: "Conclu\xEDdos {0} n\xEDveis de {1}"
+    m_Localized: "N\xEDveis conclu\xEDdos: {0} de {1}"
     m_Metadata:
       m_Items:
       - rid: 1980949911877451865

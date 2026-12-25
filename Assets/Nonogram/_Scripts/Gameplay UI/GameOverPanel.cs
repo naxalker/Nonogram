@@ -98,7 +98,7 @@ public class GameOverPanel : MonoBehaviour
         }
         else
         {
-            if (_extraLifeAlreadyGiven == false)
+            if (_extraLifeAlreadyGiven == false && PlatformBridge.Service.IsRewardedSupported)
             {
                 ShowExtraLifePanel();
             }

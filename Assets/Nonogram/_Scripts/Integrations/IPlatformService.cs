@@ -4,6 +4,8 @@ using System.Collections.Generic;
 public interface IPlatformService
 {
     bool IsInterstitialReady { get; }
+    bool IsRewardedSupported { get; }
+    bool IsLeaderboardSupported { get; }
 
     void Initialize(Action onInitialized);
     void GameReady();
