@@ -35,6 +35,7 @@ FORMATS = {
     'cover_800x470': (800, 470),
     'hero_1560x520': (1560, 520),
     'portrait_800x1200': (800, 1200),
+    'portrait_1080x1920': (1080, 1920),
     'square_800x800': (800, 800),
     'square_512x512': (512, 512),
     'classic_512x384': (512, 384),
@@ -473,13 +474,14 @@ def logo(S, hero='1009_fox'):
 
 
 def menu_logo(lang, hero='1009_fox'):
-    """Transparent title for the main menu: letter tiles in two rows, a pixel fox looks out from behind them."""
-    title = TITLES[lang][0]
+    """Transparent title for the main menu: letter tiles in two rows, a pixel fox looks out from behind them.
+    The subtitle is there because Yandex Games requires the same full name in the game and in the store."""
+    title, subtitle = TITLES[lang]
     T, g = 200, 22
     x0, y0 = (1024 - 4 * T - 3 * g) / 2, 262
     w, _ = art_size(hero)
     cell = 24
-    out = [pixel_art(hero, 512 - w * cell / 2, 8, cell, 'Fox')]
+    out = ['<g transform="translate(51.2 0) scale(0.9)">', pixel_art(hero, 512 - w * cell / 2, 8, cell, 'Fox')]
     for i, ch in enumerate(title):
         x, y = x0 + (i % 4) * (T + g), y0 + (i // 4) * (T + g)
         rot = (-4, 3, -2, 4, 3, -3, 4, -2)[i]
@@ -493,6 +495,14 @@ def menu_logo(lang, hero='1009_fox'):
                 text(ch, x + (T - cw) / 2, y + T / 2 + 7, size, '#0b2f4a', ' opacity="0.2"'),
                 text(ch, x + (T - cw) / 2, y + T / 2, size, '#ffffff'),
                 '</g>']
+    sub_size, ph, py = 58, 104, 646
+    sw = text_width(subtitle, sub_size)
+    pw = sw + 96
+    out += ['</g>', '<g id="Subtitle">',
+            rect(512 - pw / 2, py + 10, pw, ph, '#b9cfe0', ph / 2),
+            rect(512 - pw / 2, py, pw, ph, '#ffffff', ph / 2),
+            text(subtitle, 512 - sw / 2, py + ph / 2, sub_size, NAVY_TOP),
+            '</g>']
     return out
 
 
