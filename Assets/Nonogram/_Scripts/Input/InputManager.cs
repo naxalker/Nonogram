@@ -1,10 +1,16 @@
 using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.Controls;
 using Zenject;
 
-public class InputManager : IInitializable, IDisposable
+public class InputManager : IInitializable, IDisposable, ITickable
 {
+    // A touch waits this long for a second finger, so that a pinch does not fill cells.
+    private const float TOUCH_DELAY = 0.08f;
+    // A finger that has already moved this far (in screen widths) is drawing.
+    private const float TOUCH_MOVE_THRESHOLD = 0.03f;
+
     public event Action OnPrimaryContactStarted;
     public event Action OnPrimaryContactPerformed;
     public event Action OnPrimaryContactCanceled;
@@ -14,12 +20,20 @@ public class InputManager : IInitializable, IDisposable
 
     public event Action<float> OnZoom;
     public event Action<Vector2> OnPan;
+    // Center, movement of the center and scale since the last frame.
+    public event Action<Vector2, Vector2, float> OnPinch;
 
     public Vector2 PointerPosition { get; private set; }
     public bool IsPrimaryContactPressed { get; private set; }
     public bool IsSecondaryContactPressed { get; private set; }
 
     private PlayerControls _playerControls;
+    private bool _isTouchPending;
+    private float _touchStartTime;
+    private Vector2 _touchStartPosition;
+    private bool _isPinching;
+    private Vector2 _pinchCenter;
+    private float _pinchDistance;
 
     [Inject] private LevelManager _levelManager;
 
@@ -29,9 +43,9 @@ public class InputManager : IInitializable, IDisposable
 
         _playerControls.Gameplay.Enable();
 
-        _playerControls.Gameplay.PrimaryContact.started += ctx => { IsPrimaryContactPressed = true; OnPrimaryContactStarted?.Invoke(); };
+        _playerControls.Gameplay.PrimaryContact.started += PrimaryContactStartedHandler;
         _playerControls.Gameplay.PrimaryContact.performed += ctx => OnPrimaryContactPerformed?.Invoke();
-        _playerControls.Gameplay.PrimaryContact.canceled += ctx => { IsPrimaryContactPressed = false; OnPrimaryContactCanceled?.Invoke(); };
+        _playerControls.Gameplay.PrimaryContact.canceled += PrimaryContactCanceledHandler;
 
         _playerControls.Gameplay.SecondaryContact.started += ctx => { IsSecondaryContactPressed = true; OnSecondaryContactStarted?.Invoke(); };
         _playerControls.Gameplay.SecondaryContact.canceled += ctx => { IsSecondaryContactPressed = false; OnSecondaryContactCanceled?.Invoke(); };
@@ -59,6 +73,113 @@ public class InputManager : IInitializable, IDisposable
         _levelManager.OnGameUnpaused -= GameUnpausedHandler;
     }
 
+    public void Tick()
+    {
+        if (Touchscreen.current == null) return;
+
+        TouchControl first = null;
+        TouchControl second = null;
+
+        foreach (TouchControl touch in Touchscreen.current.touches)
+        {
+            if (!touch.press.isPressed) continue;
+
+            if (first == null)
+            {
+                first = touch;
+            }
+            else
+            {
+                second = touch;
+                break;
+            }
+        }
+
+        // The remaining finger does not draw after a pinch.
+        if (first == null)
+            _isPinching = false;
+
+        if (second != null)
+        {
+            ProcessPinch(first, second);
+        }
+        else if (_isTouchPending)
+        {
+            float distance = Vector2.Distance(PointerPosition, _touchStartPosition);
+
+            if (Time.unscaledTime - _touchStartTime >= TOUCH_DELAY || distance >= TOUCH_MOVE_THRESHOLD * Screen.width)
+                StartPendingTouch();
+        }
+    }
+
+    private void ProcessPinch(TouchControl first, TouchControl second)
+    {
+        _isTouchPending = false;
+
+        if (IsPrimaryContactPressed)
+            CancelPrimaryContact();
+
+        Vector2 firstPosition = first.position.ReadValue();
+        Vector2 secondPosition = second.position.ReadValue();
+        Vector2 center = (firstPosition + secondPosition) / 2f;
+        float distance = Vector2.Distance(firstPosition, secondPosition);
+
+        if (_isPinching && _pinchDistance > 0f && distance > 0f && _playerControls.Camera.enabled)
+            OnPinch?.Invoke(center, center - _pinchCenter, distance / _pinchDistance);
+
+        _isPinching = true;
+        _pinchCenter = center;
+        _pinchDistance = distance;
+    }
+
+    private void PrimaryContactStartedHandler(InputAction.CallbackContext context)
+    {
+        if (context.control.device is not Touchscreen touchscreen)
+        {
+            StartPrimaryContact();
+            return;
+        }
+
+        if (_isPinching) return;
+
+        _isTouchPending = true;
+        _touchStartTime = Time.unscaledTime;
+        _touchStartPosition = touchscreen.primaryTouch.startPosition.ReadValue();
+    }
+
+    private void PrimaryContactCanceledHandler(InputAction.CallbackContext context)
+    {
+        // A quick tap ends before the delay does.
+        if (_isTouchPending)
+            StartPendingTouch();
+
+        if (IsPrimaryContactPressed)
+            CancelPrimaryContact();
+    }
+
+    // The first cell is the one the finger has landed on.
+    private void StartPendingTouch()
+    {
+        _isTouchPending = false;
+
+        Vector2 position = PointerPosition;
+        PointerPosition = _touchStartPosition;
+        StartPrimaryContact();
+        PointerPosition = position;
+    }
+
+    private void StartPrimaryContact()
+    {
+        IsPrimaryContactPressed = true;
+        OnPrimaryContactStarted?.Invoke();
+    }
+
+    private void CancelPrimaryContact()
+    {
+        IsPrimaryContactPressed = false;
+        OnPrimaryContactCanceled?.Invoke();
+    }
+
     private void MouseZoomHandler(InputAction.CallbackContext context)
     {
         float delta = Mathf.Sign(context.ReadValue<float>());
@@ -73,6 +194,7 @@ public class InputManager : IInitializable, IDisposable
 
     private void GameOverHandler(bool isVictory)
     {
+        _isTouchPending = false;
         _playerControls.Gameplay.Disable();
         _playerControls.Camera.Disable();
     }
@@ -85,6 +207,7 @@ public class InputManager : IInitializable, IDisposable
 
     private void GamePausedHandler()
     {
+        _isTouchPending = false;
         _playerControls.Gameplay.Disable();
         _playerControls.Camera.Disable();
     }

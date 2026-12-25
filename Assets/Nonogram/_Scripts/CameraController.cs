@@ -1,4 +1,3 @@
-using DG.Tweening;
 using UnityEngine;
 using Zenject;
 
@@ -6,9 +5,10 @@ using Zenject;
 public class CameraController : MonoBehaviour
 {
     private const float TARGET_ASPECT_RATIO = 1080f / 1920f;
+    private const float MAX_ZOOM = 2.5f;
 
-    [SerializeField] private float _zoomSpeed = 1f;
-    [SerializeField] private float _panSpeed = 1f;
+    [SerializeField] private float _zoomStep = 1.2f;
+    [SerializeField] private float _smoothSpeed = 14f;
 
     [SerializeField] private GridRenderer _gridRenderer;
 
@@ -17,7 +17,8 @@ public class CameraController : MonoBehaviour
     private float _aspect;
     private float _initCamSize;
     private Vector3 _initPosition;
-    private float _maxX, _maxY;
+    private float _targetCamSize;
+    private Vector3 _targetPosition;
 
     private InputManager _inputManager;
     private LevelManager _levelManager;
@@ -37,6 +38,7 @@ public class CameraController : MonoBehaviour
 
         _inputManager.OnZoom += HandleZoom;
         _inputManager.OnPan += HandlePan;
+        _inputManager.OnPinch += HandlePinch;
 
         _levelManager.OnGameOver += GameOverHandler;
     }
@@ -47,15 +49,23 @@ public class CameraController : MonoBehaviour
 
         _inputManager.OnZoom -= HandleZoom;
         _inputManager.OnPan -= HandlePan;
+        _inputManager.OnPinch -= HandlePinch;
 
         _levelManager.OnGameOver -= GameOverHandler;
     }
 
-    // The screen can be rotated or resized in the middle of a level.
     private void Update()
     {
-        if (_portraitCamSize > 0f && !Mathf.Approximately(_aspect, _camera.aspect))
+        if (_portraitCamSize <= 0f) return;
+
+        // The screen can be rotated or resized in the middle of a level.
+        if (!Mathf.Approximately(_aspect, _camera.aspect))
             FitToScreen();
+
+        // Size and position move by the same fraction, so the point under the cursor stays in place.
+        float t = 1f - Mathf.Exp(-_smoothSpeed * Time.unscaledDeltaTime);
+        _camera.orthographicSize = Mathf.Lerp(_camera.orthographicSize, _targetCamSize, t);
+        _camera.transform.position = Vector3.Lerp(_camera.transform.position, _targetPosition, t);
     }
 
     private void GridRendererdHandler(int rows, int cols)
@@ -63,6 +73,8 @@ public class CameraController : MonoBehaviour
         _portraitCamSize = _camera.orthographicSize * Mathf.Max(rows, cols) / 5f;
         _initCamSize = _camera.orthographicSize;
         _initPosition = _camera.transform.position;
+        _targetCamSize = _initCamSize;
+        _targetPosition = _initPosition;
 
         FitToScreen();
     }
@@ -71,59 +83,74 @@ public class CameraController : MonoBehaviour
     {
         _aspect = _camera.aspect;
 
-        float zoom = _camera.orthographicSize / _initCamSize;
+        float zoom = _targetCamSize / _initCamSize;
         _initCamSize = _portraitCamSize * Mathf.Max(1f, TARGET_ASPECT_RATIO / _aspect);
-        _camera.orthographicSize = _initCamSize * zoom;
+        _targetCamSize = _initCamSize * zoom;
+        _targetPosition = ClampPosition(_targetPosition);
 
-        _maxX = _initCamSize * _aspect;
-        _maxY = _initCamSize;
+        SnapToTarget();
     }
 
     private void HandleZoom(float delta)
     {
-        _camera.orthographicSize -= delta * _zoomSpeed;
-        _camera.orthographicSize =
-            Mathf.Clamp(_camera.orthographicSize, _initCamSize * .5f, _initCamSize);
-
-        if (delta < 0)
-        {
-            _camera.transform.position = Vector3.Lerp(
-                _camera.transform.position,
-                _initPosition,
-                _camera.orthographicSize / _initCamSize
-            );
-        }
+        ZoomAt(_inputManager.PointerPosition, Mathf.Pow(_zoomStep, delta));
     }
 
     private void HandlePan(Vector2 panDelta)
     {
-        Vector3 worldDelta = _camera.ScreenToWorldPoint(panDelta) - _camera.ScreenToWorldPoint(Vector2.zero);
-        Vector3 newPosition = _camera.transform.position - worldDelta * _panSpeed;
+        _targetPosition = ClampPosition(_camera.transform.position - ScreenToWorldDelta(panDelta));
+        SnapToTarget();
+    }
 
-        float currentHalfWidth = _camera.orthographicSize * _camera.aspect;
-        float currentHalfHeight = _camera.orthographicSize;
+    private void HandlePinch(Vector2 center, Vector2 centerDelta, float scale)
+    {
+        HandlePan(centerDelta);
+        ZoomAt(center, scale);
+        SnapToTarget();
+    }
 
-        float clampX = Mathf.Max(0, _maxX - currentHalfWidth);
-        float clampY = Mathf.Max(0, _maxY - currentHalfHeight);
+    // Keeps the board under the given screen point in place.
+    private void ZoomAt(Vector2 screenPoint, float scale)
+    {
+        _targetCamSize = Mathf.Clamp(_targetCamSize / scale, _initCamSize / MAX_ZOOM, _initCamSize);
 
-        newPosition.x =
-            Mathf.Clamp(newPosition.x, _initPosition.x - clampX, _initPosition.x + clampX);
-        newPosition.y =
-            Mathf.Clamp(newPosition.y, _initPosition.y - clampY, _initPosition.y + clampY);
+        Vector3 fromCenter = ScreenToWorldDelta(screenPoint - _camera.pixelRect.center);
+        Vector3 position = _camera.transform.position
+            + fromCenter * (1f - _targetCamSize / _camera.orthographicSize);
 
-        _camera.transform.position = newPosition;
+        _targetPosition = ClampPosition(position);
+    }
+
+    private Vector3 ScreenToWorldDelta(Vector2 screenDelta)
+        => screenDelta * (2f * _camera.orthographicSize / _camera.pixelHeight);
+
+    private void SnapToTarget()
+    {
+        _camera.orthographicSize = _targetCamSize;
+        _camera.transform.position = _targetPosition;
+    }
+
+    // The view does not leave the vertical area the level is laid out in.
+    private Vector3 ClampPosition(Vector3 position)
+    {
+        float areaHalfWidth = _initCamSize * Mathf.Min(_aspect, TARGET_ASPECT_RATIO);
+
+        float clampX = Mathf.Max(0f, areaHalfWidth - _targetCamSize * _aspect);
+        float clampY = Mathf.Max(0f, _initCamSize - _targetCamSize);
+
+        position.x = Mathf.Clamp(position.x, _initPosition.x - clampX, _initPosition.x + clampX);
+        position.y = Mathf.Clamp(position.y, _initPosition.y - clampY, _initPosition.y + clampY);
+
+        return position;
     }
 
     private void GameOverHandler(bool isVictory)
     {
         // On victory the clues fade out, so the picture itself is centered.
-        Vector3 targetPosition = isVictory
-            ? new Vector3(_gridRenderer.CellsCenter.x, _gridRenderer.CellsCenter.y, _initPosition.z)
-            : _initPosition;
+        if (isVictory)
+            _initPosition = new Vector3(_gridRenderer.CellsCenter.x, _gridRenderer.CellsCenter.y, _initPosition.z);
 
-        _camera.DOOrthoSize(_initCamSize, 0.5f)
-            .SetEase(Ease.OutCubic);
-        _camera.transform.DOMove(targetPosition, 0.5f)
-            .SetEase(Ease.OutCubic);
+        _targetCamSize = _initCamSize;
+        _targetPosition = _initPosition;
     }
 }
