@@ -255,6 +255,10 @@ MonoBehaviour:
     m_Key: levels.button
     m_Metadata:
       m_Items: []
+  - m_Id: 206967023341834240
+    m_Key: settings.privacy
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

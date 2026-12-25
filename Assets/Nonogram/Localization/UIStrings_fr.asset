@@ -275,6 +275,10 @@ MonoBehaviour:
     m_Localized: Niveaux
     m_Metadata:
       m_Items: []
+  - m_Id: 206967023341834240
+    m_Localized: "Politique de confidentialit\xE9"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

@@ -273,6 +273,10 @@ MonoBehaviour:
     m_Localized: Levels
     m_Metadata:
       m_Items: []
+  - m_Id: 206967023341834240
+    m_Localized: Privacy Policy
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

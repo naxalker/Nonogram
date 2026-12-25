@@ -71,6 +71,7 @@ public class MobileService : IPlatformService
     private void InitializeAds()
     {
         // Stores allow only non-personalized ads in games for children.
+        YG2.optionalPlatform.SetAgeRestricted(true);
         YG2.optionalPlatform.SetUserConsent(false);
 
         YG2.optionalPlatform.onLoadedInterAdv += () => _isInterstitialLoaded = true;
