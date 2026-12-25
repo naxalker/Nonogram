@@ -506,6 +506,50 @@ def menu_logo(lang, hero='1009_fox'):
     return out
 
 
+# ---------- Android app icon ----------
+
+def app_icon_background(S):
+    """Layer of the adaptive icon. Phones show only the middle 2/3 of it, cut to their own shape."""
+    n = 27
+    lines = ''.join(f'M{f(i * S / n)} 0V{S}M0 {f(i * S / n)}H{S}' for i in range(n + 1))
+    return [f'<defs><linearGradient id="app" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4db5f2"/>'
+            f'<stop offset="1" stop-color="#1f7fc4"/></linearGradient></defs><rect width="{S}" height="{S}" fill="url(#app)"/>'
+            f'<path d="{lines}" stroke="#ffffff" stroke-width="{f(S / 288)}" opacity="0.16"/>']
+
+
+def app_icon_foreground(S, hero='1009_fox'):
+    """A sticker of a half solved picture, fits the circle that is visible on every phone."""
+    pixels, solution = art(hero)
+    w, h = art_size(hero)
+    cell = S / 27
+    x, y = (S - w * cell) / 2, (S - h * cell) / 2 - cell * 0.2
+    border, gap = cell * 0.44, cell * 0.08
+    out = []
+    for color, dy in (('#0f4f80', cell * 0.38), ('#ffffff', 0)):
+        for j in range(h):
+            for i in range(w):
+                if solution[j][i]:
+                    out.append(rect(x + i * cell - border, y + j * cell + dy - border, cell + border * 2, cell + border * 2,
+                                    color, border * 0.6))
+    for j in range(h):
+        line = w * (1 - 0.62 * max(0, j - 3.5) / (h - 4.5))
+        for i in range(w):
+            cx, cy = x + i * cell, y + j * cell
+            if i < line and pixels[j][i]:
+                out.append(rect(cx, cy, cell, cell, pixels[j][i], 0, ' shape-rendering="crispEdges"'))
+            elif i >= line and solution[j][i]:
+                out.append(rect(cx + gap, cy + gap, cell - gap * 2, cell - gap * 2, CELL_FILLED, cell * 0.14))
+    return out
+
+
+def app_icon(S):
+    """The whole icon as a square, for stores and old Android versions."""
+    full = S * 1.5
+    offset = (S - full) / 2
+    parts = app_icon_background(full) + app_icon_foreground(full)
+    return [f'<g transform="translate({f(offset)} {f(offset)})">', *parts, '</g>']
+
+
 def svg(W, H, parts):
     return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">'
             f'<defs><clipPath id="frame"><rect width="{W}" height="{H}"/></clipPath></defs>'
@@ -524,6 +568,11 @@ def main():
             fh.write(svg(512, 512, make_icon(512)))
     with open(os.path.join(SOURCE, 'logo_1024x1024.svg'), 'w', encoding='utf-8') as fh:
         fh.write(svg(1024, 1024, logo(1024)))
+    for name, S, make in (('background_432x432', 432, app_icon_background), ('foreground_432x432', 432, app_icon_foreground),
+                          ('icon_512x512', 512, app_icon)):
+        os.makedirs(os.path.join(SOURCE, 'Android'), exist_ok=True)
+        with open(os.path.join(SOURCE, 'Android', f'{name}.svg'), 'w', encoding='utf-8') as fh:
+            fh.write(svg(S, S, make(S)))
     for lang in ('en', 'ru'):
         with open(os.path.join(SOURCE, f'menu_logo_{lang}.svg'), 'w', encoding='utf-8') as fh:
             fh.write(svg(1024, 768, menu_logo(lang)))

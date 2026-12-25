@@ -13,6 +13,8 @@ Each concept has `en`, `ru` and `notext` variants.
 - `Yandex/` holds everything for the Yandex Games draft: `texts.md` and, in `ru/` and `en/`, the icon, cover, screenshots and videos.
 - `CrazyGames/` holds the same for CrazyGames: `texts.md`, three covers and two silent preview videos.
 - `GameMonetize/` holds `texts.md` and three JPG covers, `GameDistribution/` holds `texts.md` and five JPG covers, `GamePix/` holds `texts.md`, an icon and a cover.
+- `RuStore/` holds `texts.md`, the icon and phone screenshots.
+- `Export/Android/` holds the app icon: a square one for stores and two layers of the adaptive icon. The game uses copies in `Assets/Nonogram/Visuals/App Icon`.
 
 ## Regenerating
 
