@@ -2159,6 +2159,7 @@ MonoBehaviour:
   _label: {fileID: 1600834309}
   _statistics: {fileID: 1033720789}
   _playerEntryPrefab: {fileID: 3788707780252562772, guid: e22995ee10e95f846bc9b89929390c85, type: 3}
+  _separatorPrefab: {fileID: 8667830485340105190, guid: dbcc3df9ba48aee46a9a29d43310284c, type: 3}
   _crownSprites:
   - {fileID: 21300000, guid: 1ccea8806d271c543ab489108429cef2, type: 3}
   - {fileID: 21300000, guid: c9f91765020402b4f8a44b6dac127cab, type: 3}

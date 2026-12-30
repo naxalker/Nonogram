@@ -13,6 +13,7 @@ public class PlaygamaService : IPlatformService
 {
     // All saves are kept in one storage key, so they are loaded once on start and the game reads them synchronously.
     private const string SAVES_KEY = "saves";
+    private const string MISSING_LAST_NAME = " undefined";
 
     private Dictionary<string, string> _saves = new();
     private bool _isSaveInProgress;
@@ -81,7 +82,14 @@ public class PlaygamaService : IPlatformService
 
     public string GetLanguage() => Bridge.platform.language;
 
-    public string GetPlayerName() => Bridge.player.isAuthorized && !string.IsNullOrEmpty(Bridge.player.name) ? Bridge.player.name : null;
+    // Playgama puts "undefined" in place of an empty last name.
+    public string GetPlayerName()
+    {
+        if (!Bridge.player.isAuthorized || string.IsNullOrEmpty(Bridge.player.name))
+            return null;
+
+        return Bridge.player.name.Replace(MISSING_LAST_NAME, "");
+    }
 
     public void SetLeaderboardScore(string leaderboardId, int score)
     {

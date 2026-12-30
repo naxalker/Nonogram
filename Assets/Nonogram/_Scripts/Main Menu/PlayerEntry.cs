@@ -6,6 +6,8 @@ using UnityEngine.UI;
 [RequireComponent(typeof(Image))]
 public class PlayerEntry : MonoBehaviour
 {
+    private const string UNKNOWN_RANK = "–";
+
     [SerializeField] private TextMeshProUGUI _rankText;
     [SerializeField] private Image _rankImage;
     [SerializeField] private Image _photoImage;
@@ -25,7 +27,7 @@ public class PlayerEntry : MonoBehaviour
         _guestString.StringChanged -= SetName;
     }
 
-    // A player without a name is shown as a guest.
+    // A player without a name is shown as a guest, a player without a place has a zero rank.
     public void Setup(
         int rank,
         Sprite crownSprite,
@@ -37,7 +39,7 @@ public class PlayerEntry : MonoBehaviour
         _rankText.gameObject.SetActive(!hasCrown);
         _rankImage.gameObject.SetActive(hasCrown);
 
-        _rankText.text = rank.ToString();
+        _rankText.text = rank > 0 ? rank.ToString() : UNKNOWN_RANK;
         _rankImage.sprite = crownSprite;
 
         if (_playerName != null)

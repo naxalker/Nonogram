@@ -11,7 +11,7 @@ using CrazyGames;
 public class PluginYourGamesService : IPlatformService
 {
     private const int LEADERBOARD_TOP_ENTRIES = 6;
-    private const int LEADERBOARD_AROUND_ENTRIES = 1;
+    private const int LEADERBOARD_AROUND_ENTRIES = 2;
     private const string UNAUTHORIZED_PLAYER_NAME = "unauthorized";
     private const string ANONYMOUS_PLAYER_NAME = "anonymous";
     private const string DEFAULT_AVATAR_PATH = "/avatar/0/";

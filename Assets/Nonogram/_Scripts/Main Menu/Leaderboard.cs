@@ -18,15 +18,19 @@ public class Leaderboard : MonoBehaviour
     [SerializeField] private GameObject _label;
     [SerializeField] private RectTransform _statistics;
     [SerializeField] private PlayerEntry _playerEntryPrefab;
+    [Tooltip("Shown in place of the players left out")]
+    [SerializeField] private GameObject _separatorPrefab;
     [Tooltip("From the first place down, the other places show a number")]
     [SerializeField] private Sprite[] _crownSprites = new Sprite[TOP_ENTRIES];
 
     private DiContainer _container;
+    private StatisticsManager _statisticsManager;
 
     [Inject]
-    private void Construct(DiContainer container)
+    private void Construct(DiContainer container, StatisticsManager statisticsManager)
     {
         _container = container;
+        _statisticsManager = statisticsManager;
     }
 
     private void Start()
@@ -52,35 +56,67 @@ public class Leaderboard : MonoBehaviour
             return;
 
         SetVisible(true);
-        LeaveVisibleEntries(players);
 
-        foreach (LeaderboardEntry player in players)
-        {
-            // Through the container, so the entry's themed colors get injected.
-            PlayerEntry entry = _container.InstantiatePrefabForComponent<PlayerEntry>(_playerEntryPrefab, transform);
+        int playerIndex = players.FindIndex(player => player.IsCurrentPlayer);
 
-            entry.Setup(
-                player.Rank,
-                player.Rank <= _crownSprites.Length ? _crownSprites[player.Rank - 1] : null,
-                player.Name,
-                player.Score,
-                player.IsCurrentPlayer
-            );
-
-            StartCoroutine(LoadPlayerPhoto(player.PhotoUrl, entry));
-        }
+        if (playerIndex >= 0)
+            ShowRankedPlayer(players, playerIndex);
+        else
+            ShowUnrankedPlayer(players);
     }
 
-    // The best players, or only the top three and the neighbours of the current player if they are further down.
-    private void LeaveVisibleEntries(List<LeaderboardEntry> players)
+    // The top three, then the current player between the neighbours.
+    private void ShowRankedPlayer(List<LeaderboardEntry> players, int playerIndex)
     {
-        int extraEntries = players.Count - MAX_ENTRIES;
-        if (extraEntries <= 0)
-            return;
+        int neighbours = MAX_ENTRIES - TOP_ENTRIES;
+        int firstNeighbour = Mathf.Clamp(playerIndex - 1, TOP_ENTRIES, Mathf.Max(TOP_ENTRIES, players.Count - neighbours));
 
-        bool isPlayerInTop = players.FindIndex(player => player.IsCurrentPlayer) < MAX_ENTRIES;
-        players.RemoveRange(isPlayerInTop ? MAX_ENTRIES : TOP_ENTRIES, extraEntries);
+        AddEntries(players, 0, TOP_ENTRIES);
+
+        if (firstNeighbour > TOP_ENTRIES)
+            AddSeparator();
+
+        AddEntries(players, firstNeighbour, neighbours);
+
+        if (firstNeighbour + neighbours < players.Count)
+            AddSeparator();
     }
+
+    // Platforms return only a part of the list and do not rank guests, so the player's place may be unknown.
+    private void ShowUnrankedPlayer(List<LeaderboardEntry> players)
+    {
+        AddEntries(players, 0, MAX_ENTRIES - 1);
+
+        if (players.Count >= MAX_ENTRIES)
+            AddSeparator();
+
+        AddEntry(new LeaderboardEntry(0, null, _statisticsManager.CompletedLevels, null, true));
+    }
+
+    private void AddEntries(List<LeaderboardEntry> players, int start, int count)
+    {
+        for (int i = start; i < Mathf.Min(start + count, players.Count); i++)
+            AddEntry(players[i]);
+    }
+
+    private void AddEntry(LeaderboardEntry player)
+    {
+        // Through the container, so the entry's themed colors get injected.
+        PlayerEntry entry = _container.InstantiatePrefabForComponent<PlayerEntry>(_playerEntryPrefab, transform);
+
+        entry.Setup(
+            player.Rank,
+            player.Rank > 0 && player.Rank <= _crownSprites.Length ? _crownSprites[player.Rank - 1] : null,
+            player.IsCurrentPlayer ? PlatformBridge.Service.GetPlayerName() : player.Name,
+            player.Score,
+            player.IsCurrentPlayer
+        );
+
+        StartCoroutine(LoadPlayerPhoto(player.PhotoUrl, entry));
+    }
+
+    private void AddSeparator()
+        => _container.InstantiatePrefab(_separatorPrefab, transform);
 
     private IEnumerator LoadPlayerPhoto(string photoUrl, PlayerEntry entry)
     {
