@@ -7,13 +7,21 @@ using UnityEngine.UI;
 [RequireComponent(typeof(Camera))]
 public class PortraitCamera : MonoBehaviour
 {
-    private const float PHONE_ASPECT_RATIO = 1080f / 1920f;
+    private const float REFERENCE_HEIGHT = 1920f;
+    private const float PHONE_ASPECT_RATIO = 1080f / REFERENCE_HEIGHT;
     private const float TABLET_ASPECT_RATIO = 3f / 4f;
 
     [SerializeField] private CanvasScaler _canvasScaler;
 
     private Camera _camera;
     private int _screenWidth, _screenHeight;
+
+    public static float GetLayoutAspect(float screenAspect)
+        => Mathf.Min(screenAspect, screenAspect < 1f ? TABLET_ASPECT_RATIO : PHONE_ASPECT_RATIO);
+
+    // In canvas units, follows from the canvas scaler settings below.
+    public static float GetLayoutHeight(float screenAspect)
+        => REFERENCE_HEIGHT * Mathf.Sqrt(Mathf.Max(1f, PHONE_ASPECT_RATIO / screenAspect));
 
     private void Awake()
     {
@@ -34,9 +42,7 @@ public class PortraitCamera : MonoBehaviour
         _screenHeight = Screen.height;
 
         float screenAspect = (float)_screenWidth / _screenHeight;
-        float maxAspect = screenAspect < 1f ? TABLET_ASPECT_RATIO : PHONE_ASPECT_RATIO;
-
-        float width = Mathf.Min(1f, maxAspect / screenAspect);
+        float width = GetLayoutAspect(screenAspect) / screenAspect;
         _camera.rect = new Rect((1f - width) / 2f, 0f, width, 1f);
 
         // A tablet gets extra width, the height of the layout stays the same as on a phone.

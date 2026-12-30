@@ -31,15 +31,17 @@ public class MobileService : IPlatformService
     public void GameReady() { }
 
     // A failed request is repeated on the next level.
-    public void LevelStarted() => LoadAds();
+    public void TutorialStepStarted(int step) { }
+
+    public void LevelStarted(int levelId) => LoadAds();
 
     public void LevelPaused() { }
 
     public void LevelResumed() { }
 
-    public void LevelCompleted() { }
+    public void LevelCompleted(int levelId) { }
 
-    public void LevelFailed() { }
+    public void LevelFailed(int levelId) { }
 
     public void ShowInterstitial() => YG2.InterstitialAdvShow();
 

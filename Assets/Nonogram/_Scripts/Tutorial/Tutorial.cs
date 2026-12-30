@@ -31,6 +31,7 @@ public class Tutorial : MonoBehaviour
     [SerializeField] private RectTransform _interactionTypeButton;
     [SerializeField] private GameObject _hintButton;
     [SerializeField] private GridRenderer _gridRenderer;
+    [SerializeField] private CameraController _cameraController;
 
     private RectTransform _rectTransform;
     private Camera _canvasCamera;
@@ -96,6 +97,7 @@ public class Tutorial : MonoBehaviour
         _isActive = true;
         _hintButton.SetActive(false);
         _interactionHandler.InteractionFilter = IsInteractionAllowed;
+        _cameraController.MakeRoomForTutorial();
 
         _pointerImage.DOScale(TAP_SCALE, TAP_DURATION)
             .SetEase(Ease.InOutSine)
@@ -148,6 +150,7 @@ public class Tutorial : MonoBehaviour
         _tapToContinueText.gameObject.SetActive(isTap);
 
         ShowStepText(step, index);
+        PlatformBridge.Service.TutorialStepStarted(index + 1);
 
         _bubble.DOKill();
         _bubble.localScale = Vector3.one * 0.9f;

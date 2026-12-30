@@ -76,6 +76,9 @@ public static class PlatformSwitcher
         PlayerSettings.WebGL.compressionFormat = WebGLCompressionFormat.Brotli;
         // Playgama requirement 5.1.1.
         PlayerSettings.WebGL.decompressionFallback = true;
+        // The presets of the other platforms change these, and the build becomes larger.
+        PlayerSettings.WebGL.exceptionSupport = WebGLExceptionSupport.ExplicitlyThrownExceptionsOnly;
+        PlayerSettings.SetManagedStrippingLevel(NamedBuildTarget.WebGL, ManagedStrippingLevel.High);
     }
 
     private static void DisablePluginYourGames()

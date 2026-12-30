@@ -2213,6 +2213,7 @@ MonoBehaviour:
   _interactionTypeButton: {fileID: 957513774}
   _hintButton: {fileID: 634764916}
   _gridRenderer: {fileID: 1252881777}
+  _cameraController: {fileID: 519420033}
   references:
     version: 2
     RefIds: []

@@ -2053,6 +2053,7 @@ GameObject:
   - component: {fileID: 317122722}
   - component: {fileID: 317122724}
   - component: {fileID: 317122725}
+  - component: {fileID: 317122726}
   m_Layer: 5
   m_Name: Leaderboard
   m_TagString: Untagged
@@ -2137,7 +2138,7 @@ MonoBehaviour:
   m_ChildAlignment: 1
   m_Spacing: 0
   m_ChildForceExpandWidth: 1
-  m_ChildForceExpandHeight: 1
+  m_ChildForceExpandHeight: 0
   m_ChildControlWidth: 1
   m_ChildControlHeight: 1
   m_ChildScaleWidth: 0
@@ -2158,10 +2159,10 @@ MonoBehaviour:
   _label: {fileID: 1600834309}
   _statistics: {fileID: 1033720789}
   _playerEntryPrefab: {fileID: 3788707780252562772, guid: e22995ee10e95f846bc9b89929390c85, type: 3}
-  _diamodCrownSprite: {fileID: 21300000, guid: fd4f5be7a2597054d8965b3d5e338dff, type: 3}
-  _goldCrownSprite: {fileID: 21300000, guid: 1ccea8806d271c543ab489108429cef2, type: 3}
-  _silverCrownSprite: {fileID: 21300000, guid: c9f91765020402b4f8a44b6dac127cab, type: 3}
-  _bronzeCrownSprite: {fileID: 21300000, guid: 8d6c88c9e11d7fd479baafcf2c3a899b, type: 3}
+  _crownSprites:
+  - {fileID: 21300000, guid: 1ccea8806d271c543ab489108429cef2, type: 3}
+  - {fileID: 21300000, guid: c9f91765020402b4f8a44b6dac127cab, type: 3}
+  - {fileID: 21300000, guid: 8d6c88c9e11d7fd479baafcf2c3a899b, type: 3}
 --- !u!114 &317122725
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2176,6 +2177,20 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ThemedColor
   _target: {fileID: 317122720}
   _color: 1
+--- !u!114 &317122726
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 317122718}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3245ec927659c4140ac4f8d17403cc18, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.ContentSizeFitter
+  m_HorizontalFit: 0
+  m_VerticalFit: 2
 --- !u!1 &338787173
 GameObject:
   m_ObjectHideFlags: 0

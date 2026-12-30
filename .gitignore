@@ -83,3 +83,7 @@ Confetti FX 2/
 CrazyOptimizer/
 NaughtyAttributes/
 WebGLTemplates
+
+# Signing keys
+*.keystore
+*.jks

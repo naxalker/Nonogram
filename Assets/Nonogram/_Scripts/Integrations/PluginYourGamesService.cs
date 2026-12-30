@@ -10,10 +10,11 @@ using CrazyGames;
 
 public class PluginYourGamesService : IPlatformService
 {
-    private const int LEADERBOARD_TOP_ENTRIES = 3;
+    private const int LEADERBOARD_TOP_ENTRIES = 6;
     private const int LEADERBOARD_AROUND_ENTRIES = 1;
     private const string UNAUTHORIZED_PLAYER_NAME = "unauthorized";
     private const string ANONYMOUS_PLAYER_NAME = "anonymous";
+    private const string DEFAULT_AVATAR_PATH = "/avatar/0/";
 
     public bool IsInterstitialReady => YG2.isTimerAdvCompleted;
 
@@ -51,16 +52,18 @@ public class PluginYourGamesService : IPlatformService
 
     public void GameReady() => YG2.GameReadyAPI();
 
+    public void TutorialStepStarted(int step) { }
+
     // The plugin only distinguishes active gameplay from everything else.
-    public void LevelStarted() => YG2.GameplayStart();
+    public void LevelStarted(int levelId) => YG2.GameplayStart();
 
     public void LevelPaused() => YG2.GameplayStop();
 
     public void LevelResumed() => YG2.GameplayStart();
 
-    public void LevelCompleted() => YG2.GameplayStop();
+    public void LevelCompleted(int levelId) => YG2.GameplayStop();
 
-    public void LevelFailed() => YG2.GameplayStop();
+    public void LevelFailed(int levelId) => YG2.GameplayStop();
 
     public void ShowInterstitial() => YG2.InterstitialAdvShow();
 
@@ -82,11 +85,11 @@ public class PluginYourGamesService : IPlatformService
     public string GetLanguage() => YG2.envir.language;
 #endif
 
-    public string GetPlayerName()
-    {
-        string name = YG2.player.name;
-        return name == UNAUTHORIZED_PLAYER_NAME || name == ANONYMOUS_PLAYER_NAME ? null : name;
-    }
+    public string GetPlayerName() => GetVisibleName(YG2.player.name);
+
+    // The name is empty when the player has not allowed the game to see it.
+    private static string GetVisibleName(string name)
+        => string.IsNullOrEmpty(name) || name == UNAUTHORIZED_PLAYER_NAME || name == ANONYMOUS_PLAYER_NAME ? null : name;
 
     public void SetLeaderboardScore(string leaderboardId, int score) => YG2.SetLeaderboard(leaderboardId, score);
 
@@ -102,8 +105,9 @@ public class PluginYourGamesService : IPlatformService
             var entries = new List<LeaderboardEntry>(data.players.Length);
             foreach (LBPlayerData player in data.players)
             {
-                bool isCurrentPlayer = data.currentPlayer != null && data.currentPlayer.rank == player.rank;
-                entries.Add(new LeaderboardEntry(player.rank, player.name, player.score, player.photo, isCurrentPlayer));
+                string photo = player.photo.Contains(DEFAULT_AVATAR_PATH) ? null : player.photo;
+                bool isCurrentPlayer = player.uniqueID == YG2.player.id;
+                entries.Add(new LeaderboardEntry(player.rank, GetVisibleName(player.name), player.score, photo, isCurrentPlayer));
             }
 
             onComplete?.Invoke(entries);

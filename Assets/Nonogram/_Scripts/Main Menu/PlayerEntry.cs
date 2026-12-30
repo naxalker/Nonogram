@@ -1,5 +1,6 @@
 using TMPro;
 using UnityEngine;
+using UnityEngine.Localization;
 using UnityEngine.UI;
 
 [RequireComponent(typeof(Image))]
@@ -10,6 +11,7 @@ public class PlayerEntry : MonoBehaviour
     [SerializeField] private Image _photoImage;
     [SerializeField] private TextMeshProUGUI _nameText;
     [SerializeField] private TextMeshProUGUI _scoreText;
+    [SerializeField] private LocalizedString _guestString;
 
     private Image _image;
 
@@ -18,22 +20,42 @@ public class PlayerEntry : MonoBehaviour
         _image = GetComponent<Image>();
     }
 
+    private void OnDestroy()
+    {
+        _guestString.StringChanged -= SetName;
+    }
+
+    // A player without a name is shown as a guest.
     public void Setup(
         int rank,
-        Sprite rankSprite,
+        Sprite crownSprite,
         string _playerName,
         int _playerScore,
         bool isCurrentPlayer)
     {
+        bool hasCrown = crownSprite != null;
+        _rankText.gameObject.SetActive(!hasCrown);
+        _rankImage.gameObject.SetActive(hasCrown);
+
         _rankText.text = rank.ToString();
-        _rankImage.sprite = rankSprite;
-        _nameText.text = _playerName;
+        _rankImage.sprite = crownSprite;
+
+        if (_playerName != null)
+            SetName(_playerName);
+        else
+            _guestString.StringChanged += SetName;
+
         _scoreText.text = _playerScore.ToString();
 
         if (isCurrentPlayer)
         {
             _image.enabled = true;
         }
+    }
+
+    private void SetName(string playerName)
+    {
+        _nameText.text = playerName;
     }
 
     public void SetPlayerPhoto(Sprite playerPhoto)

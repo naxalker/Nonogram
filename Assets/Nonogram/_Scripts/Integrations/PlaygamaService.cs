@@ -54,15 +54,21 @@ public class PlaygamaService : IPlatformService
 
     public void GameReady() => Bridge.platform.SendMessage(PlatformMessage.GameReady);
 
-    public void LevelStarted() => Bridge.platform.SendMessage(PlatformMessage.LevelStarted);
+    public void TutorialStepStarted(int step)
+        => Bridge.analytics.Send("tutorial_step", new Dictionary<string, object> { { "step", step } });
+
+    public void LevelStarted(int levelId) => Bridge.platform.SendMessage(PlatformMessage.LevelStarted, GetLevelOptions(levelId));
 
     public void LevelPaused() => Bridge.platform.SendMessage(PlatformMessage.LevelPaused);
 
     public void LevelResumed() => Bridge.platform.SendMessage(PlatformMessage.LevelResumed);
 
-    public void LevelCompleted() => Bridge.platform.SendMessage(PlatformMessage.LevelCompleted);
+    public void LevelCompleted(int levelId) => Bridge.platform.SendMessage(PlatformMessage.LevelCompleted, GetLevelOptions(levelId));
 
-    public void LevelFailed() => Bridge.platform.SendMessage(PlatformMessage.LevelFailed);
+    public void LevelFailed(int levelId) => Bridge.platform.SendMessage(PlatformMessage.LevelFailed, GetLevelOptions(levelId));
+
+    private static Dictionary<string, object> GetLevelOptions(int levelId)
+        => new() { { "level", levelId.ToString(CultureInfo.InvariantCulture) } };
 
     public void ShowInterstitial() => Bridge.advertisement.ShowInterstitial();
 
@@ -75,7 +81,7 @@ public class PlaygamaService : IPlatformService
 
     public string GetLanguage() => Bridge.platform.language;
 
-    public string GetPlayerName() => Bridge.player.isAuthorized ? Bridge.player.name : null;
+    public string GetPlayerName() => Bridge.player.isAuthorized && !string.IsNullOrEmpty(Bridge.player.name) ? Bridge.player.name : null;
 
     public void SetLeaderboardScore(string leaderboardId, int score)
     {
@@ -101,12 +107,13 @@ public class PlaygamaService : IPlatformService
 
                 foreach (Dictionary<string, string> entry in data)
                 {
-                    // Bridge's JSON parser turns a missing photo into the "null" string.
+                    // Bridge's JSON parser turns a missing value into the "null" string.
+                    string name = entry["name"] is "null" or "" ? null : entry["name"];
                     string photo = entry["photo"] != "null" ? entry["photo"] : null;
 
                     entries.Add(new LeaderboardEntry(
                         ParseInt(entry["rank"]),
-                        entry["name"],
+                        name,
                         ParseInt(entry["score"]),
                         photo,
                         playerId != null && entry["id"] == playerId));

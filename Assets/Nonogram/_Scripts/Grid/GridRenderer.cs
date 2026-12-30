@@ -8,7 +8,7 @@ using DG.Tweening;
 
 public class GridRenderer : MonoBehaviour
 {
-    public event Action<int, int> OnGridRendered;
+    public event Action<Bounds> OnGridRendered;
 
     private const float APPEAR_TOTAL_DELAY = 0.4f;
     private const float LINE_WAVE_DELAY = 0.15f;
@@ -86,7 +86,10 @@ public class GridRenderer : MonoBehaviour
 
     public Cell GetCell(int y, int x) => _cells[y, x];
 
-    public Vector3 CellsCenter =>
+    // The picture with its frame.
+    public Bounds VictoryBounds => new(CellsCenter, _victoryFrame.size);
+
+    private Vector3 CellsCenter =>
         (_cells[0, 0].transform.position + _cells[_cells.GetLength(0) - 1, _cells.GetLength(1) - 1].transform.position) / 2f;
 
     public void HighlightCells(int y, int x)
@@ -249,7 +252,11 @@ public class GridRenderer : MonoBehaviour
             }
         }
 
-        OnGridRendered?.Invoke(rows + _maxTopClueLength, cols + _maxLeftClueLength);
+        _victoryFrame.size = new Vector2(
+            cols * _cellSize + VICTORY_FRAME_PADDING * 2f,
+            rows * _cellSize + VICTORY_FRAME_PADDING * 2f);
+
+        OnGridRendered?.Invoke(new Bounds(_cellsHolder.position, new Vector2(gridWidth, gridHeight)));
 
         CreateSeparators(rows, cols, startX, startY);
     }
@@ -354,10 +361,6 @@ public class GridRenderer : MonoBehaviour
     {
         _victoryFrame.gameObject.SetActive(true);
         _victoryFrame.transform.position = CellsCenter;
-        _victoryFrame.size = new Vector2(
-            _cells.GetLength(1) * _cellSize + VICTORY_FRAME_PADDING * 2f,
-            _cells.GetLength(0) * _cellSize + VICTORY_FRAME_PADDING * 2f);
-
         _victoryFrame.color = _theme.Primary;
         _victoryFrame.DOFade(1f, VICTORY_FADE_DURATION).From(0f);
         _victoryFrame.transform.DOScale(1f, VICTORY_FADE_DURATION)

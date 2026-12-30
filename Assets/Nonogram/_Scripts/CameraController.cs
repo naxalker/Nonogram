@@ -4,8 +4,14 @@ using Zenject;
 [RequireComponent(typeof(Camera))]
 public class CameraController : MonoBehaviour
 {
-    private const float TARGET_ASPECT_RATIO = 1080f / 1920f;
     private const float MAX_ZOOM = 2.5f;
+    // Space for the interface around the board, in canvas units.
+    private const float TOP_INSET = 200f;
+    private const float BOTTOM_INSET = 310f;
+    private const float GAME_OVER_BOTTOM_INSET = 480f;
+    // The tutorial bubble is shown between the board and the buttons.
+    private const float TUTORIAL_BOTTOM_INSET = 760f;
+    private const float SIDE_INSET = 24f;
 
     [SerializeField] private float _zoomStep = 1.2f;
     [SerializeField] private float _smoothSpeed = 14f;
@@ -13,7 +19,8 @@ public class CameraController : MonoBehaviour
     [SerializeField] private GridRenderer _gridRenderer;
 
     private Camera _camera;
-    private float _portraitCamSize;
+    private Bounds? _content;
+    private float _bottomInset = BOTTOM_INSET;
     private float _aspect;
     private float _initCamSize;
     private Vector3 _initPosition;
@@ -41,6 +48,7 @@ public class CameraController : MonoBehaviour
         _inputManager.OnPinch += ZoomAt;
 
         _levelManager.OnGameOver += GameOverHandler;
+        _levelManager.OnGameUnpaused += GameUnpausedHandler;
     }
 
     private void OnDestroy()
@@ -52,11 +60,12 @@ public class CameraController : MonoBehaviour
         _inputManager.OnPinch -= ZoomAt;
 
         _levelManager.OnGameOver -= GameOverHandler;
+        _levelManager.OnGameUnpaused -= GameUnpausedHandler;
     }
 
     private void Update()
     {
-        if (_portraitCamSize <= 0f) return;
+        if (_content == null) return;
 
         // The screen can be rotated or resized in the middle of a level.
         if (!Mathf.Approximately(_aspect, _camera.aspect))
@@ -68,27 +77,60 @@ public class CameraController : MonoBehaviour
         _camera.transform.position = Vector3.Lerp(_camera.transform.position, _targetPosition, t);
     }
 
-    private void GridRendererdHandler(int rows, int cols)
+    public void MakeRoomForTutorial()
     {
-        _portraitCamSize = _camera.orthographicSize * Mathf.Max(rows, cols) / 5f;
-        _initCamSize = _camera.orthographicSize;
-        _initPosition = _camera.transform.position;
-        _targetCamSize = _initCamSize;
-        _targetPosition = _initPosition;
+        _bottomInset = TUTORIAL_BOTTOM_INSET;
 
-        FitToScreen();
+        if (_content == null) return;
+
+        ShowWholeContent();
+        SnapToTarget();
+    }
+
+    private void GridRendererdHandler(Bounds board)
+    {
+        _content = board;
+
+        ShowWholeContent();
+        SnapToTarget();
     }
 
     private void FitToScreen()
     {
-        _aspect = _camera.aspect;
-
         float zoom = _targetCamSize / _initCamSize;
-        _initCamSize = _portraitCamSize * Mathf.Max(1f, TARGET_ASPECT_RATIO / _aspect);
+        UpdateInitView();
         _targetCamSize = _initCamSize * zoom;
         _targetPosition = ClampPosition(_targetPosition);
 
         SnapToTarget();
+    }
+
+    private void ShowWholeContent()
+    {
+        UpdateInitView();
+        _targetCamSize = _initCamSize;
+        _targetPosition = _initPosition;
+    }
+
+    // The content takes all the space between the top and bottom interface.
+    private void UpdateInitView()
+    {
+        _aspect = _camera.aspect;
+
+        float layoutAspect = PortraitCamera.GetLayoutAspect(_aspect);
+        float layoutHeight = PortraitCamera.GetLayoutHeight(_aspect);
+        float layoutWidth = layoutHeight * layoutAspect;
+
+        Bounds content = _content.Value;
+        float unitsPerCanvasUnit = Mathf.Max(
+            content.size.x / (layoutWidth - SIDE_INSET * 2f),
+            content.size.y / (layoutHeight - TOP_INSET - _bottomInset));
+
+        _initCamSize = layoutHeight * unitsPerCanvasUnit / 2f;
+        _initPosition = new Vector3(
+            content.center.x,
+            content.center.y + (TOP_INSET - _bottomInset) * unitsPerCanvasUnit / 2f,
+            _camera.transform.position.z);
     }
 
     private void HandleZoom(float delta)
@@ -126,7 +168,7 @@ public class CameraController : MonoBehaviour
     // The view does not leave the vertical area the level is laid out in.
     private Vector3 ClampPosition(Vector3 position)
     {
-        float areaHalfWidth = _initCamSize * Mathf.Min(_aspect, TARGET_ASPECT_RATIO);
+        float areaHalfWidth = _initCamSize * PortraitCamera.GetLayoutAspect(_aspect);
 
         float clampX = Mathf.Max(0f, areaHalfWidth - _targetCamSize * _aspect);
         float clampY = Mathf.Max(0f, _initCamSize - _targetCamSize);
@@ -139,11 +181,20 @@ public class CameraController : MonoBehaviour
 
     private void GameOverHandler(bool isVictory)
     {
-        // On victory the clues fade out, so the picture itself is centered.
+        // On victory the clues fade out, so the picture itself takes the screen.
         if (isVictory)
-            _initPosition = new Vector3(_gridRenderer.CellsCenter.x, _gridRenderer.CellsCenter.y, _initPosition.z);
+            _content = _gridRenderer.VictoryBounds;
 
-        _targetCamSize = _initCamSize;
-        _targetPosition = _initPosition;
+        _bottomInset = GAME_OVER_BOTTOM_INSET;
+        ShowWholeContent();
+    }
+
+    // The level goes on after an extra life.
+    private void GameUnpausedHandler()
+    {
+        if (_bottomInset != GAME_OVER_BOTTOM_INSET) return;
+
+        _bottomInset = BOTTOM_INSET;
+        ShowWholeContent();
     }
 }

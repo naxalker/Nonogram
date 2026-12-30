@@ -104,7 +104,7 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
                 },
                 {
                     ""name"": ""PointerPosition"",
-                    ""type"": ""Value"",
+                    ""type"": ""PassThrough"",
                     ""id"": ""127b100e-86e3-482f-8aee-21caa94cea55"",
                     ""expectedControlType"": ""Vector2"",
                     ""processors"": """",

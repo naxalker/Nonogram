@@ -9,11 +9,12 @@ public interface IPlatformService
 
     void Initialize(Action onInitialized);
     void GameReady();
-    void LevelStarted();
+    void TutorialStepStarted(int step);
+    void LevelStarted(int levelId);
     void LevelPaused();
     void LevelResumed();
-    void LevelCompleted();
-    void LevelFailed();
+    void LevelCompleted(int levelId);
+    void LevelFailed(int levelId);
     void ShowInterstitial();
     void ShowRewarded(string placement, Action onRewarded);
     string GetLanguage();

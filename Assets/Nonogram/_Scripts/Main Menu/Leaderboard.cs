@@ -11,20 +11,15 @@ public class Leaderboard : MonoBehaviour
 #else
     private const string LEADERBOARD_NAME = "levelsCompleted";
 #endif
-    private const int DIAMOND_ENTRIES = 3;
-    private const float GOLD_THRESHOLD_PERCENTAGE = 0.15f;
-    private const float SILVER_THRESHOLD_PERCENTAGE = 0.35f;
-    private const int MIN_SCORE = 10;
+    private const int TOP_ENTRIES = 3;
     private const int MAX_ENTRIES = 6;
     private const float STATISTICS_OFFSET = 500f;
 
     [SerializeField] private GameObject _label;
     [SerializeField] private RectTransform _statistics;
     [SerializeField] private PlayerEntry _playerEntryPrefab;
-    [SerializeField] private Sprite _diamodCrownSprite;
-    [SerializeField] private Sprite _goldCrownSprite;
-    [SerializeField] private Sprite _silverCrownSprite;
-    [SerializeField] private Sprite _bronzeCrownSprite;
+    [Tooltip("From the first place down, the other places show a number")]
+    [SerializeField] private Sprite[] _crownSprites = new Sprite[TOP_ENTRIES];
 
     private DiContainer _container;
 
@@ -36,42 +31,37 @@ public class Leaderboard : MonoBehaviour
 
     private void Start()
     {
-        if (!PlatformBridge.Service.IsLeaderboardSupported)
-        {
-            Hide();
-            return;
-        }
+        SetVisible(false);
 
-        PlatformBridge.Service.GetLeaderboardEntries(LEADERBOARD_NAME, GetLeaderboardHandler);
+        if (PlatformBridge.Service.IsLeaderboardSupported)
+            PlatformBridge.Service.GetLeaderboardEntries(LEADERBOARD_NAME, GetLeaderboardHandler);
     }
 
-    // The statistics take the middle of the screen instead.
-    private void Hide()
+    // Until there is something to show, the statistics take the middle of the screen.
+    private void SetVisible(bool isVisible)
     {
-        _label.SetActive(false);
-        gameObject.SetActive(false);
-        _statistics.anchoredPosition += Vector2.up * STATISTICS_OFFSET;
+        _label.SetActive(isVisible);
+        gameObject.SetActive(isVisible);
+        _statistics.anchoredPosition += (isVisible ? Vector2.down : Vector2.up) * STATISTICS_OFFSET;
     }
 
     private void GetLeaderboardHandler(List<LeaderboardEntry> players)
     {
         // The menu may have been unloaded before the leaderboard arrived.
-        if (this == null)
+        if (this == null || players.Count == 0)
             return;
 
-        for (int i = 0; i < players.Count && i < MAX_ENTRIES; i++)
-        {
-            LeaderboardEntry player = players[i];
+        SetVisible(true);
+        LeaveVisibleEntries(players);
 
+        foreach (LeaderboardEntry player in players)
+        {
             // Through the container, so the entry's themed colors get injected.
             PlayerEntry entry = _container.InstantiatePrefabForComponent<PlayerEntry>(_playerEntryPrefab, transform);
 
-            Sprite rankSprite =
-                GetRankSprite(player.Rank, player.Score, players.Count);
-
             entry.Setup(
                 player.Rank,
-                rankSprite,
+                player.Rank <= _crownSprites.Length ? _crownSprites[player.Rank - 1] : null,
                 player.Name,
                 player.Score,
                 player.IsCurrentPlayer
@@ -81,25 +71,15 @@ public class Leaderboard : MonoBehaviour
         }
     }
 
-    private Sprite GetRankSprite(int rank, int score, int totalPlayers)
+    // The best players, or only the top three and the neighbours of the current player if they are further down.
+    private void LeaveVisibleEntries(List<LeaderboardEntry> players)
     {
-        if (score <= MIN_SCORE) return _bronzeCrownSprite;
+        int extraEntries = players.Count - MAX_ENTRIES;
+        if (extraEntries <= 0)
+            return;
 
-        if (rank <= DIAMOND_ENTRIES) return _diamodCrownSprite;
-
-        int remainingPlayers = totalPlayers - DIAMOND_ENTRIES;
-
-        int goldThreshold =
-            DIAMOND_ENTRIES +
-            Mathf.CeilToInt(remainingPlayers * GOLD_THRESHOLD_PERCENTAGE);
-
-        int silverThreshold =
-            goldThreshold +
-            Mathf.CeilToInt(remainingPlayers * SILVER_THRESHOLD_PERCENTAGE);
-
-        if (rank <= goldThreshold) return _goldCrownSprite;
-        if (rank <= silverThreshold) return _silverCrownSprite;
-        return _bronzeCrownSprite;
+        bool isPlayerInTop = players.FindIndex(player => player.IsCurrentPlayer) < MAX_ENTRIES;
+        players.RemoveRange(isPlayerInTop ? MAX_ENTRIES : TOP_ENTRIES, extraEntries);
     }
 
     private IEnumerator LoadPlayerPhoto(string photoUrl, PlayerEntry entry)

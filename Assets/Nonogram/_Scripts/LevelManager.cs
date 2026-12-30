@@ -101,7 +101,7 @@ public class LevelManager : IInitializable, IDisposable, ITickable
 
         Application.focusChanged += FocusChangedHandler;
 
-        PlatformBridge.Service.LevelStarted();
+        PlatformBridge.Service.LevelStarted(_levelId);
     }
 
     public void Tick()
@@ -169,7 +169,7 @@ public class LevelManager : IInitializable, IDisposable, ITickable
 
         if (isVictory)
         {
-            PlatformBridge.Service.LevelCompleted();
+            PlatformBridge.Service.LevelCompleted(_levelId);
 
             _savesManager.SaveLevelProgress(
                 _levelId,
@@ -189,7 +189,7 @@ public class LevelManager : IInitializable, IDisposable, ITickable
         }
         else
         {
-            PlatformBridge.Service.LevelFailed();
+            PlatformBridge.Service.LevelFailed(_levelId);
 
             ClearUnfinishedLevel();
 #if UNITY_EDITOR
